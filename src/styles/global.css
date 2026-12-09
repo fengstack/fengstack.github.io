@@ -4,41 +4,43 @@
 @tailwind utilities;
 
 :root {
-  /* Editorial Technology Publication - Light Theme */
+  /* Editorial Technology Publication - Light Theme (Warm Paper × Deep Cobalt) */
   --color-bg: #FAF9F6;
-  --color-fg: #202124;
-  --color-muted: #686A6D;
-  --color-accent: #315E8A;
-  --color-accent-hover: #224363;
+  --color-fg: #1E1D1B;
+  --color-muted: #64625D;
+  --color-accent: #255A8E;
+  --color-accent-hover: #1A436B;
   --color-accent-contrast: #FFFFFF;
+  --color-success: #2B6B53;
   --color-surface: #F0EFEA;
   --color-surface-hover: #E7E5DE;
   --color-line: #E2E0DA;
   --color-tag-bg: #EAE8E1;
-  --color-tag-fg: #4F5154;
+  --color-tag-fg: #4B4945;
   --color-code-bg: #F4F3EE;
   --color-code-border: #E0DDD5;
   --radius: 6px;
-  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --font-serif: "Source Serif 4", "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-mono: "IBM Plex Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --color-bg: #141413;
     --color-fg: #E8E6E3;
-    --color-muted: #999690;
-    --color-accent: #7EA2C7;
-    --color-accent-hover: #A0C0E0;
+    --color-muted: #9C9891;
+    --color-accent: #7CA9D6;
+    --color-accent-hover: #9CC2E8;
     --color-accent-contrast: #141413;
-    --color-surface: #1E1D1B;
-    --color-surface-hover: #272522;
-    --color-line: #2C2A26;
-    --color-tag-bg: #23221F;
-    --color-tag-fg: #B3B0AA;
+    --color-success: #6BB397;
+    --color-surface: #1F1E1C;
+    --color-surface-hover: #292724;
+    --color-line: #302E2A;
+    --color-tag-bg: #252421;
+    --color-tag-fg: #B8B4AC;
     --color-code-bg: #1A1917;
-    --color-code-border: #2D2B27;
+    --color-code-border: #302E2A;
   }
 }
 
@@ -46,17 +48,18 @@
   /* Editorial Technology Publication - Refined Dark Theme */
   --color-bg: #141413;
   --color-fg: #E8E6E3;
-  --color-muted: #999690;
-  --color-accent: #7EA2C7;
-  --color-accent-hover: #A0C0E0;
+  --color-muted: #9C9891;
+  --color-accent: #7CA9D6;
+  --color-accent-hover: #9CC2E8;
   --color-accent-contrast: #141413;
-  --color-surface: #1E1D1B;
-  --color-surface-hover: #272522;
-  --color-line: #2C2A26;
-  --color-tag-bg: #23221F;
-  --color-tag-fg: #B3B0AA;
+  --color-success: #6BB397;
+  --color-surface: #1F1E1C;
+  --color-surface-hover: #292724;
+  --color-line: #302E2A;
+  --color-tag-bg: #252421;
+  --color-tag-fg: #B8B4AC;
   --color-code-bg: #1A1917;
-  --color-code-border: #2D2B27;
+  --color-code-border: #302E2A;
 }
 
 /* Base resets & typography */
@@ -99,6 +102,12 @@ body {
 h1, h2, h3, h4, .font-editorial {
   font-family: var(--font-serif);
   font-feature-settings: "palt" 1;
+}
+
+/* Tabular numerals for dates, counters, and monospaced metadata */
+time,
+.font-mono {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Layout container */

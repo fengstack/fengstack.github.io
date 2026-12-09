@@ -13,6 +13,7 @@ export default {
           hover: 'var(--color-accent-hover)',
           contrast: 'var(--color-accent-contrast)',
         },
+        success: 'var(--color-success)',
         surface: {
           DEFAULT: 'var(--color-surface)',
           hover: 'var(--color-surface-hover)',
@@ -25,6 +26,7 @@ export default {
       },
       fontFamily: {
         serif: [
+          '"Source Serif 4"',
           '"Noto Serif SC"',
           '"Source Han Serif SC"',
           '"Songti SC"',
@@ -46,9 +48,12 @@ export default {
           '"IBM Plex Mono"',
           '"JetBrains Mono"',
           '"SF Mono"',
-          'Consolas',
           'Menlo',
           'Monaco',
+          'Consolas',
+          '"PingFang SC"',
+          '"Hiragino Sans GB"',
+          '"Microsoft YaHei"',
           'monospace',
         ],
       },

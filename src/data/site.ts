@@ -72,7 +72,7 @@ export const CONTRIBUTIONS: ContributionItem[] = [
     repoUrl: 'https://github.com/apache/dolphinscheduler',
     logo: '/images/dolphinscheduler.jpg',
     badge: '已合并',
-    badgeColor: 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+    badgeColor: 'text-success bg-success/10 border-success/20',
     desc: 'Apache 顶级分布式工作流任务调度平台：为任务插件内置参数增加月/周边界占位符（month_first_day、week_first_day 等）携带日期偏移量解析支持，精确计算跨月/跨周基准边界。',
     prs: [
       {
@@ -89,7 +89,7 @@ export const CONTRIBUTIONS: ContributionItem[] = [
     repoUrl: 'https://github.com/openobserve/openobserve',
     logo: '/images/openobserve.png',
     badge: '已合并 (2 个 PR)',
-    badgeColor: 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+    badgeColor: 'text-success bg-success/10 border-success/20',
     desc: 'Rust 云原生可观测性平台：解决 PromQL 分位数插值边界对齐（对齐 Prometheus 官方标准）与 _around 检索接口小分页越界安全漏洞。',
     prs: [
       {
@@ -113,7 +113,7 @@ export const CONTRIBUTIONS: ContributionItem[] = [
     repoUrl: 'https://github.com/gotoeasy/glogcenter',
     logo: '/images/glogcenter.png',
     badge: '已合并',
-    badgeColor: 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+    badgeColor: 'text-success bg-success/10 border-success/20',
     desc: '轻量集中式日志中心：排查并修复了集群模式节点通信及转发失效问题，以及特定网络波动下 Goroutine 潜在资源泄漏风险。',
     prs: [
       {

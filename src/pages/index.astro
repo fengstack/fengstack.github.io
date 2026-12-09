@@ -85,7 +85,7 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
           <div class="lg:col-span-5 flex flex-col gap-4">
             <a
               href={`/post/${latestPost.slug}/`}
-              class="group block rounded-lg border border-line bg-surface/45 p-5 sm:p-6 transition-colors hover:border-accent hover:bg-surface/75"
+              class="group block rounded-lg border border-line bg-surface/50 dark:bg-surface/75 p-5 sm:p-6 transition-colors hover:border-accent hover:bg-surface/80 dark:hover:bg-surface"
             >
               <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
                 <span class="uppercase tracking-[0.12em] font-semibold text-accent">
@@ -175,7 +175,7 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
 
       <!-- Lead Article -->
       {latestPost && (
-        <article class="group rounded-lg border border-line bg-surface/35 p-6 sm:p-8 transition-colors hover:border-accent/80 hover:bg-surface/55 mb-6">
+        <article class="group rounded-lg border border-line bg-surface/45 dark:bg-surface/70 p-6 sm:p-8 transition-colors hover:border-accent/80 hover:bg-surface/70 dark:hover:bg-surface mb-6">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
             <div class="md:col-span-8 flex flex-col gap-3">
               <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-muted">
@@ -443,8 +443,8 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
                       >
                         {item.repo}
                       </a>
-                      <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-700 dark:text-emerald-400">
-                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                      <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-success">
+                        <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
                         <span>{item.badge}</span>
                       </span>
                     </div>
