@@ -13,6 +13,7 @@ export const TOPICS: Topic[] = [
     subtitle: 'Java & Distributed Systems',
     description: '涵盖 Java 后端核心工程体系、Netty 网络编程与分布式架构实战，深入 RPC 微内核、分布式事务 Seata AT 模式、空间计算及线上疑难排查。',
     postSlugs: [
+      'spring-ai-rag-pgvector-tool-remote-sensing-agent',
       'credit-risk-cube-calcite-feature-engine',
       'credit-fund-loan-routing-settlement-architecture',
       'credit-risk-engine-multi-kernel-architecture',
@@ -75,6 +76,7 @@ export const TOPICS: Topic[] = [
     subtitle: 'GIS & Spatial Computing',
     description: '深入遥感影像元数据分表、高并发 GIS 瓦片代理网关、PostGIS 空间检索优化与 jOOQ 类型安全空间计算实战。',
     postSlugs: [
+      'spring-ai-rag-pgvector-tool-remote-sensing-agent',
       'gis-tile-proxy-gateway-architecture',
       'remote-sensing-metadata-sharding-postgis',
       'geoserver-16g-oom-postmortem',
