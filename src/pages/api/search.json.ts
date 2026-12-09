@@ -1,4 +1,4 @@
-import { getPublishedPosts } from '../../utils/posts';
+import { getPostTopics, getPublishedPosts } from '../../utils/posts';
 
 export async function GET() {
   const posts = await getPublishedPosts();
@@ -8,6 +8,7 @@ export async function GET() {
     description: post.data.description,
     date: post.data.publishDate.toISOString().slice(0, 10),
     tags: post.data.tags,
+    topics: getPostTopics(post.slug).map((topic) => topic.name),
     readTime: post.data.readTime,
     series: post.data.series?.name,
   }));

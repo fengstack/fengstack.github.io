@@ -2,7 +2,7 @@
 title: "遥感归档影像千万级元数据分表实战：全球网格编码、PostgreSQL 哈希分区与两阶段空间检索"
 description: "记录遥感归档影像元数据在 PostgreSQL 中的分表设计与检索演进：利用全球 5°×5° 经纬度网格编码（grid_id）配合 72 个声明式 Hash 分区实现一维整数降维粗筛，结合 PostGIS 空间列精筛与 Java JTS 级联并集计算覆盖率，在保护数据库 CPU 的同时解决大网格陪跑数据过多与跨网格去重问题。"
 publishDate: 2026-11-18
-tags: ["PostgreSQL", "PostGIS", "遥感GIS", "分库分表", "jOOQ", "JTS", "性能优化", "架构设计"]
+tags: ["遥感 GIS", "PostgreSQL", "PostGIS", "jOOQ", "性能优化"]
 readTime: "约 16 分钟"
 series:
   name: "遥感与分布式系统架构实战"

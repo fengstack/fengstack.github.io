@@ -17,7 +17,7 @@ import { Search, X } from 'lucide-astro';
       <input
         id="modalSearchInput"
         type="search"
-        placeholder="搜索文章标题、摘要、标签或关键字…"
+        placeholder="搜索文章标题、摘要、专题、标签或关键字…"
         class="w-full bg-transparent px-3 py-1.5 text-base text-fg placeholder:text-muted focus:outline-none"
         autocomplete="off"
         spellcheck="false"
@@ -35,7 +35,7 @@ import { Search, X } from 'lucide-astro';
     <!-- Search Results / Empty State -->
     <div id="searchResults" class="max-h-[60vh] overflow-y-auto p-3 divide-y divide-line/60">
       <div id="searchPlaceholder" class="py-12 text-center text-sm text-muted">
-        输入关键字搜索博文… 支持标题、摘要及分类标签
+        输入关键字搜索博文… 支持标题、摘要、所属专题及标签
       </div>
       <div id="searchLoading" class="hidden py-12 text-center text-sm text-muted">
         正在加载搜索索引…
@@ -67,6 +67,7 @@ import { Search, X } from 'lucide-astro';
     description: string;
     date: string;
     tags: string[];
+    topics?: string[];
     readTime?: string;
     series?: string;
   }
@@ -305,6 +306,7 @@ import { Search, X } from 'lucide-astro';
     const descLower = item.description.toLowerCase();
     const seriesLower = (item.series || '').toLowerCase();
     const tagsLower = item.tags.map((t) => t.toLowerCase());
+    const topicsLower = (item.topics || []).map((t) => t.toLowerCase());
 
     let totalScore = 0;
 
@@ -312,6 +314,7 @@ import { Search, X } from 'lucide-astro';
       let tokenScore = 0;
       if (titleLower.includes(token)) tokenScore += 8;
       if (tagsLower.some((t) => t.includes(token))) tokenScore += 6;
+      if (topicsLower.some((t) => t.includes(token))) tokenScore += 5;
       if (seriesLower.includes(token)) tokenScore += 5;
       if (descLower.includes(token)) tokenScore += 2;
 
@@ -323,6 +326,8 @@ import { Search, X } from 'lucide-astro';
       totalScore += titleLower.startsWith(fullQuery) ? 16 : 12;
     } else if (tagsLower.some((t) => t === fullQuery)) {
       totalScore += 10;
+    } else if (topicsLower.some((t) => t.includes(fullQuery))) {
+      totalScore += 8;
     }
 
     return totalScore;

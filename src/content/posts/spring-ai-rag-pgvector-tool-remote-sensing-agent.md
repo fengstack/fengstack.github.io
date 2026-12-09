@@ -1,8 +1,8 @@
 ---
 title: "Spring AI + PGVector + Tool Calling 实战：遥感数据平台业务智能体设计与落地"
-description: "记录基于 Spring AI 2.x、PGVector 与 Tool Calling 为遥感数据服务平台接入业务智能体的设计与踩坑复盘：采用独立 Java 21 服务解耦存量 Java 8 业务主干，通过 ToolContext 传递鉴权上下文实现订单查询、按用户保存的 AOI 检索归档景并旁路导出 KML，以及用知识库工具化解决 RAG 与 Tool Calling 互相干扰的问题。"
+description: "复盘基于 Spring AI 2.x、PGVector 与 Tool Calling 构建遥感平台业务智能体的架构实践：独立 Java 21 服务解耦存量 Java 8 主干，借助 ToolContext 透传鉴权完成订单与 AOI 检索及 KML 旁路导出，并通过知识库工具化消除 RAG 与 Tool Calling 互相干扰。"
 publishDate: 2026-12-09
-tags: ["Spring AI", "RAG", "PGVector", "Tool Calling", "遥感GIS", "Java", "架构设计"]
+tags: ["AI 智能体", "遥感 GIS", "Spring Boot", "PostgreSQL", "Java"]
 readTime: "约 16 分钟"
 series:
   name: "遥感与分布式系统架构实战"

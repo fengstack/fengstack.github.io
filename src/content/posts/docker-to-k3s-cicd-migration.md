@@ -1,9 +1,9 @@
 ---
 title: "从 GitLab Runner + Ansible + Docker 到 K3s 资源池化：7 台 8C16G 集群的 CI/CD 迁移实战"
-description: "复盘公司从 GitLab Runner + Ansible + Docker 静态宿主机部署升级为 K3s 计算资源池化的完整实践：7 台 8C16G（56 vCPU / 112 GB）专供生产，采用 3 Server（内置 etcd 高可用 + 定时快照备份至 OSS）+ 4 Agent 混部拓扑，测试环境独立使用一台 32G 单机版 K3s 物理隔离；详解禁用 Traefik 切换云 SLB + Ingress-Nginx、GitLab CI 与 Helm 推模式流水线改造，以及真实 IP 透传、Spring Boot 容器内存 OOMKilled 治理、滚动发布无损上下线和 containerd 磁盘清理经验。"
+description: "复盘公司从 GitLab Runner + Ansible + Docker 升级至 7 台 8C16G 生产 K3s 集群资源池化的迁移实践：涵盖 3 Server 内置 etcd 混部拓扑与 OSS 备份、SLB + Ingress-Nginx 接入、GitLab CI + Helm 推模式流水线、Spring Boot OOMKilled 治理与无损滚动发布。"
 publishDate: 2026-11-24
 draft: false
-tags: ["K3s", "CI/CD", "Kubernetes", "Docker", "GitLab CI", "Ingress-Nginx", "资源池化"]
+tags: ["云原生", "CI/CD", "架构设计", "工程实践"]
 readTime: "约 18 分钟"
 ---
 

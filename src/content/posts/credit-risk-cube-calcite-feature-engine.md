@@ -1,8 +1,8 @@
 ---
 title: "告别硬编码特征提取：基于 Apache Calcite 的内存虚拟关系化与实时风控特征计算平台实战"
-description: "深度拆解金融级实时风控特征指标平台（风控魔方 Cube）的核心架构：剖析为何传统代码硬编码与大数据流计算难以兼顾毫秒级审批与策略敏捷性；如何将 Apache Calcite 内嵌为 JVM 进程内内存虚拟 SQL 引擎，实现多源异构征信数据的动态关系化投影；深入解读原生变量与衍生变量抽象、基于 GenericObjectPool 的连接池化与防串户清空机制、自定义金融 UDF/UDAF（如 P95 分位数）实现，以及 Calcite DDL 踩坑与 SkyWalking 异步追踪实践。"
+description: "深度拆解金融级实时风控特征平台（风控魔方 Cube）架构：基于内嵌 Apache Calcite 内存虚拟 SQL 引擎实现多源异构征信动态关系化投影，涵盖原生/衍生变量抽象、GenericObjectPool 连接池化防串户、自定义金融 UDF/UDAF（P95 分位数）及 SkyWalking 异步追踪实践。"
 publishDate: 2026-11-23
-tags: ["架构设计", "风控系统", "特征工程", "Apache Calcite", "SQL引擎", "Java", "性能优化"]
+tags: ["风控与信贷", "架构设计", "性能优化", "Java"]
 readTime: "约 18 分钟"
 series:
   name: "金融级智能风控与信贷中台架构实战"

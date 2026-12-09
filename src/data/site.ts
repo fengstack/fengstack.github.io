@@ -7,6 +7,7 @@ export interface ProjectItem {
 
 export interface ContributionPr {
   title: string;
+  shortLabel: string;
   url: string;
   status: string;
 }
@@ -28,7 +29,7 @@ export const SITE = {
   siteName: 'fengstack 的博客',
   alternateSiteName: 'fengstack 个人主页',
   description:
-    'fengstack 的个人主页与技术博客：软件工程师，专注 RPC 框架治理、分布式系统与事务、现代 AI Agent 规范驱动编程实践（SDD 与 TDD）、jOOQ/PostGIS，分享开源项目与社区实战复盘。',
+    'fengstack 的个人主页与技术博客：软件工程师，专注金融风控与信贷中台架构、Java 中间件治理、遥感 GIS 空间计算、AI 工程化与智能体实战、K3s 云原生交付及开源社区源码排障。',
   url: 'https://blog.yunitytech.top',
   email: 'gyf718@hotmail.com',
   githubUrl: 'https://github.com/fengstack',
@@ -36,7 +37,7 @@ export const SITE = {
   rssPath: '/rss.xml',
   rssTitle: 'fengstack 的技术文章与开源博客',
   rssDescription:
-    '专注 Java RPC 框架治理、分布式系统与事务、现代 AI Agent 编程实践（SDD/TDD）、数据库与开源实战。',
+    '专注金融风控中台、Java 分布式中间件、遥感 GIS 空间计算、AI 工程化与智能体、K3s 云原生交付与生产级故障排查。',
   defaultImage: '/images/avatar.png',
   logoImage: '/images/logo.png',
 };
@@ -77,6 +78,7 @@ export const CONTRIBUTIONS: ContributionItem[] = [
       {
         title:
           'PR #18726 · [Feature-16510][TaskPlugin] Support month and week boundary placeholders with date offset (已合并)',
+        shortLabel: 'PR #18726 · 月/周边界日期偏移',
         url: 'https://github.com/apache/dolphinscheduler/pull/18726',
         status: 'merged',
       },
@@ -93,12 +95,14 @@ export const CONTRIBUTIONS: ContributionItem[] = [
       {
         title:
           'PR #15142 · fix(promql): quantile interpolation keeps infinite bounds like Prometheus (已合并)',
+        shortLabel: 'PR #15142 · PromQL 分位数插值边界',
         url: 'https://github.com/openobserve/openobserve/pull/15142',
         status: 'merged',
       },
       {
         title:
           'PR #15143 · fix(search): clamp _around page size so small or invalid sizes stop expanding (已合并)',
+        shortLabel: 'PR #15143 · _around 小分页越界修复',
         url: 'https://github.com/openobserve/openobserve/pull/15143',
         status: 'merged',
       },
@@ -114,11 +118,13 @@ export const CONTRIBUTIONS: ContributionItem[] = [
     prs: [
       {
         title: 'PR #92 · 集群模式节点通信与转发失效修复 (已合并)',
+        shortLabel: 'PR #92 · 集群通信与转发修复',
         url: 'https://github.com/gotoeasy/glogcenter/pull/92',
         status: 'merged',
       },
       {
         title: 'PR #93 · 修复潜在的 Goroutine 资源泄漏问题 (已合并)',
+        shortLabel: 'PR #93 · Goroutine 泄漏修复',
         url: 'https://github.com/gotoeasy/glogcenter/pull/93',
         status: 'merged',
       },

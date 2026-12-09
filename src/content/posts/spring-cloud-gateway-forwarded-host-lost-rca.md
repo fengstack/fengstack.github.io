@@ -1,8 +1,8 @@
 ---
 title: "Spring Cloud Gateway 丢失客户端真实 Host：RFC 7239 与 framework 策略的冲突排查"
-description: "在网关级联与多级反向代理场景下，配置 server.forward-headers-strategy=framework 会导致下游服务获取客户端原始 Host 异常。本文深入 Spring Boot 与 Spring Cloud Gateway 源码，剖析 ForwardedHeaderTransformer 与 ForwardedHeadersFilter 的数据源冲突根因，并给出修复方案与避坑实践。"
+description: "在网关级联与多级反向代理下，配置 server.forward-headers-strategy=framework 会导致下游获取原始 Host 异常。本文深入 Spring Boot 与 Spring Cloud Gateway 源码，剖析 RFC 7239 Forwarded 与 X-Forwarded-* 的冲突根因并给出修复方案。"
 publishDate: 2026-11-01
-tags: ["Spring Cloud Gateway", "Spring Boot", "源码剖析", "网络协议", "故障排查"]
+tags: ["故障排查", "源码剖析", "Spring Boot", "Spring Cloud", "网关"]
 readTime: "约 10 分钟"
 series:
   name: "生产级深度 RCA 排查实战"

@@ -2,14 +2,11 @@
 title: "超越单核阻塞：用 Claude Code 玩转多需求并发开发与接力流水线（Subagents + Teams + Git Worktree）"
 description: "直面企业研发日常最真实的痛点：面对看板上同时堆叠的紧急热修、业务新特性与技术债治理，单会话 Claude Code 彻底沦为串行瓶颈。本文结合公司实际研发分支与交付流程，深度拆解如何通过 Subagents 任务解耦、Agent Teams 角色接力与 Git Worktree 物理隔离，打造一人掌控、多需求齐头并进的企业级并发交付流水线。"
 publishDate: 2026-10-29
-tags: ["AI 编程", "Claude Code", "工程实践", "软件架构", "Git", "研发工作流"]
+tags: ["AI 编程", "工程实践", "研发工具"]
 readTime: "约 15 分钟"
 series:
   name: "AI Agent 编程工程化"
   order: 5
-refLink:
-  text: "Claude Code 并发交付实战"
-  url: "https://github.com/fengstack"
 ---
 
 很多 AI 编程演示通常展示一种偏理想化的场景：在干净的新项目里向 Claude Code 提一个需求，几轮终端交互后代码顺利跑通并交付。

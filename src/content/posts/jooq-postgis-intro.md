@@ -2,7 +2,7 @@
 title: "当 jOOQ 遇上 PostGIS：jooq-postgis 诞生记"
 description: "工作中需要在 jOOQ 里映射 PostGIS 地理位置字段，于是写了 jooq-postgis：纯 JTS、零 GeoTools 的类型安全空间绑定。记录问题、方案与用法。"
 publishDate: 2026-10-06
-tags: ["数据库", "Java"]
+tags: ["遥感 GIS", "PostGIS", "jOOQ", "Java"]
 readTime: "约 4 分钟"
 refLink:
   text: "github.com/upowerman/jooq-postgis"

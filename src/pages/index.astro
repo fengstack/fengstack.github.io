@@ -1,324 +1,478 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, PROJECTS, CONTRIBUTIONS } from '../data/site';
-import { getPublishedPosts } from '../utils/posts';
-import { ArrowRight, Github, BookOpen, GitPullRequest, Code2, Server, Database, Bot, GitMerge } from 'lucide-astro';
+import { TOPICS } from '../data/topics';
+import { getPrimaryTopic, getPublishedPosts } from '../utils/posts';
+import { ArrowRight, ArrowUpRight, BookOpen, Github, Layers, Rss } from 'lucide-astro';
 
 const allPosts = await getPublishedPosts('desc');
-const recentPosts = allPosts.slice(0, 6);
+const latestPost = allPosts[0];
+const latestPrimaryTopic = latestPost ? getPrimaryTopic(latestPost.slug) : undefined;
+const latestRows = allPosts.slice(1, 6);
+const latestDate = latestPost ? latestPost.data.publishDate.toISOString().slice(0, 10) : '';
+
+const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length, 0);
 ---
 
 <BaseLayout
   title={SITE.title}
   description={SITE.description}
 >
-  <!-- Hero Section -->
-  <section class="border-b border-line bg-surface/20 py-16 sm:py-20">
-    <div class="wrap-container">
-      <div class="flex flex-col gap-5 max-w-2xl">
-        <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-accent">
-          <span>{SITE.name.toUpperCase()}</span>
-          <span class="text-line">/</span>
-          <span>SOFTWARE ENGINEER</span>
+  <!-- Act 1: Asymmetric Editorial Masthead -->
+  <section class="border-b border-line">
+    <div class="wrap-container py-12 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Column: Identity & Value Proposition -->
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+            <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+            <span>{SITE.name} · Engineering Notes &amp; Portfolio</span>
+          </div>
+
+          <h1 class="mt-4 font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-fg leading-[1.18]">
+            软件工程、分布式架构
+            <span class="block text-muted font-normal mt-1.5 text-2xl sm:text-3xl lg:text-[2rem]">
+              与 AI 时代的系统实践
+            </span>
+          </h1>
+
+          <p class="mt-5 max-w-xl text-sm sm:text-[15px] text-muted leading-[1.8]">
+            我是 <strong class="font-semibold text-fg">{SITE.name}</strong>，一名深耕 Java 后端与分布式架构的软件工程师。这里记录金融风控与信贷中台、遥感空间计算、中间件治理、K3s 云原生交付以及大模型工程化的一线源码拆解与生产复盘。
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href="/post/"
+              class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-accent-contrast shadow-sm hover:opacity-90 transition-opacity"
+            >
+              <BookOpen class="h-4 w-4" />
+              <span>阅读全部文章</span>
+            </a>
+
+            <a
+              href="/topic/"
+              class="inline-flex items-center gap-1.5 rounded-md border border-line bg-bg px-4 py-2.5 text-sm font-medium text-fg hover:border-accent hover:bg-surface/60 transition-colors"
+            >
+              <Layers class="h-4 w-4 text-accent" />
+              <span>浏览专题</span>
+            </a>
+
+            <div class="flex items-center gap-4 pl-1 sm:pl-2 text-xs font-mono text-muted">
+              <a
+                href={SITE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 hover:text-fg transition-colors"
+              >
+                <Github class="h-3.5 w-3.5" />
+                <span>GitHub</span>
+              </a>
+              <span class="text-line" aria-hidden="true">/</span>
+              <a href="/about/" class="hover:text-fg transition-colors">
+                关于我
+              </a>
+              <span class="text-line" aria-hidden="true">/</span>
+              <a href={SITE.rssPath} class="inline-flex items-center gap-1 hover:text-fg transition-colors" title="RSS 订阅">
+                <Rss class="h-3 w-3" />
+                <span>RSS</span>
+              </a>
+            </div>
+          </div>
         </div>
 
-        <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-fg leading-tight">
-          {SITE.name}
-          <span class="block mt-1 text-xl sm:text-2xl font-normal text-muted">
-            软件工程师 · 分布式架构与开源实践
-          </span>
-        </h1>
+        <!-- Right Column: Latest Dispatch + Site Metrics -->
+        {latestPost && (
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <a
+              href={`/post/${latestPost.slug}/`}
+              class="group block rounded-lg border border-line bg-surface/45 p-5 sm:p-6 transition-colors hover:border-accent hover:bg-surface/75"
+            >
+              <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
+                <span class="uppercase tracking-[0.12em] font-semibold text-accent">
+                  最新刊发 · Latest
+                </span>
+                <time datetime={latestPost.data.publishDate.toISOString().slice(0, 10)} class="text-muted">
+                  {latestPost.data.publishDate.toISOString().slice(0, 10)}
+                </time>
+              </div>
 
-        <p class="text-base sm:text-lg text-muted leading-relaxed">
-          日常以 Java 为核心技术栈，熟练掌握 Vue 3 与 TypeScript 现代化前端工程交付；专注分布式中间件、RPC 服务治理与空间数据库；积极拥抱现代 AI 编程，倡导基于规范驱动（SDD）与测试评判（TDD）的 Agent 工程化交付体系；热爱啃源码、向主流开源社区持续贡献。
-        </p>
+              <h2 class="mt-3 font-serif text-base sm:text-[17px] font-bold leading-snug text-fg group-hover:text-accent transition-colors line-clamp-2">
+                {latestPost.data.title}
+              </h2>
 
-        <div class="mt-2 flex flex-wrap items-center gap-3">
-          <a
-            href="/post/"
-            class="inline-flex items-center gap-1.5 rounded-md bg-accent px-4 py-2 text-sm font-medium text-white shadow-sm hover:opacity-90 transition-all"
-          >
-            <BookOpen class="h-4 w-4" />
-            <span>阅读技术文章</span>
-          </a>
+              <p class="mt-2 text-xs text-muted leading-relaxed line-clamp-2">
+                {latestPost.data.description}
+              </p>
 
-          <a
-            href="#projects"
-            class="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface/60 px-4 py-2 text-sm font-medium text-fg hover:border-accent hover:bg-surface transition-all"
-          >
-            <Code2 class="h-4 w-4 text-muted" />
-            <span>开源项目</span>
-          </a>
+              <div class="mt-4 pt-3 border-t border-line/70 flex items-center justify-between gap-3 text-xs font-mono">
+                <span class="text-muted truncate">
+                  {latestPrimaryTopic ? latestPrimaryTopic.name : '技术文章'}
+                  {latestPost.data.readTime && ` · ${latestPost.data.readTime}`}
+                </span>
+                <span class="shrink-0 inline-flex items-center gap-1 text-accent">
+                  <span>阅读</span>
+                  <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </a>
 
-          <a
-            href={SITE.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface/60 px-4 py-2 text-sm font-medium text-fg hover:border-accent hover:bg-surface transition-all"
-          >
-            <Github class="h-4 w-4 text-muted" />
-            <span>GitHub</span>
-          </a>
-        </div>
+            <!-- Minimal Index Ruler -->
+            <div class="grid grid-cols-4 divide-x divide-line border border-line rounded-lg bg-bg">
+              <a href="/post/" class="group px-3 py-2.5 text-center transition-colors hover:bg-surface/50">
+                <div class="font-mono text-base font-semibold text-fg group-hover:text-accent transition-colors">
+                  {allPosts.length}
+                </div>
+                <div class="mt-0.5 text-[11px] text-muted">深度文章</div>
+              </a>
+              <a href="#topics" class="group px-3 py-2.5 text-center transition-colors hover:bg-surface/50">
+                <div class="font-mono text-base font-semibold text-fg group-hover:text-accent transition-colors">
+                  {TOPICS.length}
+                </div>
+                <div class="mt-0.5 text-[11px] text-muted">技术专题</div>
+              </a>
+              <a href="#projects" class="group px-3 py-2.5 text-center transition-colors hover:bg-surface/50">
+                <div class="font-mono text-base font-semibold text-fg group-hover:text-accent transition-colors">
+                  {PROJECTS.length}
+                </div>
+                <div class="mt-0.5 text-[11px] text-muted">开源项目</div>
+              </a>
+              <a href="#contribs" class="group px-3 py-2.5 text-center transition-colors hover:bg-surface/50">
+                <div class="font-mono text-base font-semibold text-fg group-hover:text-accent transition-colors">
+                  {totalMergedPrs}
+                </div>
+                <div class="mt-0.5 text-[11px] text-muted">合并 PR</div>
+              </a>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   </section>
 
-  <div class="wrap-container py-12 flex flex-col gap-16">
-    <!-- Section 1: Technical Focus / Skills -->
-    <section id="skills" class="scroll-mt-20">
-      <div class="flex items-center justify-between border-b border-line pb-4 mb-6">
-        <h2 class="font-serif text-2xl font-bold text-fg flex items-center gap-2">
-          <span>技术关注点</span>
-        </h2>
-        <span class="font-mono text-xs text-muted uppercase">Core Domains</span>
+  <div class="wrap-container py-14 sm:py-16 flex flex-col gap-20">
+    <!-- Act 2: Editorial Reading Room (1 Lead Feature + 5 Hairline Index Rows, Reverse Chronological) -->
+    <section id="posts" class="scroll-mt-20">
+      <div class="flex items-end justify-between gap-4 border-b border-line pb-4 mb-8">
+        <div>
+          <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-1">
+            <span class="text-accent font-semibold">01</span>
+            <span class="text-line">/</span>
+            <span>Editorial Writing</span>
+          </div>
+          <h2 class="font-serif text-2xl sm:text-[1.65rem] font-bold tracking-tight text-fg">
+            技术写作
+          </h2>
+        </div>
+
+        <a
+          href="/post/"
+          class="inline-flex items-center gap-1 text-xs font-mono text-accent hover:underline"
+        >
+          <span>全部 ({allPosts.length})</span>
+          <ArrowRight class="h-3.5 w-3.5" />
+        </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="rounded-lg border border-line bg-surface/40 p-5">
-          <div class="flex items-center gap-2 font-serif font-semibold text-fg mb-2">
-            <Server class="h-4 w-4 text-accent" />
-            <span>Java 与现代前端工程</span>
-          </div>
-          <p class="text-xs text-muted leading-relaxed mb-3">
-            扎实的 Java 生态与网络协议基底，熟练掌握 Netty 4、线程模型优化与微内核扩展；同时具备 Vue 3 与 TypeScript 现代化前端全栈工程交付能力。
-          </p>
-          <div class="flex flex-wrap gap-1.5 font-mono text-xs">
-            <span class="rounded bg-tag-bg px-2 py-0.5 text-tag-fg">Java 8~21</span>
-            <span class="rounded bg-tag-bg px-2 py-0.5 text-tag-fg">Spring Boot</span>
-            <span class="rounded bg-tag-bg px-2 py-0.5 text-tag-fg">Netty</span>
-            <span class="rounded bg-tag-bg px-2 py-0.5 text-tag-fg">Vue 3</span>
-            <span class="rounded bg-tag-bg px-2 py-0.5 text-tag-fg">TypeScript</span>
-            <span class="rounded bg-tag-bg px-2 py-0.5 text-tag-fg">Node.js</span>
-          </div>
-        </div>
-
-        <div class="rounded-lg border border-line bg-surface/40 p-5">
-          <div class="flex items-center gap-2 font-serif font-semibold text-fg mb-2">
-            <GitMerge class="h-4 w-4 text-accent" />
-            <span>分布式系统与中间件治理</span>
-          </div>
-          <p class="text-xs text-muted leading-relaxed mb-3">
-            深入探索 RPC 消费端治理闭环（滑动窗口熔断、令牌桶限流、降级 Fallback、背压），剖析分布式事务 2PC 与 Seata AT 模式。
-          </p>
-          <div class="flex flex-wrap gap-1.5 font-mono text-xs">
-            <span class="rounded bg-tag-bg px-2 py-0.5 text-tag-fg">分布式事务 AT</span>
-            <span class="rounded bg-tag-bg px-2 py-0.5 text-tag-fg">RPC 微内核</span>
-            <span class="rounded bg-tag-bg px-2 py-0.5 text-tag-fg">熔断限流</span>
-            <span class="rounded bg-tag-bg px-2 py-0.5 text-tag-fg">消息队列</span>
-          </div>
-        </div>
-
-        <div class="rounded-lg border border-line bg-surface/40 p-5">
-          <div class="flex items-center gap-2 font-serif font-semibold text-fg mb-2">
-            <Database class="h-4 w-4 text-accent" />
-            <span>数据库与空间计算</span>
-          </div>
-          <p class="text-xs text-muted leading-relaxed mb-3">
-            PostgreSQL 与 PostGIS 深度实战，基于 JTS 封装轻量类型安全空间绑定库；精通 jOOQ 类型安全 SQL 编程与关系数据库调优。
-          </p>
-          <div class="flex flex-wrap gap-1.5 font-mono text-xs">
-            <span class="rounded bg-tag-bg px-2 py-0.5 text-tag-fg">PostGIS</span>
-            <span class="rounded bg-tag-bg px-2 py-0.5 text-tag-fg">jOOQ</span>
-            <span class="rounded bg-tag-bg px-2 py-0.5 text-tag-fg">JTS Geometry</span>
-            <span class="rounded bg-tag-bg px-2 py-0.5 text-tag-fg">MySQL / PG</span>
-          </div>
-        </div>
-
-        <div class="rounded-lg border border-line bg-surface/40 p-5">
-          <div class="flex items-center gap-2 font-serif font-semibold text-fg mb-2">
-            <Bot class="h-4 w-4 text-accent" />
-            <span>AI Agent 与开发工程化</span>
-          </div>
-          <p class="text-xs text-muted leading-relaxed mb-3">
-            践行由自然语言直觉向工程确定性演进的开发体系：以 SDD 规范为意图约束，以 TDD 与静态类型系统为客观机器裁判。
-          </p>
-          <div class="flex flex-wrap gap-1.5 font-mono text-xs">
-            <span class="rounded bg-tag-bg px-2 py-0.5 text-tag-fg">双轨 SDD</span>
-            <span class="rounded bg-tag-bg px-2 py-0.5 text-tag-fg">TDD 机器评判</span>
-            <span class="rounded bg-tag-bg px-2 py-0.5 text-tag-fg">Token 经济学</span>
-            <span class="rounded bg-tag-bg px-2 py-0.5 text-tag-fg">Go / Python / Rust</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 2: Open Source Projects -->
-    <section id="projects" class="scroll-mt-20">
-      <div class="flex items-center justify-between border-b border-line pb-4 mb-6">
-        <h2 class="font-serif text-2xl font-bold text-fg">
-          开源项目
-        </h2>
-        <span class="font-mono text-xs text-muted uppercase">Open Source Projects</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {PROJECTS.map((proj) => (
-          <article class="flex flex-col justify-between rounded-lg border border-line bg-surface/30 p-5 transition-all hover:border-accent hover:bg-surface/70">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <h3 class="font-serif text-lg font-bold text-fg">
-                  <a href={proj.repo} target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors flex items-center gap-1.5">
-                    <span>{proj.name}</span>
+      <!-- Lead Article -->
+      {latestPost && (
+        <article class="group rounded-lg border border-line bg-surface/35 p-6 sm:p-8 transition-colors hover:border-accent/80 hover:bg-surface/55 mb-6">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-8 flex flex-col gap-3">
+              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-muted">
+                <span class="uppercase tracking-wider text-accent font-semibold">
+                  Latest
+                </span>
+                {latestPrimaryTopic && (
+                  <a href={`/topic/${latestPrimaryTopic.slug}/`} class="inline-flex items-center gap-2 text-fg hover:text-accent transition-colors font-sans">
+                    <span class="text-line" aria-hidden="true">·</span>
+                    <span>{latestPrimaryTopic.name}</span>
                   </a>
-                </h3>
-                <a href={proj.repo} target="_blank" rel="noopener noreferrer" class="text-muted hover:text-fg" aria-label={`查看 ${proj.name} 仓库`}>
-                  <Github class="h-4 w-4" />
-                </a>
+                )}
+                <span class="inline-flex items-center gap-2 whitespace-nowrap">
+                  <span class="text-line" aria-hidden="true">·</span>
+                  <time datetime={latestDate}>{latestDate}</time>
+                  {latestPost.data.readTime && (
+                    <>
+                      <span class="text-line" aria-hidden="true">·</span>
+                      <span>{latestPost.data.readTime}</span>
+                    </>
+                  )}
+                </span>
               </div>
-              <p class="text-xs text-muted leading-relaxed mb-4">
-                {proj.description}
+
+              <h3 class="font-serif text-xl sm:text-2xl font-bold leading-snug text-fg group-hover:text-accent transition-colors">
+                <a href={`/post/${latestPost.slug}/`}>
+                  {latestPost.data.title}
+                </a>
+              </h3>
+
+              <p class="text-sm text-muted leading-relaxed line-clamp-3">
+                {latestPost.data.description}
               </p>
             </div>
 
-            <div>
-              <div class="flex flex-wrap gap-1 font-mono text-[11px] mb-3">
-                {proj.tags.map((t) => (
-                  <span class="rounded bg-tag-bg px-1.5 py-0.5 text-tag-fg">
-                    {t}
-                  </span>
-                ))}
-              </div>
-              <a
-                href={proj.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1 text-xs font-mono text-accent hover:underline"
-              >
-                <span>github.com/{proj.repo.split('github.com/')[1]}</span>
-                <ArrowRight class="h-3 w-3" />
-              </a>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <!-- Section 3: Open Source Contributions -->
-    <section id="contribs" class="scroll-mt-20">
-      <div class="flex items-center justify-between border-b border-line pb-4 mb-6">
-        <h2 class="font-serif text-2xl font-bold text-fg">
-          开源社区贡献
-        </h2>
-        <span class="font-mono text-xs text-muted uppercase">Contributions</span>
-      </div>
-
-      <div class="flex flex-col gap-4">
-        {CONTRIBUTIONS.map((item) => (
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-lg border border-line bg-surface/30 p-5 transition-all hover:bg-surface/60">
-            <div class="flex items-start gap-4">
-              <a href={item.repoUrl} target="_blank" rel="noopener noreferrer" class="shrink-0">
-                <img
-                  src={item.logo}
-                  alt={item.repo}
-                  class="h-12 w-12 rounded-lg object-contain border border-line bg-white/95 dark:bg-white/85 p-1"
-                  loading="lazy"
-                />
-              </a>
-              <div class="flex flex-col gap-1.5">
-                <div class="flex flex-wrap items-center gap-2">
-                  <a
-                    href={item.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="font-mono text-sm font-bold text-fg hover:text-accent transition-colors"
-                  >
-                    {item.repo}
-                  </a>
-                  <span class={`rounded-full border px-2 py-0.5 text-[11px] font-mono font-medium ${item.badgeColor}`}>
-                    {item.badge}
-                  </span>
-                </div>
-                <p class="text-xs text-muted leading-relaxed max-w-2xl">
-                  {item.desc}
-                </p>
-                <div class="flex flex-col gap-1 mt-1">
-                  {item.prs.map((pr) => (
+            <div class="md:col-span-4 border-t border-line/70 pt-4 md:border-t-0 md:pt-0 md:border-l md:border-line/70 md:pl-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                {latestPost.data.series && (
+                  <div>
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-muted">所属系列</div>
+                    <div class="mt-0.5 text-xs font-medium text-fg">{latestPost.data.series.name}</div>
+                  </div>
+                )}
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  {latestPost.data.tags.slice(0, 3).map((tag) => (
                     <a
-                      href={pr.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1 text-xs text-accent hover:underline font-mono"
+                      href={`/post/?tag=${encodeURIComponent(tag)}`}
+                      class="rounded bg-tag-bg px-2 py-0.5 text-[11px] font-mono text-tag-fg hover:text-accent transition-colors"
                     >
-                      <GitPullRequest class="h-3 w-3" />
-                      <span>{pr.title}</span>
+                      {tag}
                     </a>
                   ))}
                 </div>
               </div>
+
+              <a
+                href={`/post/${latestPost.slug}/`}
+                class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-accent group-hover:underline"
+              >
+                <span>阅读完整拆解</span>
+                <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </a>
             </div>
           </div>
-        ))}
-      </div>
-    </section>
+        </article>
+      )}
 
-    <!-- Section 4: Recent Articles -->
-    <section id="posts" class="scroll-mt-20">
-      <div class="flex items-center justify-between border-b border-line pb-4 mb-6">
-        <div>
-          <h2 class="font-serif text-2xl font-bold text-fg">
-            精选博文
-          </h2>
-          <span class="text-xs font-mono text-muted">Recent Technical Articles</span>
-        </div>
-        <div class="flex items-center gap-3">
-          <a
-            href="/topic/"
-            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-muted hover:text-accent transition-colors"
-          >
-            <span>技术专题</span>
-          </a>
-          <span class="hidden sm:inline text-line text-xs font-mono">/</span>
-          <a
-            href="/post/"
-            class="inline-flex items-center gap-1 text-xs font-mono text-accent hover:underline"
-          >
-            <span>查看全部 ({allPosts.length})</span>
-            <ArrowRight class="h-3 w-3" />
-          </a>
-        </div>
-      </div>
-
-      <div class="divide-y divide-line/60">
-        {recentPosts.map((post) => {
+      <!-- Hairline Editorial Index Rows -->
+      <ul class="divide-y divide-line/65 border-t border-b border-line/65">
+        {latestRows.map((post) => {
           const dateStr = post.data.publishDate.toISOString().slice(0, 10);
+          const topic = getPrimaryTopic(post.slug);
           return (
-            <article class="py-5 first:pt-0 last:pb-0">
-              <div class="flex flex-col gap-1.5">
-                <div class="flex items-center gap-3 text-xs font-mono text-muted">
-                  <time datetime={dateStr}>{dateStr}</time>
-                  {post.data.readTime && <span>· {post.data.readTime}</span>}
-                  {post.data.series && (
-                    <span class="rounded bg-accent/10 px-1.5 py-0.5 text-accent font-sans text-[11px]">
-                      {post.data.series.name}
+            <li>
+              <a
+                href={`/post/${post.slug}/`}
+                class="group grid grid-cols-1 md:grid-cols-[190px_minmax(0,1fr)_auto] gap-x-6 gap-y-1.5 items-baseline py-4 sm:py-5 px-2 -mx-2 rounded-md transition-colors hover:bg-surface/40"
+              >
+                <div class="flex items-center md:flex-col md:items-start gap-x-2.5 gap-y-0.5 text-xs font-mono">
+                  <time datetime={dateStr} class="text-muted shrink-0">
+                    {dateStr}
+                  </time>
+                  {topic && (
+                    <span class="text-[11px] font-sans text-accent/90 truncate max-w-full">
+                      {topic.name}
                     </span>
                   )}
                 </div>
 
-                <h3 class="font-serif text-base sm:text-lg font-bold text-fg hover:text-accent transition-colors">
-                  <a href={`/post/${post.slug}/`}>
+                <div class="min-w-0">
+                  <h3 class="font-serif text-base sm:text-[17px] font-semibold leading-snug text-fg group-hover:text-accent transition-colors">
                     {post.data.title}
-                  </a>
-                </h3>
-
-                <p class="text-xs sm:text-sm text-muted line-clamp-2 leading-relaxed">
-                  {post.data.description}
-                </p>
-
-                <div class="mt-1 flex flex-wrap items-center gap-1.5">
-                  {post.data.tags.map((t) => (
-                    <a
-                      href={`/post/?tag=${encodeURIComponent(t)}`}
-                      class="rounded border border-transparent bg-tag-bg px-2 py-0.5 text-[11px] text-tag-fg font-mono hover:border-accent hover:text-accent transition-colors"
-                    >
-                      {t}
-                    </a>
-                  ))}
+                  </h3>
+                  <p class="mt-1 text-xs sm:text-[13px] text-muted line-clamp-1 leading-relaxed">
+                    {post.data.description}
+                  </p>
                 </div>
-              </div>
-            </article>
+
+                <div class="hidden md:flex items-center gap-2 text-xs font-mono text-muted shrink-0 pl-2">
+                  {post.data.readTime && <span>{post.data.readTime}</span>}
+                  <ArrowRight class="h-3.5 w-3.5 text-muted group-hover:text-accent transition-all group-hover:translate-x-0.5" />
+                </div>
+              </a>
+            </li>
           );
         })}
+      </ul>
+    </section>
+
+    <!-- Act 3: Topic & Core Domain Matrix (Architectural Hairline Grid) -->
+    <section id="topics" class="scroll-mt-20">
+      <div id="skills" class="scroll-mt-20"></div>
+      <div class="flex items-end justify-between gap-4 border-b border-line pb-4 mb-8">
+        <div>
+          <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-1">
+            <span class="text-accent font-semibold">02</span>
+            <span class="text-line">/</span>
+            <span>Topics &amp; Core Domains</span>
+          </div>
+          <h2 class="font-serif text-2xl sm:text-[1.65rem] font-bold tracking-tight text-fg">
+            专题与技术版图
+          </h2>
+        </div>
+
+        <a
+          href="/topic/"
+          class="inline-flex items-center gap-1 text-xs font-mono text-accent hover:underline"
+        >
+          <span>专题总览 ({TOPICS.length})</span>
+          <ArrowRight class="h-3.5 w-3.5" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-line">
+        {TOPICS.map((topic, idx) => {
+          const count = allPosts.filter((p) => topic.postSlugs.includes(p.slug)).length;
+          const indexLabel = String(idx + 1).padStart(2, '0');
+          return (
+            <a
+              href={`/topic/${topic.slug}/`}
+              class="group flex flex-col justify-between border-r border-b border-line bg-bg p-6 transition-colors hover:bg-surface/55"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                  <span class="text-accent font-semibold">{indexLabel}</span>
+                  <span class="inline-flex items-center gap-1 text-[11px] text-muted group-hover:text-accent transition-colors">
+                    <span>{count} 篇</span>
+                    <ArrowUpRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </div>
+
+                <h3 class="mt-3 font-serif text-base sm:text-[17px] font-bold text-fg group-hover:text-accent transition-colors leading-snug">
+                  {topic.name}
+                </h3>
+
+                <p class="mt-2 text-xs text-muted leading-relaxed line-clamp-2">
+                  {topic.description}
+                </p>
+              </div>
+
+              <div class="mt-5 pt-3.5 border-t border-line/60 font-mono text-[11px] text-muted/90 truncate">
+                {topic.keywords.join(' · ')}
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Act 4: Open Source & Upstream Contributions (5:7 Asymmetric Ledger) -->
+    <section aria-label="开源项目与社区贡献">
+      <div class="flex items-end justify-between gap-4 border-b border-line pb-4 mb-8">
+        <div>
+          <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-1">
+            <span class="text-accent font-semibold">03</span>
+            <span class="text-line">/</span>
+            <span>Open Source &amp; Engineering Proof</span>
+          </div>
+          <h2 class="font-serif text-2xl sm:text-[1.65rem] font-bold tracking-tight text-fg">
+            开源与社区实践
+          </h2>
+        </div>
+
+        <a
+          href={SITE.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 text-xs font-mono text-accent hover:underline"
+        >
+          <span>GitHub 主页</span>
+          <ArrowUpRight class="h-3.5 w-3.5" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Left 5 cols: Maintained Projects -->
+        <div id="projects" class="lg:col-span-5 scroll-mt-20">
+          <div class="flex items-center justify-between mb-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+            <span>自研项目 · Projects</span>
+            <span>{PROJECTS.length} Repos</span>
+          </div>
+
+          <ul class="divide-y divide-line/65 border-t border-b border-line">
+            {PROJECTS.map((proj) => (
+              <li>
+                <a
+                  href={proj.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group block py-5 px-2 -mx-2 rounded-md transition-colors hover:bg-surface/45"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-mono text-sm font-semibold text-fg group-hover:text-accent transition-colors">
+                      {proj.name}
+                    </h3>
+                    <ArrowUpRight class="h-3.5 w-3.5 text-muted group-hover:text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </div>
+                  <p class="mt-1.5 text-xs text-muted leading-relaxed line-clamp-2">
+                    {proj.description}
+                  </p>
+                  <div class="mt-2.5 font-mono text-[11px] text-muted/85">
+                    {proj.tags.slice(0, 4).join(' · ')}
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Right 7 cols: Upstream Contributions Ledger -->
+        <div id="contribs" class="lg:col-span-7 scroll-mt-20">
+          <div class="flex items-center justify-between mb-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+            <span>上游社区贡献 · Upstream Contributions</span>
+            <span>{totalMergedPrs} Merged PRs</span>
+          </div>
+
+          <ul class="divide-y divide-line/65 border-t border-b border-line">
+            {CONTRIBUTIONS.map((item) => (
+              <li class="py-4">
+                <div class="flex items-start gap-3.5">
+                  <a
+                    href={item.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="shrink-0 mt-0.5"
+                    aria-label={item.repo}
+                  >
+                    <img
+                      src={item.logo}
+                      alt={item.repo}
+                      width="36"
+                      height="36"
+                      class="h-9 w-9 rounded-md object-contain border border-line bg-white/95 dark:bg-white/90 p-1"
+                      decoding="async"
+                    />
+                  </a>
+
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <a
+                        href={item.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-mono text-sm font-semibold text-fg hover:text-accent transition-colors"
+                      >
+                        {item.repo}
+                      </a>
+                      <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-700 dark:text-emerald-400">
+                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                        <span>{item.badge}</span>
+                      </span>
+                    </div>
+
+                    <p class="mt-1.5 text-xs text-muted leading-relaxed">
+                      {item.desc}
+                    </p>
+
+                    <div class="mt-2.5 flex flex-wrap gap-2">
+                      {item.prs.map((pr) => (
+                        <a
+                          href={pr.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={pr.title}
+                          class="inline-flex items-center gap-1 rounded border border-line bg-surface/50 px-2 py-0.5 font-mono text-[11px] text-fg hover:border-accent hover:text-accent transition-colors"
+                        >
+                          <span>{pr.shortLabel}</span>
+                          <ArrowUpRight class="h-3 w-3 shrink-0 text-muted" />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   </div>

@@ -2,7 +2,7 @@
 title: "AI 智能体接入 DeepSeek 的流式网关报警排查：Spring Cloud Gateway WebMVC 异常处理机制"
 description: "在微服务网关代理后端智能体与 DeepSeek 大模型的 SSE 流式输出时，上游超时断开会导致网关抛出未捕获异常并派发至 /error，引发报警风暴。本文深入源码剖析全链路故障与核心架构约束。"
 publishDate: 2026-11-04
-tags: ["Spring Cloud Gateway", "DeepSeek", "SSE", "AI 智能体", "源码剖析", "故障排查"]
+tags: ["故障排查", "源码剖析", "AI 智能体", "Spring Cloud", "网关"]
 readTime: "约 12 分钟"
 series:
   name: "生产级深度 RCA 排查实战"

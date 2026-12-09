@@ -70,7 +70,7 @@ const relatedPosts = allPosts
   articleTags={tags}
   breadcrumbs={breadcrumbs}
 >
-  <div class="w-full max-w-[1240px] mx-auto px-6 sm:px-8 lg:px-12 py-8 sm:py-12">
+  <div class="wrap-container py-8 sm:py-12">
     <!-- Breadcrumbs -->
     <nav class="mb-6 flex flex-wrap items-center gap-2 text-xs font-mono text-muted" aria-label="面包屑导航">
       <a href="/" class="hover:text-fg transition-colors">首页</a>
@@ -89,44 +89,62 @@ const relatedPosts = allPosts
     </nav>
 
     <!-- Article Header -->
-    <header class="border-b border-line pb-8 mb-10">
+    <header class="border-b border-line pb-7 mb-10">
       <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold leading-tight tracking-tight text-fg max-w-4xl">
         {title}
       </h1>
 
-      <div class="mt-4 flex flex-wrap items-center gap-y-2 gap-x-4 text-xs font-mono text-muted">
-        <div class="flex items-center gap-1.5">
-          <Calendar class="h-3.5 w-3.5" />
-          <time datetime={formattedDate}>{formattedDate}</time>
-          {formattedUpdatedDate && formattedUpdatedDate !== formattedDate && (
-            <span class="text-[11px] opacity-75">（更新于 {formattedUpdatedDate}）</span>
+      <div class="mt-4 flex flex-col gap-3 text-xs font-mono text-muted">
+        <!-- Row 1: Primary Metadata (Date, Read Time, Topics, Reference) -->
+        <div class="flex flex-wrap items-center gap-y-2 gap-x-4">
+          <div class="flex items-center gap-1.5">
+            <Calendar class="h-3.5 w-3.5 shrink-0" />
+            <time datetime={formattedDate}>{formattedDate}</time>
+            {formattedUpdatedDate && formattedUpdatedDate !== formattedDate && (
+              <span class="text-[11px] opacity-75">（更新于 {formattedUpdatedDate}）</span>
+            )}
+          </div>
+
+          {readTime && (
+            <div class="flex items-center gap-1.5">
+              <Clock class="h-3.5 w-3.5 shrink-0" />
+              <span>{readTime}</span>
+            </div>
+          )}
+
+          {postTopics.length > 0 && (
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <Layers class="h-3.5 w-3.5 text-accent shrink-0" />
+              {postTopics.map((topic) => (
+                <a
+                  href={`/topic/${topic.slug}/`}
+                  class="rounded border border-accent/30 bg-accent/10 px-2 py-0.5 text-accent hover:bg-accent/15 hover:underline transition-colors"
+                >
+                  {topic.name}
+                </a>
+              ))}
+            </div>
+          )}
+
+          {refLink && (
+            <div class="flex items-center gap-1">
+              <a
+                href={refLink.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-1 text-accent hover:underline font-sans"
+              >
+                <span>{refLink.text}</span>
+                <ExternalLink class="h-3 w-3 shrink-0" />
+              </a>
+            </div>
           )}
         </div>
 
-        {readTime && (
-          <div class="flex items-center gap-1.5">
-            <Clock class="h-3.5 w-3.5" />
-            <span>{readTime}</span>
-          </div>
-        )}
-
-        {postTopics.length > 0 && (
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <Layers class="h-3.5 w-3.5 text-accent shrink-0" />
-            {postTopics.map((topic) => (
-              <a
-                href={`/topic/${topic.slug}/`}
-                class="rounded border border-accent/30 bg-accent/10 px-2 py-0.5 text-accent hover:bg-accent/15 hover:underline transition-colors"
-              >
-                {topic.name}
-              </a>
-            ))}
-          </div>
-        )}
-
+        <!-- Row 2: Controlled Tags -->
         {tags.length > 0 && (
           <div class="flex items-center gap-1.5 flex-wrap">
-            <Tag class="h-3.5 w-3.5" />
+            <Tag class="h-3.5 w-3.5 shrink-0" />
             {tags.map((tag) => (
               <a
                 href={`/post/?tag=${encodeURIComponent(tag)}`}
@@ -135,20 +153,6 @@ const relatedPosts = allPosts
                 {tag}
               </a>
             ))}
-          </div>
-        )}
-
-        {refLink && (
-          <div class="flex items-center gap-1">
-            <a
-              href={refLink.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center gap-1 text-accent hover:underline font-sans"
-            >
-              <span>{refLink.text}</span>
-              <ExternalLink class="h-3 w-3" />
-            </a>
           </div>
         )}
       </div>
@@ -171,7 +175,7 @@ const relatedPosts = allPosts
     )}
 
     <!-- Content Grid: Article Prose + Sticky TOC -->
-    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_260px] gap-12 xl:gap-16 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,740px)_240px] lg:justify-between gap-10 xl:gap-12 items-start">
       <!-- Article Content -->
       <article class="editorial-prose max-w-none min-w-0" id="articleBody">
         {series && <SeriesBox seriesName={series.name} currentSlug={post.slug} />}
@@ -499,8 +503,16 @@ const relatedPosts = allPosts
 
       const badge = document.createElement('span');
       badge.className = 'code-action-badge';
+      const rawText = pre.querySelector('code')?.textContent || pre.textContent || '';
+      const looksLikeDiagram = /[┌┐└┘├┤┬┴┼─│►▼▲◄═║╔╗╚╝]|-->|\+--/.test(rawText);
       badge.textContent =
-        lang === 'text' ? 'diagram · text' : lang && lang !== 'plaintext' ? lang : 'code';
+        lang === 'text'
+          ? looksLikeDiagram
+            ? 'diagram · text'
+            : 'text'
+          : lang && lang !== 'plaintext'
+            ? lang
+            : 'code';
       header.appendChild(badge);
 
       const actionsBar = document.createElement('div');

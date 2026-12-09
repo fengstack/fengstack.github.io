@@ -2,7 +2,7 @@
 title: "从半成品到完整闭环：重拾波波老师的 simple-seata，我手写了 TC、防脏写与可观察 AT 模式"
 description: "重拾当年在极客时间跟随波波老师学习时 fork 的 simple-seata，从零手写 seata-server（内嵌 TC 协调器与全局行锁）、seata-tm 事务模板，修复防脏写后镜像校验与锁重试缺陷，构建双独立 H2 物理库与每步打印前后镜像 JSON 的可观察 AT 模式闭环。"
 publishDate: 2026-10-22
-tags: ["分布式事务", "Java", "开源实战"]
+tags: ["分布式系统", "开源实战", "源码剖析", "Java"]
 readTime: "约 12 分钟"
 refLink:
   text: "参考工程：simple-seata"

@@ -19,7 +19,7 @@ const allTags = Array.from(tagCounts.entries()).sort(
   (a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-CN')
 );
 const highFreqCount = allTags.filter(([, count]) => count >= 2).length;
-const visibleTagLimit = highFreqCount >= 12 ? highFreqCount : Math.min(allTags.length, 16);
+const visibleTagLimit = allTags.length <= 28 ? allTags.length : Math.max(highFreqCount, 18);
 const hasExtraTags = allTags.length > visibleTagLimit;
 
 const breadcrumbs = [
@@ -30,7 +30,7 @@ const breadcrumbs = [
 
 <BaseLayout
   title={`技术文章与开源博客 · ${SITE.name}`}
-  description={`${SITE.name} 的技术文章与开源博客列表：专注 Java RPC 框架治理、分布式系统与事务（simple-seata）、AI Agent 规范驱动编程实践（SDD/TDD）、数据库与开源实战。`}
+  description={`${SITE.name} 的技术文章与开源博客列表：涵盖金融风控与信贷中台架构、AI 工程化与智能体实战、遥感 GIS 与空间计算、故障排查与开源源码、Java 中间件治理与云原生交付。`}
   breadcrumbs={breadcrumbs}
 >
   <div class="wrap-container py-12">
@@ -47,7 +47,7 @@ const breadcrumbs = [
         技术文章 · {SITE.name}
       </h1>
       <p class="mt-2 text-sm font-mono text-muted">
-        posts · 分布式系统、RPC 治理、开源实战与现代 AI Agent 编程实践
+        posts · 金融风控架构、AI 工程化、遥感 GIS、源码排障与云原生实战
       </p>
 
       <!-- Topic Shortcuts -->
@@ -132,11 +132,12 @@ const breadcrumbs = [
       </div>
 
       <ul class="divide-y divide-line/60" id="postsTimeline">
-        {sortedPosts.map((post) => {
+        {sortedPosts.map((post, idx) => {
           const dateStr = post.data.publishDate.toISOString().slice(0, 10);
+          const edgePaddingClass = `${idx === 0 ? ' pt-0' : ''}${idx === sortedPosts.length - 1 ? ' pb-0' : ''}`;
           return (
             <li
-              class="post-item py-7 first:pt-0 last:pb-0 transition-opacity"
+              class={`post-item py-7 transition-opacity${edgePaddingClass}`}
               data-title={post.data.title.toLowerCase()}
               data-desc={post.data.description.toLowerCase()}
               data-tags={post.data.tags.join(',').toLowerCase()}
@@ -246,7 +247,7 @@ const breadcrumbs = [
   function filterPosts(syncUrl = true) {
     const rawQuery = searchInput?.value.trim() || '';
     const q = rawQuery.toLowerCase();
-    let visibleCount = 0;
+    const visibleItems: HTMLElement[] = [];
 
     postItems.forEach((item) => {
       const title = item.dataset.title || '';
@@ -256,13 +257,20 @@ const breadcrumbs = [
       const matchesSearch = !q || title.includes(q) || desc.includes(q) || tags.includes(q);
       const matchesTag = activeTag === 'all' || tags.split(',').includes(activeTag.toLowerCase());
 
+      item.classList.remove('pt-0', 'pb-0');
       if (matchesSearch && matchesTag) {
-        item.classList.remove('hidden');
-        visibleCount++;
+        item.hidden = false;
+        visibleItems.push(item);
       } else {
-        item.classList.add('hidden');
+        item.hidden = true;
       }
     });
+
+    const visibleCount = visibleItems.length;
+    if (visibleCount > 0) {
+      visibleItems[0].classList.add('pt-0');
+      visibleItems[visibleCount - 1].classList.add('pb-0');
+    }
 
     if (visibleCount === 0) {
       noMatchMsg?.classList.remove('hidden');
@@ -341,7 +349,7 @@ const breadcrumbs = [
   }
   if (initialTag) {
     selectTag(initialTag, false);
-  } else if (initialQuery) {
+  } else {
     filterPosts(false);
   }
 </script>

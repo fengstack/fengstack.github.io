@@ -2,7 +2,7 @@
 title: "给 openobserve 提的三个 PR：都是边界条件惹的祸"
 description: "使用 openobserve 时先后遇到 Grafana 直方图不渲染、_around 接口 size=1 返回 2000 行、quantile 遇 +Inf 返回 NaN 三个问题，读 Rust 源码定位后各提交一个 PR，记录完整过程与心得。"
 publishDate: 2026-10-06
-tags: ["开源实战", "可观测性"]
+tags: ["开源实战", "故障排查", "源码剖析", "Rust"]
 readTime: "约 5 分钟"
 refLink:
   text: "github.com/openobserve/openobserve"

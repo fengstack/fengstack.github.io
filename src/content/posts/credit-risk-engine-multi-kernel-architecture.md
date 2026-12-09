@@ -2,7 +2,7 @@
 title: "不用本地 Drools 也能玩转多模型风控：MVEL 预编译、JsonLogic 与 JPMML 混合内核架构实战"
 description: "深度拆解金融级实时风控决策引擎的多内核架构设计：剖析为何将 Drools 剥离为外部 REST 节点，如何在本地 JVM 通过 MVEL2 预编译与占位符微语法、JsonLogic 有界缓存与依赖反解、JPMML 进程内推理统一支撑规则集、决策树、评分卡与决策表，并复盘上下文穿透、Redis 模拟沙箱隔离与源码中的工程陷阱。"
 publishDate: 2026-11-18
-tags: ["架构设计", "风控系统", "规则引擎", "MVEL", "JsonLogic", "JPMML", "Java"]
+tags: ["风控与信贷", "架构设计", "Redis", "Java"]
 readTime: "约 16 分钟"
 series:
   name: "金融级智能风控与信贷中台架构实战"

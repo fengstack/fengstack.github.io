@@ -246,6 +246,61 @@ for (const filePath of htmlFiles) {
 
 pass(`Audited ${checkedPages} static HTML pages for SEO title, description, canonical, and JSON-LD`);
 
+// 6. Verify Topic Coverage & Integrity (source-level check)
+console.log('\n--- Checking Topic Coverage & Integrity ---');
+const topicsPath = path.resolve(__dirname, '../src/data/topics.ts');
+const postsDir = path.resolve(__dirname, '../src/content/posts');
+if (fs.existsSync(topicsPath) && fs.existsSync(postsDir)) {
+  const topicsContent = fs.readFileSync(topicsPath, 'utf8');
+  const publishedPostSlugs = new Set();
+
+  for (const file of fs.readdirSync(postsDir)) {
+    if (!file.endsWith('.md') && !file.endsWith('.mdx')) continue;
+    const raw = fs.readFileSync(path.join(postsDir, file), 'utf8');
+    const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    const isDraft = fmMatch ? /^\s*draft:\s*true\s*(?:#.*)?$/im.test(fmMatch[1]) : false;
+    if (!isDraft) {
+      publishedPostSlugs.add(file.replace(/\.(md|mdx)$/, ''));
+    }
+  }
+
+  const topicBlocks = [
+    ...topicsContent.matchAll(/slug:\s*['"]([^'"]+)['"][\s\S]*?postSlugs:\s*\[([\s\S]*?)\]/g),
+  ];
+  assert(topicBlocks.length > 0, 'src/data/topics.ts must define at least one topic');
+
+  const coveredSlugs = new Set();
+  for (const [, topicSlug, slugListRaw] of topicBlocks) {
+    const slugs = [...slugListRaw.matchAll(/['"]([^'"]+)['"]/g)].map(m => m[1]);
+    assert(slugs.length > 0, `Topic "${topicSlug}" must contain at least one post`);
+
+    const uniqueInTopic = new Set();
+    for (const postSlug of slugs) {
+      assert(
+        !uniqueInTopic.has(postSlug),
+        `Duplicate post slug "${postSlug}" found in topic "${topicSlug}"`
+      );
+      uniqueInTopic.add(postSlug);
+      assert(
+        publishedPostSlugs.has(postSlug),
+        `Topic "${topicSlug}" references missing or draft post slug "${postSlug}"`
+      );
+      coveredSlugs.add(postSlug);
+    }
+  }
+
+  for (const postSlug of publishedPostSlugs) {
+    assert(
+      coveredSlugs.has(postSlug),
+      `Published post "${postSlug}" is not assigned to any topic in src/data/topics.ts`
+    );
+  }
+
+  pass(
+    `Verified ${topicBlocks.length} topics covering all ${publishedPostSlugs.size} published posts with zero orphans or dead slugs`
+  );
+}
+
 // Summary
 console.log('\n========================================');
 console.log(`📊 Audit Summary: ${passCount} Checks Passed, ${warnings.length} Warnings, ${errors.length} Errors`);

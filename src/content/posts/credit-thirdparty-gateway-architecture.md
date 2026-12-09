@@ -2,7 +2,7 @@
 title: "对接 20+ 外部征信数据源：高可用三方网关的插件化适配、防重计费缓存与 Hazelcast 分布式限流实战"
 description: "深度拆解金融信贷中台三方征信网关与前置处理集群的架构设计：针对多源异构征信接口，实现基于自定义注解与上下文事件的插件化适配、基于 AOP 的防重计费多级缓存与影子流量复用机制，以及基于 Eureka + Hazelcast P2P 内存网格和 Bucket4j 的去中心化分布式限流方案。"
 publishDate: 2026-11-18
-tags: ["架构设计", "风控系统", "分布式系统", "微服务", "Hazelcast", "限流", "Java", "Spring Cloud"]
+tags: ["风控与信贷", "架构设计", "网关", "Spring Cloud", "Java"]
 readTime: "约 12 分钟"
 series:
   name: "金融级智能风控与信贷中台架构实战"

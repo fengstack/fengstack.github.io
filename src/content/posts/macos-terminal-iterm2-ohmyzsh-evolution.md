@@ -2,11 +2,8 @@
 title: "从经典走向工程化：我的 macOS 终端进化论与 AI 自动化配置指南（iTerm2 + Oh My Zsh + mise）"
 description: "回顾从参考 sirius1024 经典终端教程起步，到结合现代开发工作流打磨出的一套兼顾美观、强工程规范、XDG 缓存防污染与多运行时协同的高效终端环境。附换机时可一键喂给 AI 的自动化配置全案。"
 publishDate: 2026-11-13
-tags: ["macOS", "终端配置", "iTerm2", "Oh My Zsh", "mise", "AI 自动化", "生产力"]
+tags: ["研发工具", "工程实践", "AI 编程"]
 readTime: "约 12 分钟"
-series:
-  name: "开发者环境工程化"
-  order: 1
 ---
 
 终端是每一位工程师日常工作中使用频率最高的基础工具，也是我们与代码、系统、以及当下各类 AI Agent 交互的枢纽。

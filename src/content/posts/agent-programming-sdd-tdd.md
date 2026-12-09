@@ -2,14 +2,11 @@
 title: "从 Vibe Coding 到双轨 SDD：大模型时代的现代 Agent 编程工程化实践"
 description: "系统复盘 AI 编程方法论演进：从早期的 OpenSpec + Superpowers 重型防御，到基座模型智力跃升后的双轨制（复杂需求重装 vs 日常需求 Plan 模式），深入拆解以 SDD 规范为灵魂、TDD 为机器裁判的工业级交付体系。"
 publishDate: 2026-10-21
-tags: ["AI 编程", "工程实践"]
+tags: ["AI 编程", "工程实践", "架构设计"]
 readTime: "约 11 分钟"
 series:
   name: "AI Agent 编程工程化"
   order: 1
-refLink:
-  text: "Spec-Driven & TDD"
-  url: "https://github.com/fengstack"
 ---
 
 近年来，随着各类 Coding Agent（Cursor、Windsurf、Claude Code、Aider 等）的普及，以 Andrej Karpathy 为代表提倡的 **“Vibe Coding（凭感觉编程）”** 风靡技术社区——“不需要看代码细节，甚至不需要严密设计，只要向 AI 描述你的大致意图，让模型自主写码狂奔即可”。

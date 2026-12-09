@@ -2,7 +2,7 @@
 title: "一次 16G 堆内存打满的真实排查记录：遥感影像集群 OOM 复盘与治理"
 description: "记录一次 16 节点 GeoServer 集群遭遇 16G 堆内存打满与多节点连锁故障的排查过程。从现场取证、MAT 分析到超大瓦片请求根因定位，以及基于 Redis 配额分摊与图层生命周期的架构治理方案。"
 publishDate: 2026-10-30
-tags: ["JVM", "OOM", "故障排查", "GeoServer", "遥感GIS", "性能调优", "Java"]
+tags: ["故障排查", "性能优化", "遥感 GIS", "Java"]
 readTime: "约 15 分钟"
 series:
   name: "生产级深度 RCA 排查实战"

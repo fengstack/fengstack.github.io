@@ -2,7 +2,7 @@
 title: "small-rpc 2.0：基于 Netty + Hessian 的轻量级 RPC 框架"
 description: "介绍我写的轻量级 Java RPC 框架 small-rpc：微内核架构、自研 SPI、注册中心订阅推送与缓存降级，以及快速上手示例。"
 publishDate: 2026-10-06
-tags: ["RPC", "Java"]
+tags: ["RPC", "分布式系统", "开源实战", "Java"]
 readTime: "约 4 分钟"
 series:
   name: "SMALL-RPC 从零到治理闭环"

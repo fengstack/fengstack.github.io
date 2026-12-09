@@ -2,7 +2,7 @@
 title: "从零到一：基于 small-rpc 实战将 Java 开源库发布到 Maven 中央仓库（Central Portal 最新规范）"
 description: "详解 Sonatype Central Portal 全新规范：Namespace 认证、GPG 签名分发、POM 合规配置，以及基于 small-rpc 的多模块排除与发布避坑实战。"
 publishDate: 2026-10-18
-tags: ["Maven", "开源实战"]
+tags: ["开源实战", "研发工具", "CI/CD", "Java"]
 readTime: "约 9 分钟"
 series:
   name: "SMALL-RPC 从零到治理闭环"

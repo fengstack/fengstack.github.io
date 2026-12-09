@@ -2,14 +2,11 @@
 title: "AI Agent 编程时代的编程语言重估：谁在偷走你的 Token？谁是真正的架构之王？"
 description: "打破“越啰嗦越耗 Token”的传统直觉，深入拆解上下文膨胀、自愈循环乘数与分词损耗，结合静态检查对 Agent 幻觉的降维打击，全方位量化对比 Go、TypeScript、Java、Rust、Python 在性能、Token 经济性、AI 易写度与长期反工率上的综合表现。"
 publishDate: 2026-10-22
-tags: ["AI 编程", "编程语言"]
+tags: ["AI 编程", "工程实践", "架构设计"]
 readTime: "约 11 分钟"
 series:
   name: "AI Agent 编程工程化"
   order: 2
-refLink:
-  text: "Tokens, Types & Architecture"
-  url: "https://github.com/fengstack"
 ---
 
 在传统软件工程中，评价一门编程语言的好坏通常围绕着“人脑感受”展开：表达力是否优雅、敲键盘时是否顺手、语法糖是否甜腻。开发者往往为了少敲几十个字符的大括号和分号，对动态、精炼的语法趋之若鹜。

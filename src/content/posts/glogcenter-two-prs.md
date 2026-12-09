@@ -2,7 +2,7 @@
 title: "排查 goroutine 泄漏与集群转发失效：给 glogcenter 提的两个 PR"
 description: "使用 glogcenter 时先后遇到内存持续增长与集群模式用户管理失效两个问题，读源码定位根因后提交了两个 PR（#92、#93），均已合并。记录排查过程与心得。"
 publishDate: 2026-10-06
-tags: ["开源实战", "Go"]
+tags: ["开源实战", "故障排查", "源码剖析", "Go"]
 readTime: "约 5 分钟"
 refLink:
   text: "github.com/gotoeasy/glogcenter"

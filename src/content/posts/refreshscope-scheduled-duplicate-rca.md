@@ -2,7 +2,7 @@
 title: "一次线上故障复盘：@RefreshScope + @Scheduled + @Async 为什么会导致定时任务重复执行？"
 description: "复盘 Spring Boot 2.7.x 与 Spring Cloud Consul 环境下，配置刷新导致定时任务每周期执行两次的排查过程。从现象梳理、假设推演、Spring 底层对象身份错位分析，到测试验证与架构解耦方案。"
 publishDate: 2026-10-25
-tags: ["Spring Boot", "Spring Cloud", "故障排查", "源码剖析", "Java"]
+tags: ["故障排查", "源码剖析", "Spring Boot", "Spring Cloud", "Java"]
 readTime: "约 12 分钟"
 series:
   name: "生产级深度 RCA 排查实战"

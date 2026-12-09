@@ -24,7 +24,7 @@ export async function GET(context: APIContext) {
     { loc: `${siteUrl}/`, lastmod: latestPostDate, priority: '1.0', changefreq: 'daily' },
     { loc: `${siteUrl}/post/`, lastmod: latestPostDate, priority: '0.9', changefreq: 'daily' },
     { loc: `${siteUrl}/topic/`, lastmod: latestPostDate, priority: '0.8', changefreq: 'weekly' },
-    { loc: `${siteUrl}/about/`, lastmod: '2026-10-23', priority: '0.7', changefreq: 'monthly' },
+    { loc: `${siteUrl}/about/`, lastmod: '2026-12-09', priority: '0.7', changefreq: 'monthly' },
   ];
 
   // Curated Topic pages

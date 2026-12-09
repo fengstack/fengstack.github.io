@@ -5,11 +5,11 @@ import { TOPICS, type Topic } from '../data/topics';
 export type PostEntry = CollectionEntry<'posts'>;
 
 const TOPIC_PRIORITY = [
-  'cloud-native-delivery',
-  'rpc-governance',
+  'fintech-risk-architecture',
   'troubleshooting-opensource',
   'gis-spatial',
   'ai-agent-engineering',
+  'cloud-native-delivery',
   'java-distributed',
 ] as const;
 

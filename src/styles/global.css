@@ -10,6 +10,7 @@
   --color-muted: #686A6D;
   --color-accent: #315E8A;
   --color-accent-hover: #224363;
+  --color-accent-contrast: #FFFFFF;
   --color-surface: #F0EFEA;
   --color-surface-hover: #E7E5DE;
   --color-line: #E2E0DA;
@@ -30,6 +31,7 @@
     --color-muted: #999690;
     --color-accent: #7EA2C7;
     --color-accent-hover: #A0C0E0;
+    --color-accent-contrast: #141413;
     --color-surface: #1E1D1B;
     --color-surface-hover: #272522;
     --color-line: #2C2A26;
@@ -47,6 +49,7 @@
   --color-muted: #999690;
   --color-accent: #7EA2C7;
   --color-accent-hover: #A0C0E0;
+  --color-accent-contrast: #141413;
   --color-surface: #1E1D1B;
   --color-surface-hover: #272522;
   --color-line: #2C2A26;
@@ -79,7 +82,11 @@ body {
 
 ::selection {
   background-color: var(--color-accent);
-  color: #FFFFFF;
+  color: var(--color-accent-contrast);
+}
+
+[hidden] {
+  display: none !important;
 }
 
 :focus-visible {
@@ -258,8 +265,17 @@ h1, h2, h3, h4, .font-editorial {
   font-style: normal;
 }
 
+.editorial-prose blockquote > :first-child {
+  margin-top: 0;
+}
+
+.editorial-prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
 .editorial-prose blockquote p {
-  margin: 0;
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
 }
 
 /* Inline Code */
@@ -627,6 +643,25 @@ html.js-enabled .editorial-prose pre[data-language="mermaid"]:not([data-mermaid-
 /* Details summary chevron rotation */
 details[open] summary .summary-chevron {
   transform: rotate(180deg);
+}
+
+/* Subtle scrollbar for sticky desktop TOC */
+.desktop-toc-aside {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+.desktop-toc-aside::-webkit-scrollbar {
+  width: 4px;
+}
+
+.desktop-toc-aside::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.desktop-toc-aside::-webkit-scrollbar-thumb {
+  background-color: var(--color-line);
+  border-radius: 9999px;
 }
 
 /* Mobile responsive adjustments */
