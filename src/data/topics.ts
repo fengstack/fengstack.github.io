@@ -28,6 +28,7 @@ export const TOPICS: Topic[] = [
     description: '涵盖工业级 AI 辅助研发体系与业务智能体落地实践：从双轨 SDD 规范驱动、TDD 机器裁判、多智能体并发流水线与代码质量防线，到基于 Spring AI、PGVector 与 Tool Calling 构建生产级业务智能体。',
     keywords: ['双轨 SDD / TDD', 'Spring AI', 'RAG / Tool Calling'],
     postSlugs: [
+      'mcp-large-api-design-thinking-and-spring-demo',
       'spring-ai-rag-pgvector-tool-remote-sensing-agent',
       'black-box-ai-programming-engineering-mindset',
       'claude-code-multi-agent-worktree',
