@@ -11,7 +11,7 @@ const altGithubHandle = SITE.altGithubUrl.replace(/^https?:\/\/github\.com\//, '
 
 <BaseLayout
   title={`关于我 · ${SITE.name}`}
-  description={`${SITE.name} 的个人介绍：软件工程师，专注金融风控与信贷中台架构、Java 中间件治理、遥感 GIS 空间计算、AI 工程化与智能体实战及 K3s 云原生交付。`}
+  description={`${SITE.name} 的个人介绍：深耕 Java 后端与分布式架构的 AI Native 全栈工程师，专注金融风控与信贷中台、中间件治理、遥感 GIS 空间计算、云原生交付，以及大模型与智能体工程化实践。`}
   type="profile"
 >
   <div class="wrap-container py-12">
@@ -38,7 +38,7 @@ const altGithubHandle = SITE.altGithubUrl.replace(/^https?:\/\/github\.com\//, '
               {SITE.name}
             </h1>
             <p class="mt-1 font-mono text-sm text-muted">
-              {SITE.name} / {SITE.alternateNames.join(' / ')} · 软件工程师
+              {SITE.name} / {SITE.alternateNames.join(' / ')} · AI Native 全栈工程师
             </p>
           </div>
         </div>
@@ -66,24 +66,25 @@ const altGithubHandle = SITE.altGithubUrl.replace(/^https?:\/\/github\.com\//, '
       <!-- Editorial Prose -->
       <article class="editorial-prose">
         <p>
-          你好 👋，我是 <strong>{SITE.name}</strong>（GitHub 账号为 <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">@{githubHandle}</a> / <a href={SITE.altGithubUrl} target="_blank" rel="noopener noreferrer">@{altGithubHandle}</a>），一名长期工作在后端的软件工程师。
+          你好，我是 <strong>{SITE.name}</strong>（GitHub 账号为 <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">@{githubHandle}</a> / <a href={SITE.altGithubUrl} target="_blank" rel="noopener noreferrer">@{altGithubHandle}</a>），一名深耕 Java 后端与分布式架构的 AI Native 全栈工程师。
         </p>
 
         <h2>我在关注什么</h2>
         <p>
-          日常以 Java 为核心技术栈，长期深耕分布式架构、金融风控与信贷中台、微服务中间件治理、遥感 GIS 空间数据库与 K3s 云原生交付；同时在工程与开源实践中使用 Go、Python、TypeScript 与 Rust，前端熟悉 Vue 3 与现代静态构建工具。
+          过去多年以 Java 为核心技术栈，长期深耕分布式架构、金融风控与信贷中台、微服务中间件治理、遥感 GIS 空间计算与云原生交付；在全栈与开源实践中同时使用 TypeScript、Go、Python 与 Rust，覆盖从现代前端界面（Vue 3、Vite、Element UI、Astro 等）、离线浏览器扩展到服务端系统与云原生基础设施的端到端交付。
         </p>
         <p>
-          比起“调个现成 API 能跑就行”，我更偏好把系统深层的设计机理搞明白：从 Netty 二进制私有协议与分布式事务 AT 模式防脏写，到 Apache Calcite 内存实时特征引擎与多内核风控决策；从千万级遥感元数据分表、零 GeoTools 的 PostGIS 空间映射与 Spring AI 业务智能体，到生产级 JVM/网关深度 RCA 排查与主流开源社区源码修复。
+          比起“调个现成 API 能跑就行”，我更在意把系统深层的机理和边界搞透：从 Netty 二进制私有协议与分布式事务 AT 模式防脏写，到 Apache Calcite 内存实时特征引擎与多内核风控决策；从千万级遥感元数据分表、零 GeoTools 的 PostGIS 空间映射与大规模 API 的 MCP 协议化改造，到 Spring AI 业务智能体、生产级 JVM/网关深度 RCA 排查及主流开源社区源码修复。
         </p>
 
-        <h2>AI 时代的编程工程化理念</h2>
+        <h2>AI 时代的研发工程化理念</h2>
         <p>
-          在大模型与 Coding Agent 迅速普及的当下，我坚定反对毫无设计防护的“Vibe Coding（凭感觉编程）”。真实生产环境的工程交付，需要严密的结构化防护。我提倡：
+          随着大模型与 Coding Agent 成为主力生产力，软件工程的重心正在从“手写每行代码”转向“定义约束、编排协作与守住质量边界”。我坚决反对毫无设计防护的“Vibe Coding（凭感觉编程）”——真实生产环境的 AI Native 全栈交付，依然依赖严密的结构化工程防护：
         </p>
         <ul>
-          <li><strong>双轨 SDD（规范驱动开发）</strong>：通过精简且严谨的 Specification，将自然语言意图转换为状态机与接口协议，杜绝 Agent 的发散幻觉。</li>
-          <li><strong>TDD 机器裁判</strong>：在代码生成前建立自动化测试用例，让编译器与测试套件成为客观裁决者，实现 Agent 自主闭环验证。</li>
+          <li><strong>双轨 SDD（规范驱动开发）</strong>：用精简而严谨的 Specification 将需求意图收敛为明确的状态机、数据契约与接口协议，把上下文边界定死，杜绝 Agent 发散与幻觉。</li>
+          <li><strong>TDD 机器裁判</strong>：先立断言与自动化测试，再由 Agent 实现并自测，让编译器与测试套件担任客观裁判，形成可验证的自主闭环。</li>
+          <li><strong>多 Agent 协同与自动化门禁</strong>：结合 Git Worktree 隔离并行、分层 Code Review 流水线与云原生持续交付，把 AI 的吞吐优势转化为可审计、可回滚的工程确定性。</li>
         </ul>
 
         <h2>代表性开源项目</h2>
