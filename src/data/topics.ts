@@ -74,6 +74,7 @@ export const TOPICS: Topic[] = [
     description: '聚焦中小团队高性价比基础设施与现代工程交付闭环：涵盖生产级 K3s 资源池化与 Helm CI/CD 迁移、AI 时代全流程质量门禁、Maven Central 最新规范发布，以及 macOS 工程化终端环境治理。',
     keywords: ['K3s / Helm', 'GitLab CI', '研发基建'],
     postSlugs: [
+      'tiny2fa-offline-mv3-extension-engineering',
       'docker-to-k3s-cicd-migration',
       'macos-terminal-iterm2-ohmyzsh-evolution',
       'ai-code-review-delivery-pipeline',
