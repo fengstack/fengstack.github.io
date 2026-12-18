@@ -2,6 +2,7 @@ export interface ProjectItem {
   name: string;
   description: string;
   tags: string[];
+  homepage: string;
   repo: string;
 }
 
@@ -48,6 +49,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       '基于 Netty 与 Hessian 的轻量级 RPC 治理框架，微内核架构、支持服务治理闭环（熔断、限流、降级、背压）与 Maven Central 发布。',
     tags: ['Java', 'Netty', 'Hessian', 'SPI', '服务治理'],
+    homepage: 'https://yunitytech.top/small-rpc/',
     repo: 'https://github.com/upowerman/small-rpc',
   },
   {
@@ -55,6 +57,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'jOOQ 与 PostGIS 的集成库，纯 JTS、零 GeoTools 依赖，实现类型安全空间数据库 SQL 查询与复杂地理几何对象映射。',
     tags: ['Java', 'jOOQ', 'PostGIS', 'JTS', '空间计算'],
+    homepage: 'https://yunitytech.top/jooq-postgis/',
     repo: 'https://github.com/upowerman/jooq-postgis',
   },
   {
@@ -62,6 +65,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       '轻量级教学分布式事务框架，提炼 Seata 精髓，补全内嵌 TC 协调器、全局行锁、防脏写核验与双物理库可观察 AT 模式闭环。',
     tags: ['Java', '分布式事务', 'Seata AT', 'Druid AST', 'H2'],
+    homepage: 'https://blog.yunitytech.top/simple-seata/',
     repo: 'https://github.com/fengstack/simple-seata',
   },
 ];

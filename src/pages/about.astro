@@ -91,7 +91,7 @@ const altGithubHandle = SITE.altGithubUrl.replace(/^https?:\/\/github\.com\//, '
         <ul>
           {PROJECTS.map((proj) => (
             <li>
-              <a href={proj.repo} target="_blank" rel="noopener noreferrer"><strong><code>{proj.name}</code></strong></a>：{proj.description}
+              <a href={proj.homepage} target="_blank" rel="noopener noreferrer"><strong><code>{proj.name}</code></strong></a>：{proj.description}
             </li>
           ))}
         </ul>
