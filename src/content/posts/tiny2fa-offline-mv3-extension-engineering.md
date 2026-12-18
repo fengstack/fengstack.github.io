@@ -2,11 +2,12 @@
 title: "自己动手写一个轻量 MV3 2FA 扩展：从跨设备同步痛点到自动上架"
 description: "记录一次动手写 Tiny2FA Authenticator（Edge / Chrome / Firefox MV3）的完整过程：因为常用 Chrome 和 Edge、换电脑又需要同步，而现有扩展要么年久失修要么过于臃肿，干脆自己用原生 Web Crypto（PBKDF2 + AES-256-GCM）、storage.sync、三层隔离、12 项 E2E 测试和 Edge Publish API v1.1 搭一个轻量干净的轮子。"
 publishDate: 2026-12-17
+updatedDate: 2026-12-18
 tags: ["浏览器扩展", "MV3", "Web Crypto", "Playwright", "CI/CD"]
 readTime: "约 12 分钟"
 refLink:
-  text: "GitHub 仓库：upowerman/tiny2FA"
-  url: "https://github.com/upowerman/tiny2FA"
+  text: "项目官网：Tiny2FA Authenticator"
+  url: "https://yunitytech.top/tiny2FA/"
 ---
 
 现在用各类开发平台、云服务、GitHub、邮箱，基本全都要开 2FA。平时电脑前用 Chrome 和 Edge 的时间最多，每次登录都要专门摸手机看一眼验证码实在麻烦；可真要用浏览器扩展，去商店翻了一圈现有方案，结果都不太顺手：
@@ -16,7 +17,7 @@ refLink:
 
 而我自己的诉求其实很简单：**日常打开浏览器就能拿码，最好能跟着 Chrome / Edge 账号走，换台电脑登录同一套账号数据还在；平时不用外网请求、体积轻量，密码存在本地放心。**
 
-既然现成的要么老、要么重，干脆基于原开源 Authenticator 的协议思路自己动手写一个——**Tiny2FA**。这篇文章就按折腾顺序记录一下从技术选型、安全边界、UI 打磨到自动化测试、上架 Edge 商店的整套过程。
+既然现成的要么老、要么重，干脆基于原开源 Authenticator 的协议思路自己动手写一个——**Tiny2FA**（现已正式上架 [Microsoft Edge Add-ons 商店](https://microsoftedge.microsoft.com/addons/detail/tiny2fa-authenticator/jpcokajaijlillgnidchnfgmacailjem)，并上线了[项目官网](https://yunitytech.top/tiny2FA/)）。这篇文章就按折腾顺序记录一下从技术选型、安全边界、UI 打磨到自动化测试、上架 Edge 商店的整套过程。
 
 ---
 
@@ -180,7 +181,11 @@ export function hostMatchesRule(siteHost: string, ruleHost: string): boolean {
 
 ## 六、 最后一公里：Edge 上架与 GitHub Actions 自动发版
 
-打磨完自己用顺手了，顺便把包提交到 Microsoft Edge Add-ons 商店（`v1.0.0` 目前还在审核队列中，后续版本准备好了 `v2.1.3`）。
+打磨完自己用顺手了，顺便把包提交到了 Microsoft Edge Add-ons 商店。目前已经审核通过正式上线，并且跑通了后续版本的自动发版迭代（当前已发布至 `v2.1.5`），可以直接从商店安装：
+
+* **Microsoft Edge Add-ons 商店**：[Tiny2FA Authenticator](https://microsoftedge.microsoft.com/addons/detail/tiny2fa-authenticator/jpcokajaijlillgnidchnfgmacailjem)（支持后续自动更新）
+* **项目官网**：[yunitytech.top/tiny2FA](https://yunitytech.top/tiny2FA/)
+* **Chrome / Firefox 离线包**：[GitHub Releases](https://github.com/upowerman/tiny2FA/releases/latest)
 
 传商店和配置自动发版时踩了两个挺实用的信息差：
 
@@ -205,7 +210,7 @@ export function hostMatchesRule(siteHost: string, ruleHost: string): boolean {
           npx wxt submit "${ARGS[@]}"
 ```
 
-以后第一版在网页后台审核通过，往后每次改完代码只需要打一个 `v*` 标签推上去，GitHub Actions 就会自动跑验证、生成 Edge / Chrome / Firefox 压缩包、建好 GitHub Release 并直接把 Edge 包传上去提审。唯一需要注意的，就是微软这套 Publish API Key 默认有有效期（大约 72 天），到期回后台点一下 Renew 顺便更新一下 GitHub Secret 就行。
+第一版审核通过上线之后，这套自动发版链路就已经完全跑起来了——像后续的 `v2.1.4`、`v2.1.5` 更新，改完代码只需要打一个 `v*` 标签推上去，GitHub Actions 就会自动跑验证、生成 Edge / Chrome / Firefox 压缩包、建好 GitHub Release 并直接把 Edge 包传上去提审。唯一需要注意的，就是微软这套 Publish API Key 默认有有效期（大约 72 天），到期回后台点一下 Renew 顺便更新一下 GitHub Secret 就行。
 
 ---
 
@@ -213,4 +218,8 @@ export function hostMatchesRule(siteHost: string, ruleHost: string): boolean {
 
 本来只是因为平时用 Chrome 和 Edge 找不到称手的轻量 2FA 扩展、换电脑又怕麻烦才自己动手写的小工具，实际一轮从底层加密、安全审计、真实浏览器 E2E 测试再到商店自动发布流程走下来，反而觉得把这些基础设施搭稳后特别省心——后面不管自己日常用还是继续小步迭代，心里都有底得多。
 
-源码和发布包都已经开源在 [upowerman/tiny2FA](https://github.com/upowerman/tiny2FA)，有同样“嫌手机看码麻烦、想要个干净离线且支持浏览器账号同步扩展”的朋友欢迎自取或提建议。
+项目目前已经正式上线，如果你也有“嫌手机看码麻烦、想要个干净离线且支持浏览器账号同步扩展”的需求，可以直接安装体验或提建议：
+
+* **Edge 商店一键安装**：[Microsoft Edge Add-ons · Tiny2FA Authenticator](https://microsoftedge.microsoft.com/addons/detail/tiny2fa-authenticator/jpcokajaijlillgnidchnfgmacailjem)
+* **项目官网与特性演示**：[yunitytech.top/tiny2FA](https://yunitytech.top/tiny2FA/)
+* **源码与 Chrome / Firefox 离线包**：[github.com/upowerman/tiny2FA](https://github.com/upowerman/tiny2FA)
