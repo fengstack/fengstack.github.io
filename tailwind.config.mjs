@@ -14,6 +14,7 @@ export default {
           contrast: 'var(--color-accent-contrast)',
         },
         success: 'var(--color-success)',
+        danger: 'var(--color-danger)',
         surface: {
           DEFAULT: 'var(--color-surface)',
           hover: 'var(--color-surface-hover)',
@@ -23,6 +24,7 @@ export default {
           bg: 'var(--color-tag-bg)',
           fg: 'var(--color-tag-fg)',
         },
+        'logo-plate': 'var(--color-logo-plate)',
       },
       fontFamily: {
         serif: [

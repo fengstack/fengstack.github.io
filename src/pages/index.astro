@@ -43,7 +43,7 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
           <div class="mt-7 flex flex-wrap items-center gap-3">
             <a
               href="/post/"
-              class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-accent-contrast shadow-sm hover:opacity-90 transition-opacity"
+              class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-accent-contrast shadow-sm hover:bg-accent-hover transition-colors"
             >
               <BookOpen class="h-4 w-4" />
               <span>阅读全部文章</span>
@@ -428,7 +428,7 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
                       alt={item.repo}
                       width="36"
                       height="36"
-                      class="h-9 w-9 rounded-md object-contain border border-line bg-white/95 dark:bg-white/90 p-1"
+                      class="h-9 w-9 rounded-md object-contain border border-line bg-logo-plate p-1"
                       decoding="async"
                     />
                   </a>

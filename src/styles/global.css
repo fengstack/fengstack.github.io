@@ -4,6 +4,7 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
   /* Editorial Technology Publication - Light Theme (Warm Paper × Deep Cobalt) */
   --color-bg: #FAF9F6;
   --color-fg: #1E1D1B;
@@ -12,6 +13,7 @@
   --color-accent-hover: #1A436B;
   --color-accent-contrast: #FFFFFF;
   --color-success: #2B6B53;
+  --color-danger: #B43C2E;
   --color-surface: #F0EFEA;
   --color-surface-hover: #E7E5DE;
   --color-line: #E2E0DA;
@@ -19,6 +21,7 @@
   --color-tag-fg: #4B4945;
   --color-code-bg: #F4F3EE;
   --color-code-border: #E0DDD5;
+  --color-logo-plate: #FAF9F6;
   --radius: 6px;
   --font-serif: "Source Serif 4", "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -27,6 +30,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --color-bg: #141413;
     --color-fg: #E8E6E3;
     --color-muted: #9C9891;
@@ -34,6 +38,7 @@
     --color-accent-hover: #9CC2E8;
     --color-accent-contrast: #141413;
     --color-success: #6BB397;
+    --color-danger: #E57A6B;
     --color-surface: #1F1E1C;
     --color-surface-hover: #292724;
     --color-line: #302E2A;
@@ -41,10 +46,12 @@
     --color-tag-fg: #B8B4AC;
     --color-code-bg: #1A1917;
     --color-code-border: #302E2A;
+    --color-logo-plate: #EAE8E1;
   }
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   /* Editorial Technology Publication - Refined Dark Theme */
   --color-bg: #141413;
   --color-fg: #E8E6E3;
@@ -53,6 +60,7 @@
   --color-accent-hover: #9CC2E8;
   --color-accent-contrast: #141413;
   --color-success: #6BB397;
+  --color-danger: #E57A6B;
   --color-surface: #1F1E1C;
   --color-surface-hover: #292724;
   --color-line: #302E2A;
@@ -60,6 +68,7 @@
   --color-tag-fg: #B8B4AC;
   --color-code-bg: #1A1917;
   --color-code-border: #302E2A;
+  --color-logo-plate: #EAE8E1;
 }
 
 /* Base resets & typography */
@@ -227,11 +236,11 @@ time,
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
-  transition: opacity 0.15s ease;
+  transition: color 0.15s ease;
 }
 
 .editorial-prose a:hover {
-  opacity: 0.8;
+  color: var(--color-accent-hover);
 }
 
 .editorial-prose strong {
