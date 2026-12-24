@@ -13,6 +13,7 @@ export default {
           hover: 'var(--color-accent-hover)',
           contrast: 'var(--color-accent-contrast)',
         },
+        seal: 'var(--color-seal)',
         success: 'var(--color-success)',
         danger: 'var(--color-danger)',
         surface: {
