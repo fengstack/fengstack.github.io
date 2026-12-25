@@ -11,8 +11,8 @@ const isPost = pathname.startsWith('/post');
 <header id="siteHeader" class="site-header sticky top-0 z-40 w-full">
   <div class="wrap-container flex h-16 items-center justify-between">
     <!-- Brand / Me -->
-    <a href="/" class="flex items-center gap-2.5 font-serif text-lg font-semibold tracking-[-0.015em] text-fg transition-opacity hover:opacity-80">
-      <img src="/images/logo.svg" alt="fengstack" width="24" height="24" class="h-6 w-6 rounded object-contain" />
+    <a href="/" class="group flex items-center gap-2.5 font-serif text-lg font-semibold tracking-[-0.015em] text-fg transition-colors duration-[180ms] hover:text-accent">
+      <img src="/images/logo.svg" alt="fengstack" width="24" height="24" class="h-6 w-6 rounded object-contain transition-transform duration-[180ms] motion-safe:group-hover:scale-[1.04]" />
       <span>fengstack</span>
     </a>
 
@@ -21,28 +21,28 @@ const isPost = pathname.startsWith('/post');
       <a
         href="/"
         aria-current={isHome ? 'page' : undefined}
-        class={`relative inline-flex h-full items-center px-3.5 transition-colors hover:text-fg ${isHome ? 'text-fg font-semibold after:absolute after:inset-x-3.5 after:bottom-0 after:h-[2px] after:bg-accent' : ''}`}
+        class={`relative inline-flex h-full items-center px-3.5 transition-colors duration-[180ms] hover:text-fg after:absolute after:inset-x-3.5 after:bottom-0 after:h-[2px] after:transition-opacity after:duration-[180ms] ${isHome ? 'text-fg font-semibold after:bg-accent after:opacity-100' : 'after:bg-line-hover after:opacity-0 hover:after:opacity-100'}`}
       >
         首页
       </a>
       <a
         href="/topic/"
         aria-current={isTopic ? 'page' : undefined}
-        class={`relative inline-flex h-full items-center px-3.5 transition-colors hover:text-fg ${isTopic ? 'text-fg font-semibold after:absolute after:inset-x-3.5 after:bottom-0 after:h-[2px] after:bg-accent' : ''}`}
+        class={`relative inline-flex h-full items-center px-3.5 transition-colors duration-[180ms] hover:text-fg after:absolute after:inset-x-3.5 after:bottom-0 after:h-[2px] after:transition-opacity after:duration-[180ms] ${isTopic ? 'text-fg font-semibold after:bg-accent after:opacity-100' : 'after:bg-line-hover after:opacity-0 hover:after:opacity-100'}`}
       >
         专题
       </a>
       <a
         href="/post/"
         aria-current={isPost ? 'page' : undefined}
-        class={`relative inline-flex h-full items-center px-3.5 transition-colors hover:text-fg ${isPost ? 'text-fg font-semibold after:absolute after:inset-x-3.5 after:bottom-0 after:h-[2px] after:bg-accent' : ''}`}
+        class={`relative inline-flex h-full items-center px-3.5 transition-colors duration-[180ms] hover:text-fg after:absolute after:inset-x-3.5 after:bottom-0 after:h-[2px] after:transition-opacity after:duration-[180ms] ${isPost ? 'text-fg font-semibold after:bg-accent after:opacity-100' : 'after:bg-line-hover after:opacity-0 hover:after:opacity-100'}`}
       >
         文章
       </a>
       <a
         href="/about/"
         aria-current={isAbout ? 'page' : undefined}
-        class={`relative inline-flex h-full items-center px-3.5 transition-colors hover:text-fg ${isAbout ? 'text-fg font-semibold after:absolute after:inset-x-3.5 after:bottom-0 after:h-[2px] after:bg-accent' : ''}`}
+        class={`relative inline-flex h-full items-center px-3.5 transition-colors duration-[180ms] hover:text-fg after:absolute after:inset-x-3.5 after:bottom-0 after:h-[2px] after:transition-opacity after:duration-[180ms] ${isAbout ? 'text-fg font-semibold after:bg-accent after:opacity-100' : 'after:bg-line-hover after:opacity-0 hover:after:opacity-100'}`}
       >
         关于我
       </a>
@@ -54,19 +54,19 @@ const isPost = pathname.startsWith('/post');
       <button
         id="searchTriggerBtn"
         type="button"
-        class="inline-flex h-10 sm:h-9 min-w-[40px] items-center justify-center gap-2 rounded-full border border-line bg-surface px-3 sm:px-3.5 text-xs text-muted hover:border-accent hover:text-fg transition-colors"
+        class="group ui-pill-control inline-flex h-10 sm:h-9 min-w-[40px] items-center justify-center gap-2 rounded-full px-3 sm:px-3.5 text-xs"
         aria-label="站内搜索"
       >
-        <Search class="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0" />
+        <Search class="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0 transition-colors group-hover:text-accent" />
         <span class="hidden sm:inline">搜索…</span>
-        <kbd id="searchShortcutKey" class="hidden sm:inline-block rounded-full border border-line bg-bg px-1.5 py-0.5 text-[10px] font-mono text-subtle">⌘K</kbd>
+        <kbd id="searchShortcutKey" class="hidden sm:inline-block rounded-full border border-line bg-bg px-1.5 py-0.5 text-[10px] font-mono text-subtle transition-colors group-hover:border-line-hover group-hover:text-muted">⌘K</kbd>
       </button>
 
       <!-- Theme Toggle -->
       <button
         id="themeToggleBtn"
         type="button"
-        class="inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-line bg-surface text-muted hover:border-accent hover:text-fg transition-colors"
+        class="ui-pill-control inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full"
         aria-label="切换明暗主题"
       >
         <Sun class="hidden dark:block h-4 w-4" />
@@ -77,7 +77,7 @@ const isPost = pathname.startsWith('/post');
       <button
         id="mobileMenuBtn"
         type="button"
-        class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-muted hover:border-accent hover:text-fg transition-colors"
+        class="ui-pill-control md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full"
         aria-label="展开菜单"
         aria-expanded="false"
       >
@@ -88,18 +88,18 @@ const isPost = pathname.startsWith('/post');
   </div>
 
   <!-- Mobile Dropdown Navigation (48px Ergonomic Tap Targets) -->
-  <div id="mobileMenu" class="hidden md:hidden border-b border-line bg-bg px-6 py-2 transition-all">
+  <div id="mobileMenu" class="hidden md:hidden border-b border-line bg-bg px-6 py-2">
     <nav class="flex flex-col divide-y divide-line text-base font-medium text-muted" aria-label="移动端主导航">
-      <a href="/" class={`py-3 transition-colors hover:text-fg mobile-nav-link ${isHome ? 'text-accent font-semibold' : ''}`}>
+      <a href="/" class={`px-6 -mx-6 py-3.5 transition-colors duration-[180ms] hover:bg-surface hover:text-fg active:bg-surface-hover mobile-nav-link ${isHome ? 'text-accent bg-accent-soft font-semibold' : ''}`}>
         首页
       </a>
-      <a href="/topic/" class={`py-3 transition-colors hover:text-fg mobile-nav-link ${isTopic ? 'text-accent font-semibold' : ''}`}>
+      <a href="/topic/" class={`px-6 -mx-6 py-3.5 transition-colors duration-[180ms] hover:bg-surface hover:text-fg active:bg-surface-hover mobile-nav-link ${isTopic ? 'text-accent bg-accent-soft font-semibold' : ''}`}>
         专题
       </a>
-      <a href="/post/" class={`py-3 transition-colors hover:text-fg mobile-nav-link ${isPost ? 'text-accent font-semibold' : ''}`}>
+      <a href="/post/" class={`px-6 -mx-6 py-3.5 transition-colors duration-[180ms] hover:bg-surface hover:text-fg active:bg-surface-hover mobile-nav-link ${isPost ? 'text-accent bg-accent-soft font-semibold' : ''}`}>
         文章
       </a>
-      <a href="/about/" class={`py-3 transition-colors hover:text-fg mobile-nav-link ${isAbout ? 'text-accent font-semibold' : ''}`}>
+      <a href="/about/" class={`px-6 -mx-6 py-3.5 transition-colors duration-[180ms] hover:bg-surface hover:text-fg active:bg-surface-hover mobile-nav-link ${isAbout ? 'text-accent bg-accent-soft font-semibold' : ''}`}>
         关于我
       </a>
     </nav>

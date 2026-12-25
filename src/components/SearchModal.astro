@@ -4,15 +4,15 @@ import { Search, X } from 'lucide-astro';
 
 <div
   id="searchModal"
-  class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm p-4 sm:p-6 md:p-20 overflow-y-auto"
+  class="fixed inset-0 z-50 hidden bg-backdrop backdrop-blur-sm p-4 sm:p-6 md:p-20 overflow-y-auto"
   role="dialog"
   aria-modal="true"
   aria-labelledby="searchModalTitle"
 >
-  <div class="mx-auto max-w-2xl transform rounded-md border border-line bg-bg shadow-2xl transition-all">
+  <div class="mx-auto max-w-2xl transform rounded-md border border-line bg-bg shadow-[var(--color-shadow-elevated)] transition-all">
     <h2 id="searchModalTitle" class="sr-only">站内文章搜索</h2>
     <!-- Search Input Area -->
-    <div class="relative flex items-center border-b border-line px-4 py-3">
+    <div class="relative flex items-center border-b border-line focus-within:border-accent transition-colors duration-[180ms] px-4 py-3">
       <Search class="h-5 w-5 text-subtle shrink-0" />
       <input
         id="modalSearchInput"
@@ -25,7 +25,7 @@ import { Search, X } from 'lucide-astro';
       <button
         id="searchModalClose"
         type="button"
-        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted hover:text-fg hover:bg-surface transition-colors"
+        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-transparent text-muted hover:border-line hover:bg-surface hover:text-fg active:bg-surface-hover transition-colors duration-[180ms]"
         aria-label="关闭搜索"
       >
         <X class="h-5 w-5" />
@@ -255,11 +255,11 @@ import { Search, X } from 'lucide-astro';
       const a = document.createElement('a');
       a.href = `/post/${item.slug}/`;
       a.className =
-        'search-result-item flex flex-col gap-1 rounded-md p-3 text-left transition-colors hover:bg-surface focus:bg-surface outline-none';
+        'search-result-item group flex flex-col gap-1 rounded-md border-l-2 border-transparent p-3 text-left transition-colors duration-[180ms] hover:bg-surface hover:border-line-hover active:bg-surface-hover focus-visible:bg-surface focus-visible:border-accent outline-none';
       a.dataset.index = String(idx);
 
       const titleEl = document.createElement('div');
-      titleEl.className = 'font-serif font-semibold text-fg text-sm';
+      titleEl.className = 'search-result-title font-serif font-semibold text-fg text-sm transition-colors duration-[180ms] group-hover:text-accent';
       appendHighlightedText(titleEl, item.title, tokens);
 
       const descEl = document.createElement('div');
@@ -267,7 +267,7 @@ import { Search, X } from 'lucide-astro';
       appendHighlightedText(descEl, item.description, tokens);
 
       const metaEl = document.createElement('div');
-      metaEl.className = 'mt-1 flex flex-wrap items-center gap-3 text-[11px] text-muted font-mono';
+      metaEl.className = 'mt-1 flex flex-wrap items-center gap-3 text-[11px] text-subtle font-mono';
 
       const dateEl = document.createElement('span');
       dateEl.textContent = item.date;
@@ -281,7 +281,7 @@ import { Search, X } from 'lucide-astro';
 
       if (item.series) {
         const seriesEl = document.createElement('span');
-        seriesEl.className = 'rounded-full bg-accent-soft px-2 py-0.5 font-sans text-[11px] text-accent';
+        seriesEl.className = 'ui-series-badge rounded-full px-2 py-0.5 font-sans text-[11px]';
         appendHighlightedText(seriesEl, item.series, tokens);
         metaEl.appendChild(seriesEl);
       }
@@ -393,11 +393,18 @@ import { Search, X } from 'lucide-astro';
 
   function updateSelection(items: NodeListOf<Element>) {
     items.forEach((it, idx) => {
+      const titleEl = it.querySelector('.search-result-title');
       if (idx === selectedIndex) {
-        it.classList.add('bg-surface');
+        it.classList.add('bg-surface', 'border-accent');
+        it.classList.remove('border-transparent');
+        titleEl?.classList.add('text-accent');
+        it.setAttribute('aria-selected', 'true');
         it.scrollIntoView({ block: 'nearest' });
       } else {
-        it.classList.remove('bg-surface');
+        it.classList.remove('bg-surface', 'border-accent');
+        it.classList.add('border-transparent');
+        titleEl?.classList.remove('text-accent');
+        it.removeAttribute('aria-selected');
       }
     });
   }

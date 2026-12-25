@@ -18,21 +18,21 @@ const githubHostPath = SITE.githubUrl.replace(/^https?:\/\//, '');
         href={SITE.githubUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="hover:text-fg transition-colors"
+        class="py-1 hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]"
       >
         {githubHostPath}
       </a>
       <span class="text-sep" aria-hidden="true">/</span>
       <a
         href="/topic/"
-        class="hover:text-fg transition-colors"
+        class="py-1 hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]"
       >
         技术专题
       </a>
       <span class="text-sep" aria-hidden="true">/</span>
       <a
         href={SITE.rssPath}
-        class="hover:text-fg transition-colors"
+        class="py-1 hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]"
         title="RSS 2.0 订阅源"
       >
         RSS 订阅
@@ -40,7 +40,7 @@ const githubHostPath = SITE.githubUrl.replace(/^https?:\/\//, '');
       <span class="text-sep" aria-hidden="true">/</span>
       <a
         href="/sitemap.xml"
-        class="hover:text-fg transition-colors"
+        class="py-1 hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]"
         title="XML 站点地图"
       >
         Sitemap
@@ -48,7 +48,7 @@ const githubHostPath = SITE.githubUrl.replace(/^https?:\/\//, '');
       <span class="text-sep" aria-hidden="true">/</span>
       <a
         href={`mailto:${SITE.email}`}
-        class="hover:text-fg transition-colors"
+        class="py-1 hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]"
       >
         联系邮箱
       </a>

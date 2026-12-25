@@ -36,7 +36,7 @@ const breadcrumbs = [
   <div class="wrap-container py-12">
     <!-- Breadcrumbs -->
     <nav class="mb-6 flex items-center gap-2 text-xs font-mono text-subtle" aria-label="面包屑导航">
-      <a href="/" class="hover:text-fg transition-colors">首页</a>
+      <a href="/" class="hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]">首页</a>
       <span class="text-sep" aria-hidden="true">/</span>
       <span class="text-fg">技术文章</span>
     </nav>
@@ -59,7 +59,7 @@ const breadcrumbs = [
         {TOPICS.map((topic) => (
           <a
             href={`/topic/${topic.slug}/`}
-            class="inline-flex min-h-[34px] sm:min-h-[30px] items-center rounded-full border border-line bg-surface px-3 py-1 text-xs font-mono text-muted hover:border-accent hover:text-accent transition-colors"
+            class="ui-chip inline-flex min-h-[34px] sm:min-h-[30px] items-center rounded-full px-3 py-1 text-xs font-mono text-muted"
           >
             {topic.name}
           </a>
@@ -75,7 +75,7 @@ const breadcrumbs = [
             id="listSearchInput"
             type="search"
             placeholder="在当前列表中筛选文章标题、摘要或标签…"
-            class="w-full rounded-none border-0 border-b border-line bg-transparent pl-7 pr-2 py-3 text-base sm:text-sm text-fg placeholder:text-subtle transition-colors focus:border-accent focus:outline-none"
+            class="w-full rounded-none border-0 border-b border-line bg-transparent pl-7 pr-2 py-3 text-base sm:text-sm text-fg placeholder:text-subtle transition-[border-color,box-shadow] duration-[180ms] focus:border-accent focus:shadow-[0_1px_0_0_var(--color-accent)] focus:outline-none"
             autocomplete="off"
           />
         </div>
@@ -84,7 +84,7 @@ const breadcrumbs = [
         <div class="flex flex-wrap items-center gap-2 pt-1" id="tagFilterContainer">
           <button
             type="button"
-            class="tag-pill active inline-flex min-h-[36px] sm:min-h-[32px] items-center rounded-full border border-fg bg-fg px-3.5 py-1 text-xs font-mono font-semibold text-bg transition-colors"
+            class="tag-pill active inline-flex min-h-[36px] sm:min-h-[32px] items-center rounded-full border border-fg bg-fg px-3.5 py-1 text-xs font-mono font-semibold text-bg transition-colors duration-[180ms] hover:border-accent hover:bg-accent hover:text-accent-contrast active:bg-accent-hover"
             data-tag="all"
           >
             全部 ({sortedPosts.length})
@@ -92,7 +92,7 @@ const breadcrumbs = [
           {allTags.map(([tag, count], idx) => (
             <button
               type="button"
-              class={`tag-pill inline-flex min-h-[36px] sm:min-h-[32px] items-center rounded-full border border-line bg-bg px-3.5 py-1 text-xs font-mono text-muted transition-colors hover:border-accent hover:text-accent${idx >= visibleTagLimit ? ' hidden extra-tag-pill' : ''}`}
+              class={`tag-pill inline-flex min-h-[36px] sm:min-h-[32px] items-center rounded-full border border-line bg-bg px-3.5 py-1 text-xs font-mono text-muted transition-colors duration-[180ms] hover:border-accent hover:bg-surface hover:text-accent active:bg-surface-hover${idx >= visibleTagLimit ? ' hidden extra-tag-pill' : ''}`}
               data-tag={tag}
             >
               {tag} <span class="ml-1 text-[10px] opacity-70">({count})</span>
@@ -104,7 +104,7 @@ const breadcrumbs = [
               type="button"
               aria-expanded="false"
               data-total-tags={allTags.length}
-              class="inline-flex min-h-[36px] sm:min-h-[32px] items-center rounded-full border border-dashed border-line bg-transparent px-3.5 py-1 text-xs font-mono text-accent transition-colors hover:border-accent hover:bg-surface"
+              class="inline-flex min-h-[36px] sm:min-h-[32px] items-center rounded-full border border-dashed border-line bg-transparent px-3.5 py-1 text-xs font-mono text-accent transition-colors duration-[180ms] hover:border-accent hover:bg-surface active:bg-surface-hover"
             >
               展开全部标签 ({allTags.length})
             </button>
@@ -117,7 +117,7 @@ const breadcrumbs = [
           <button
             id="resetFiltersBtn"
             type="button"
-            class="text-accent hover:underline"
+            class="text-accent hover:text-accent-hover hover:underline underline-offset-4 decoration-accent-border transition-colors duration-[180ms]"
           >
             重置筛选
           </button>
@@ -137,24 +137,24 @@ const breadcrumbs = [
           const edgePaddingClass = `${idx === 0 ? ' pt-7' : ''}${idx === sortedPosts.length - 1 ? ' pb-7' : ''}`;
           return (
             <li
-              class={`post-item py-7 transition-opacity${edgePaddingClass}`}
+              class={`post-item editorial-row py-7 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded-[var(--radius)]${edgePaddingClass}`}
               data-title={post.data.title.toLowerCase()}
               data-desc={post.data.description.toLowerCase()}
               data-tags={post.data.tags.join(',').toLowerCase()}
             >
               <div class="flex flex-col gap-2">
-                <div class="flex items-center gap-3 text-xs font-mono text-subtle">
+                <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-subtle">
                   <time datetime={dateStr}>{dateStr}</time>
                   {post.data.readTime && <span>· {post.data.readTime}</span>}
                   {post.data.series && (
-                    <span class="rounded-full bg-surface border border-line px-2 py-0.5 text-accent font-sans text-[11px]">
+                    <span class="ui-series-badge rounded-full px-2 py-0.5 font-sans text-[11px]">
                       {post.data.series.name}
                     </span>
                   )}
                 </div>
 
-                <h2 class="font-serif text-lg sm:text-xl font-semibold tracking-[-0.01em] leading-snug text-fg">
-                  <a href={`/post/${post.slug}/`} class="block hover:text-accent transition-colors">
+                <h2 class="font-serif text-lg sm:text-xl font-semibold tracking-[-0.01em] leading-snug">
+                  <a href={`/post/${post.slug}/`} class="editorial-row-title block">
                     {post.data.title}
                   </a>
                 </h2>
@@ -168,7 +168,7 @@ const breadcrumbs = [
                     <a
                       href={`/post/?tag=${encodeURIComponent(t)}`}
                       data-inline-tag={t}
-                      class="inline-tag-link rounded-full border border-transparent bg-tag-bg px-2.5 py-0.5 text-xs text-tag-fg font-mono hover:border-accent hover:text-accent transition-colors"
+                      class="inline-tag-link ui-tag rounded-full px-2.5 py-0.5 text-xs font-mono"
                     >
                       {t}
                     </a>
@@ -235,11 +235,45 @@ const breadcrumbs = [
     tagPills.forEach((pill) => {
       const isSelected = (pill.dataset.tag || 'all').toLowerCase() === selectedTag.toLowerCase();
       if (isSelected) {
-        pill.classList.add('active', 'border-fg', 'bg-fg', 'text-bg', 'font-semibold');
-        pill.classList.remove('border-line', 'bg-bg', 'text-muted', 'hover:border-accent', 'hover:text-accent');
+        pill.classList.add(
+          'active',
+          'border-fg',
+          'bg-fg',
+          'text-bg',
+          'font-semibold',
+          'hover:border-accent',
+          'hover:bg-accent',
+          'hover:text-accent-contrast',
+          'active:bg-accent-hover'
+        );
+        pill.classList.remove(
+          'border-line',
+          'bg-bg',
+          'text-muted',
+          'hover:bg-surface',
+          'hover:text-accent',
+          'active:bg-surface-hover'
+        );
       } else {
-        pill.classList.remove('active', 'border-fg', 'bg-fg', 'text-bg', 'font-semibold');
-        pill.classList.add('border-line', 'bg-bg', 'text-muted', 'hover:border-accent', 'hover:text-accent');
+        pill.classList.remove(
+          'active',
+          'border-fg',
+          'bg-fg',
+          'text-bg',
+          'font-semibold',
+          'hover:bg-accent',
+          'hover:text-accent-contrast',
+          'active:bg-accent-hover'
+        );
+        pill.classList.add(
+          'border-line',
+          'bg-bg',
+          'text-muted',
+          'hover:border-accent',
+          'hover:bg-surface',
+          'hover:text-accent',
+          'active:bg-surface-hover'
+        );
       }
     });
   }

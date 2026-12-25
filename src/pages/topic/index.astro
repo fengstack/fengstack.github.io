@@ -20,7 +20,7 @@ const breadcrumbs = [
   <div class="wrap-container py-12">
     <!-- Breadcrumbs -->
     <nav class="mb-6 flex items-center gap-2 text-xs font-mono text-subtle" aria-label="面包屑导航">
-      <a href="/" class="hover:text-fg transition-colors">首页</a>
+      <a href="/" class="hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]">首页</a>
       <span class="text-sep" aria-hidden="true">/</span>
       <span class="text-fg">技术专题</span>
     </nav>
@@ -43,7 +43,7 @@ const breadcrumbs = [
         return (
           <a
             href={`/topic/${topic.slug}/`}
-            class="group flex flex-col justify-between border-r border-b border-line bg-bg p-6 sm:p-7 transition-colors hover:bg-surface"
+            class="editorial-grid-card group flex flex-col justify-between border-r border-b border-line p-6 sm:p-7"
           >
             <div>
               <div class="flex items-center justify-between gap-2 font-mono text-xs mb-3.5">
@@ -52,13 +52,13 @@ const breadcrumbs = [
                   <span class="text-sep" aria-hidden="true">/</span>
                   <span class="text-subtle">{topic.subtitle}</span>
                 </span>
-                <span class="inline-flex items-center gap-1 text-[11px] text-subtle group-hover:text-accent transition-colors shrink-0">
+                <span class="inline-flex items-center gap-1 text-[11px] text-subtle group-hover:text-accent transition-colors duration-[180ms] shrink-0">
                   <span>{posts.length} 篇</span>
-                  <ArrowUpRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight class="h-3.5 w-3.5 transition-transform duration-[180ms] motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
                 </span>
               </div>
 
-              <h2 class="font-serif text-xl font-semibold tracking-[-0.01em] text-fg group-hover:text-accent transition-colors leading-snug mb-3">
+              <h2 class="font-serif text-xl font-semibold tracking-[-0.01em] text-fg group-hover:text-accent transition-colors duration-[180ms] leading-snug mb-3">
                 {topic.name}
               </h2>
 

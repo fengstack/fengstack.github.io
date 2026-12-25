@@ -17,18 +17,24 @@ export default {
           contrast: 'var(--color-accent-contrast)',
           soft: 'var(--color-accent-soft)',
           highlight: 'var(--color-accent-highlight)',
+          border: 'var(--color-accent-border)',
         },
         success: 'var(--color-success)',
         danger: 'var(--color-danger)',
         surface: {
           DEFAULT: 'var(--color-surface)',
           hover: 'var(--color-surface-hover)',
+          active: 'var(--color-surface-active)',
         },
-        line: 'var(--color-line)',
+        line: {
+          DEFAULT: 'var(--color-line)',
+          hover: 'var(--color-line-hover)',
+        },
         tag: {
           bg: 'var(--color-tag-bg)',
           fg: 'var(--color-tag-fg)',
         },
+        backdrop: 'var(--color-backdrop)',
         'logo-plate': 'var(--color-logo-plate)',
       },
       fontFamily: {

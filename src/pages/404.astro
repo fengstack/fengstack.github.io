@@ -25,44 +25,44 @@ import { Home, BookOpen, User, ArrowLeft } from 'lucide-astro';
       <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-line w-full text-left">
         <a
           href="/"
-          class="flex items-center gap-3 border-r border-b border-line bg-bg p-4 hover:bg-surface transition-colors"
+          class="editorial-grid-card group flex items-center gap-3 border-r border-b border-line p-4"
         >
-          <Home class="h-4 w-4 text-accent shrink-0" />
+          <Home class="h-4 w-4 text-accent shrink-0 transition-transform duration-[180ms] motion-safe:group-hover:scale-105" />
           <div>
-            <div class="font-serif text-sm font-semibold text-fg">返回首页</div>
+            <div class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors duration-[180ms]">返回首页</div>
             <div class="text-xs text-muted">回到个人品牌主页</div>
           </div>
         </a>
 
         <a
           href="/post/"
-          class="flex items-center gap-3 border-r border-b border-line bg-bg p-4 hover:bg-surface transition-colors"
+          class="editorial-grid-card group flex items-center gap-3 border-r border-b border-line p-4"
         >
-          <BookOpen class="h-4 w-4 text-accent shrink-0" />
+          <BookOpen class="h-4 w-4 text-accent shrink-0 transition-transform duration-[180ms] motion-safe:group-hover:scale-105" />
           <div>
-            <div class="font-serif text-sm font-semibold text-fg">技术文章</div>
+            <div class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors duration-[180ms]">技术文章</div>
             <div class="text-xs text-muted">查看全部技术博文</div>
           </div>
         </a>
 
         <a
           href="/#projects"
-          class="flex items-center gap-3 border-r border-b border-line bg-bg p-4 hover:bg-surface transition-colors"
+          class="editorial-grid-card group flex items-center gap-3 border-r border-b border-line p-4"
         >
-          <User class="h-4 w-4 text-accent shrink-0" />
+          <User class="h-4 w-4 text-accent shrink-0 transition-transform duration-[180ms] motion-safe:group-hover:scale-105" />
           <div>
-            <div class="font-serif text-sm font-semibold text-fg">开源项目</div>
+            <div class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors duration-[180ms]">开源项目</div>
             <div class="text-xs text-muted">了解个人开源代表作</div>
           </div>
         </a>
 
         <a
           href="/about/"
-          class="flex items-center gap-3 border-r border-b border-line bg-bg p-4 hover:bg-surface transition-colors"
+          class="editorial-grid-card group flex items-center gap-3 border-r border-b border-line p-4"
         >
-          <ArrowLeft class="h-4 w-4 text-accent shrink-0" />
+          <ArrowLeft class="h-4 w-4 text-accent shrink-0 transition-transform duration-[180ms] motion-safe:group-hover:-translate-x-0.5" />
           <div>
-            <div class="font-serif text-sm font-semibold text-fg">关于我</div>
+            <div class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors duration-[180ms]">关于我</div>
             <div class="text-xs text-muted">作者介绍与技术栈</div>
           </div>
         </a>

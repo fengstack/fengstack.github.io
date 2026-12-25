@@ -19,12 +19,12 @@ const filteredHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
         <span>目录 · Contents</span>
       </div>
     )}
-    <ul class="flex flex-col gap-1 border-l border-line text-muted">
+    <ul class="flex flex-col gap-0.5 border-l border-line text-muted">
       {filteredHeadings.map((h) => (
         <li class="relative">
           <a
             href={`#${h.slug}`}
-            class={`toc-link block py-1.5 lg:py-1 pr-1 -ml-px border-l-2 border-transparent hover:text-fg transition-colors line-clamp-2 leading-snug ${
+            class={`toc-link block py-1.5 lg:py-1 pr-2 -ml-px rounded-r border-l-2 border-transparent hover:bg-surface hover:border-line-hover hover:text-fg active:bg-surface-hover transition-colors duration-[180ms] line-clamp-2 leading-snug ${
               h.depth === 3 ? 'pl-6 text-[11px]' : 'pl-3 font-medium'
             }`}
             data-slug={h.slug}
@@ -105,6 +105,7 @@ const filteredHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
         link.classList.toggle('text-accent', isActive);
         link.classList.toggle('font-semibold', isActive);
         link.classList.toggle('border-accent', isActive);
+        link.classList.toggle('bg-accent-soft', isActive);
         link.classList.toggle('text-muted', !isActive);
         link.classList.toggle('border-transparent', !isActive);
         if (isActive) {

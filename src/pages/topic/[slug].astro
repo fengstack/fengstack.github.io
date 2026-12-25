@@ -65,9 +65,9 @@ const jsonLd = {
   <div class="wrap-container py-12">
     <!-- Breadcrumbs -->
     <nav class="mb-6 flex items-center gap-2 text-xs font-mono text-subtle" aria-label="面包屑导航">
-      <a href="/" class="hover:text-fg transition-colors">首页</a>
+      <a href="/" class="hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]">首页</a>
       <span class="text-sep" aria-hidden="true">/</span>
-      <a href="/topic/" class="hover:text-fg transition-colors">技术专题</a>
+      <a href="/topic/" class="hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]">技术专题</a>
       <span class="text-sep" aria-hidden="true">/</span>
       <span class="text-fg">{topic.name}</span>
     </nav>
@@ -98,20 +98,20 @@ const jsonLd = {
         {posts.map((post) => {
           const dateStr = post.data.publishDate.toISOString().slice(0, 10);
           return (
-            <li class="py-7">
+            <li class="editorial-row py-7 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded-[var(--radius)]">
               <article class="flex flex-col gap-2">
-                <div class="flex items-center gap-3 text-xs font-mono text-subtle">
+                <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-subtle">
                   <time datetime={dateStr}>{dateStr}</time>
                   {post.data.readTime && <span>· {post.data.readTime}</span>}
                   {post.data.series && (
-                    <span class="rounded-full border border-line bg-surface px-2 py-0.5 text-accent font-sans text-[11px]">
+                    <span class="ui-series-badge rounded-full px-2 py-0.5 font-sans text-[11px]">
                       {post.data.series.name}
                     </span>
                   )}
                 </div>
 
-                <h2 class="font-serif text-lg sm:text-xl font-semibold tracking-[-0.01em] leading-snug text-fg">
-                  <a href={`/post/${post.slug}/`} class="block hover:text-accent transition-colors">
+                <h2 class="font-serif text-lg sm:text-xl font-semibold tracking-[-0.01em] leading-snug">
+                  <a href={`/post/${post.slug}/`} class="editorial-row-title block">
                     {post.data.title}
                   </a>
                 </h2>
@@ -124,7 +124,7 @@ const jsonLd = {
                   {post.data.tags.map((t) => (
                     <a
                       href={`/post/?tag=${encodeURIComponent(t)}`}
-                      class="rounded-full border border-transparent bg-tag-bg px-2.5 py-0.5 text-xs text-tag-fg font-mono hover:border-accent hover:text-accent transition-colors"
+                      class="ui-tag rounded-full px-2.5 py-0.5 text-xs font-mono"
                     >
                       {t}
                     </a>
@@ -141,9 +141,9 @@ const jsonLd = {
     <div class="mt-10 pt-2">
       <a
         href="/topic/"
-        class="inline-flex items-center gap-1.5 py-1 text-xs font-mono text-accent hover:underline"
+        class="group inline-flex items-center gap-1.5 py-1 text-xs font-mono text-accent hover:text-accent-hover hover:underline underline-offset-4 decoration-accent-border transition-colors duration-[180ms]"
       >
-        <ArrowLeft class="h-3.5 w-3.5" />
+        <ArrowLeft class="h-3.5 w-3.5 transition-transform duration-[180ms] motion-safe:group-hover:-translate-x-0.5" />
         <span>查看全部技术专题</span>
       </a>
     </div>
