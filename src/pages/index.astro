@@ -8,8 +8,8 @@ import { ArrowRight, ArrowUpRight, BookOpen, Github, Layers, Rss } from 'lucide-
 const allPosts = await getPublishedPosts('desc');
 const latestPost = allPosts[0];
 const latestPrimaryTopic = latestPost ? getPrimaryTopic(latestPost.slug) : undefined;
-const latestRows = allPosts.slice(1, 6);
 const latestDate = latestPost ? latestPost.data.publishDate.toISOString().slice(0, 10) : '';
+const recentRows = allPosts.slice(1, 7);
 
 const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length, 0);
 ---
@@ -29,21 +29,21 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
             <span>{SITE.name} · Engineering Notes &amp; Portfolio</span>
           </div>
 
-          <h1 class="mt-4 font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-fg leading-[1.18]">
+          <h1 class="mt-4 font-serif text-[2rem] sm:text-[2.5rem] lg:text-[2.75rem] font-bold tracking-tight text-fg leading-[1.24] sm:leading-[1.22] lg:leading-[1.2]">
             软件工程、分布式架构
-            <span class="block text-muted font-normal mt-1.5 text-2xl sm:text-3xl lg:text-[2rem]">
+            <span class="block text-muted font-normal mt-2 text-[1.45rem] sm:text-[1.75rem] lg:text-[2rem] leading-[1.32]">
               与 AI 时代的系统实践
             </span>
           </h1>
 
-          <p class="mt-5 max-w-xl text-sm sm:text-[15px] text-muted leading-[1.8]">
+          <p class="mt-5 max-w-xl text-sm sm:text-[15px] text-muted leading-[1.85]">
             我是 <strong class="font-semibold text-fg">{SITE.name}</strong>，深耕 Java 后端与分布式架构的 AI Native 全栈工程师。这里记录金融风控与信贷中台、遥感空间计算、中间件治理、云原生交付，以及大模型与智能体工程化的一线源码拆解与生产复盘。
           </p>
 
           <div class="mt-7 flex flex-wrap items-center gap-3">
             <a
               href="/post/"
-              class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-accent-contrast shadow-sm hover:bg-accent-hover transition-colors"
+              class="inline-flex items-center gap-2 rounded bg-fg px-4 py-2 text-sm font-medium text-bg hover:bg-accent hover:text-accent-contrast transition-colors"
             >
               <BookOpen class="h-4 w-4" />
               <span>阅读全部文章</span>
@@ -51,13 +51,13 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
 
             <a
               href="/topic/"
-              class="inline-flex items-center gap-1.5 rounded-md border border-line bg-bg px-4 py-2.5 text-sm font-medium text-fg hover:border-accent hover:bg-surface/60 transition-colors"
+              class="inline-flex items-center gap-1.5 rounded border border-line bg-bg px-4 py-2 text-sm font-medium text-fg hover:border-accent hover:bg-surface transition-colors"
             >
               <Layers class="h-4 w-4 text-accent" />
               <span>浏览专题</span>
             </a>
 
-            <div class="flex items-center gap-4 pl-1 sm:pl-2 text-xs font-mono text-muted">
+            <div class="flex items-center gap-3.5 pl-1 sm:pl-2 text-xs font-mono text-muted">
               <a
                 href={SITE.githubUrl}
                 target="_blank"
@@ -67,11 +67,11 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
                 <Github class="h-3.5 w-3.5" />
                 <span>GitHub</span>
               </a>
-              <span class="text-line" aria-hidden="true">/</span>
+              <span class="text-muted/50" aria-hidden="true">/</span>
               <a href="/about/" class="hover:text-fg transition-colors">
                 关于我
               </a>
-              <span class="text-line" aria-hidden="true">/</span>
+              <span class="text-muted/50" aria-hidden="true">/</span>
               <a href={SITE.rssPath} class="inline-flex items-center gap-1 hover:text-fg transition-colors" title="RSS 订阅">
                 <Rss class="h-3 w-3" />
                 <span>RSS</span>
@@ -80,68 +80,75 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
           </div>
         </div>
 
-        <!-- Right Column: Latest Dispatch + Site Metrics -->
+        <!-- Right Column: Unified Editorial Dispatch Plate + Index Ruler -->
         {latestPost && (
-          <div class="lg:col-span-5 flex flex-col gap-4">
-            <a
-              href={`/post/${latestPost.slug}/`}
-              class="group block rounded-lg border border-line bg-surface/50 dark:bg-surface/75 p-5 sm:p-6 transition-colors hover:border-accent hover:bg-surface/80 dark:hover:bg-surface"
-            >
-              <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
-                <span class="uppercase tracking-[0.12em] font-semibold text-accent">
-                  最新刊发 · Latest
-                </span>
-                <time datetime={latestPost.data.publishDate.toISOString().slice(0, 10)} class="text-muted">
-                  {latestPost.data.publishDate.toISOString().slice(0, 10)}
-                </time>
+          <div class="lg:col-span-5">
+            <div class="border border-line border-t-2 border-t-accent bg-bg">
+              <a
+                href={`/post/${latestPost.slug}/`}
+                class="group block p-5 sm:p-6 transition-colors hover:bg-surface"
+              >
+                <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
+                  <span class="uppercase tracking-[0.12em] font-semibold text-accent">
+                    最新刊发 · Latest
+                  </span>
+                  <time datetime={latestDate} class="text-muted">
+                    {latestDate}
+                  </time>
+                </div>
+
+                <h2 class="mt-3 font-serif text-base sm:text-[17px] font-bold leading-snug text-fg group-hover:text-accent transition-colors line-clamp-2">
+                  {latestPost.data.title}
+                </h2>
+
+                <p class="mt-2.5 text-xs text-muted leading-relaxed line-clamp-3">
+                  {latestPost.data.description}
+                </p>
+
+                <div class="mt-4 flex items-center justify-between gap-3 text-xs font-mono">
+                  <span class="text-muted truncate">
+                    {latestPrimaryTopic ? latestPrimaryTopic.name : '技术文章'}
+                    {latestPost.data.readTime && (
+                      <>
+                        <span class="mx-1.5 text-muted/50" aria-hidden="true">·</span>
+                        <span>{latestPost.data.readTime}</span>
+                      </>
+                    )}
+                  </span>
+                  <span class="shrink-0 inline-flex items-center gap-1 text-accent font-medium">
+                    <span>阅读全文</span>
+                    <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </a>
+
+              <!-- Minimal Index Ruler -->
+              <div class="grid grid-cols-4 border-t border-line divide-x divide-line bg-surface">
+                <a href="/post/" class="group px-3 py-3 text-center transition-colors hover:bg-surface-hover">
+                  <div class="font-mono text-base font-semibold text-fg group-hover:text-accent transition-colors">
+                    {allPosts.length}
+                  </div>
+                  <div class="mt-0.5 text-[11px] text-muted">深度文章</div>
+                </a>
+                <a href="#topics" class="group px-3 py-3 text-center transition-colors hover:bg-surface-hover">
+                  <div class="font-mono text-base font-semibold text-fg group-hover:text-accent transition-colors">
+                    {TOPICS.length}
+                  </div>
+                  <div class="mt-0.5 text-[11px] text-muted">技术专题</div>
+                </a>
+                <a href="#projects" class="group px-3 py-3 text-center transition-colors hover:bg-surface-hover">
+                  <div class="font-mono text-base font-semibold text-fg group-hover:text-accent transition-colors">
+                    {PROJECTS.length}
+                  </div>
+                  <div class="mt-0.5 text-[11px] text-muted">开源项目</div>
+                </a>
+                <a href="#contribs" class="group px-3 py-3 text-center transition-colors hover:bg-surface-hover">
+                  <div class="font-mono text-base font-semibold text-fg group-hover:text-accent transition-colors">
+                    {totalMergedPrs}
+                  </div>
+                  <div class="mt-0.5 text-[11px] text-muted">合并 PR</div>
+                </a>
               </div>
-
-              <h2 class="mt-3 font-serif text-base sm:text-[17px] font-bold leading-snug text-fg group-hover:text-accent transition-colors line-clamp-2">
-                {latestPost.data.title}
-              </h2>
-
-              <p class="mt-2 text-xs text-muted leading-relaxed line-clamp-2">
-                {latestPost.data.description}
-              </p>
-
-              <div class="mt-4 pt-3 border-t border-line/70 flex items-center justify-between gap-3 text-xs font-mono">
-                <span class="text-muted truncate">
-                  {latestPrimaryTopic ? latestPrimaryTopic.name : '技术文章'}
-                  {latestPost.data.readTime && ` · ${latestPost.data.readTime}`}
-                </span>
-                <span class="shrink-0 inline-flex items-center gap-1 text-accent">
-                  <span>阅读</span>
-                  <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </div>
-            </a>
-
-            <!-- Minimal Index Ruler -->
-            <div class="grid grid-cols-4 divide-x divide-line border border-line rounded-lg bg-bg">
-              <a href="/post/" class="group px-3 py-2.5 text-center transition-colors hover:bg-surface/50">
-                <div class="font-mono text-base font-semibold text-fg group-hover:text-accent transition-colors">
-                  {allPosts.length}
-                </div>
-                <div class="mt-0.5 text-[11px] text-muted">深度文章</div>
-              </a>
-              <a href="#topics" class="group px-3 py-2.5 text-center transition-colors hover:bg-surface/50">
-                <div class="font-mono text-base font-semibold text-fg group-hover:text-accent transition-colors">
-                  {TOPICS.length}
-                </div>
-                <div class="mt-0.5 text-[11px] text-muted">技术专题</div>
-              </a>
-              <a href="#projects" class="group px-3 py-2.5 text-center transition-colors hover:bg-surface/50">
-                <div class="font-mono text-base font-semibold text-fg group-hover:text-accent transition-colors">
-                  {PROJECTS.length}
-                </div>
-                <div class="mt-0.5 text-[11px] text-muted">开源项目</div>
-              </a>
-              <a href="#contribs" class="group px-3 py-2.5 text-center transition-colors hover:bg-surface/50">
-                <div class="font-mono text-base font-semibold text-fg group-hover:text-accent transition-colors">
-                  {totalMergedPrs}
-                </div>
-                <div class="mt-0.5 text-[11px] text-muted">合并 PR</div>
-              </a>
             </div>
           </div>
         )}
@@ -150,17 +157,17 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
   </section>
 
   <div class="wrap-container py-14 sm:py-16 flex flex-col gap-20">
-    <!-- Act 2: Editorial Reading Room (1 Lead Feature + 5 Hairline Index Rows, Reverse Chronological) -->
+    <!-- Act 2: Recent Editorial Dispatches (Clean Hairline Index, No Duplication with Hero) -->
     <section id="posts" class="scroll-mt-20">
-      <div class="flex items-end justify-between gap-4 border-b border-line pb-4 mb-8">
+      <div class="flex items-end justify-between gap-4 border-b border-line pb-4 mb-6">
         <div>
           <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-1">
             <span class="text-accent font-semibold">01</span>
-            <span class="text-line">/</span>
-            <span>Editorial Writing</span>
+            <span class="text-muted/50" aria-hidden="true">/</span>
+            <span>Recent Dispatches</span>
           </div>
           <h2 class="font-serif text-2xl sm:text-[1.65rem] font-bold tracking-tight text-fg">
-            技术写作
+            近期写作
           </h2>
         </div>
 
@@ -168,98 +175,28 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
           href="/post/"
           class="inline-flex items-center gap-1 text-xs font-mono text-accent hover:underline"
         >
-          <span>全部 ({allPosts.length})</span>
+          <span>全部文章 ({allPosts.length})</span>
           <ArrowRight class="h-3.5 w-3.5" />
         </a>
       </div>
 
-      <!-- Lead Article -->
-      {latestPost && (
-        <article class="group rounded-lg border border-line bg-surface/45 dark:bg-surface/70 p-6 sm:p-8 transition-colors hover:border-accent/80 hover:bg-surface/70 dark:hover:bg-surface mb-6">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            <div class="md:col-span-8 flex flex-col gap-3">
-              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-muted">
-                <span class="uppercase tracking-wider text-accent font-semibold">
-                  Latest
-                </span>
-                {latestPrimaryTopic && (
-                  <a href={`/topic/${latestPrimaryTopic.slug}/`} class="inline-flex items-center gap-2 text-fg hover:text-accent transition-colors font-sans">
-                    <span class="text-line" aria-hidden="true">·</span>
-                    <span>{latestPrimaryTopic.name}</span>
-                  </a>
-                )}
-                <span class="inline-flex items-center gap-2 whitespace-nowrap">
-                  <span class="text-line" aria-hidden="true">·</span>
-                  <time datetime={latestDate}>{latestDate}</time>
-                  {latestPost.data.readTime && (
-                    <>
-                      <span class="text-line" aria-hidden="true">·</span>
-                      <span>{latestPost.data.readTime}</span>
-                    </>
-                  )}
-                </span>
-              </div>
-
-              <h3 class="font-serif text-xl sm:text-2xl font-bold leading-snug text-fg group-hover:text-accent transition-colors">
-                <a href={`/post/${latestPost.slug}/`}>
-                  {latestPost.data.title}
-                </a>
-              </h3>
-
-              <p class="text-sm text-muted leading-relaxed line-clamp-3">
-                {latestPost.data.description}
-              </p>
-            </div>
-
-            <div class="md:col-span-4 border-t border-line/70 pt-4 md:border-t-0 md:pt-0 md:border-l md:border-line/70 md:pl-6 flex flex-col justify-between gap-4">
-              <div class="flex flex-col gap-2">
-                {latestPost.data.series && (
-                  <div>
-                    <div class="text-[11px] font-mono uppercase tracking-wider text-muted">所属系列</div>
-                    <div class="mt-0.5 text-xs font-medium text-fg">{latestPost.data.series.name}</div>
-                  </div>
-                )}
-                <div class="flex flex-wrap gap-1.5 pt-1">
-                  {latestPost.data.tags.slice(0, 3).map((tag) => (
-                    <a
-                      href={`/post/?tag=${encodeURIComponent(tag)}`}
-                      class="rounded bg-tag-bg px-2 py-0.5 text-[11px] font-mono text-tag-fg hover:text-accent transition-colors"
-                    >
-                      {tag}
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              <a
-                href={`/post/${latestPost.slug}/`}
-                class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-accent group-hover:underline"
-              >
-                <span>阅读完整拆解</span>
-                <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-              </a>
-            </div>
-          </div>
-        </article>
-      )}
-
       <!-- Hairline Editorial Index Rows -->
-      <ul class="divide-y divide-line/65 border-t border-b border-line/65">
-        {latestRows.map((post) => {
+      <ul class="divide-y divide-line border-b border-line">
+        {recentRows.map((post) => {
           const dateStr = post.data.publishDate.toISOString().slice(0, 10);
           const topic = getPrimaryTopic(post.slug);
           return (
             <li>
               <a
                 href={`/post/${post.slug}/`}
-                class="group grid grid-cols-1 md:grid-cols-[190px_minmax(0,1fr)_auto] gap-x-6 gap-y-1.5 items-baseline py-4 sm:py-5 px-2 -mx-2 rounded-md transition-colors hover:bg-surface/40"
+                class="group grid grid-cols-1 md:grid-cols-[188px_minmax(0,1fr)_auto] gap-x-6 gap-y-1.5 items-baseline py-5 px-3 -mx-3 transition-colors hover:bg-surface"
               >
                 <div class="flex items-center md:flex-col md:items-start gap-x-2.5 gap-y-0.5 text-xs font-mono">
                   <time datetime={dateStr} class="text-muted shrink-0">
                     {dateStr}
                   </time>
                   {topic && (
-                    <span class="text-[11px] font-sans text-accent/90 truncate max-w-full">
+                    <span class="text-[11px] font-sans text-accent truncate max-w-full">
                       {topic.name}
                     </span>
                   )}
@@ -269,7 +206,7 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
                   <h3 class="font-serif text-base sm:text-[17px] font-semibold leading-snug text-fg group-hover:text-accent transition-colors">
                     {post.data.title}
                   </h3>
-                  <p class="mt-1 text-xs sm:text-[13px] text-muted line-clamp-1 leading-relaxed">
+                  <p class="mt-1.5 text-xs sm:text-[13px] text-muted line-clamp-2 leading-relaxed">
                     {post.data.description}
                   </p>
                 </div>
@@ -292,7 +229,7 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
         <div>
           <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-1">
             <span class="text-accent font-semibold">02</span>
-            <span class="text-line">/</span>
+            <span class="text-muted/50" aria-hidden="true">/</span>
             <span>Topics &amp; Core Domains</span>
           </div>
           <h2 class="font-serif text-2xl sm:text-[1.65rem] font-bold tracking-tight text-fg">
@@ -316,7 +253,7 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
           return (
             <a
               href={`/topic/${topic.slug}/`}
-              class="group flex flex-col justify-between border-r border-b border-line bg-bg p-6 transition-colors hover:bg-surface/55"
+              class="group flex flex-col justify-between border-r border-b border-line bg-bg p-6 transition-colors hover:bg-surface"
             >
               <div>
                 <div class="flex items-center justify-between gap-2 font-mono text-xs">
@@ -336,7 +273,7 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
                 </p>
               </div>
 
-              <div class="mt-5 pt-3.5 border-t border-line/60 font-mono text-[11px] text-muted/90 truncate">
+              <div class="mt-5 font-mono text-[11px] text-muted truncate">
                 {topic.keywords.join(' · ')}
               </div>
             </a>
@@ -345,13 +282,13 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
       </div>
     </section>
 
-    <!-- Act 4: Open Source & Upstream Contributions (5:7 Asymmetric Ledger) -->
+    <!-- Act 4: Open Source & Upstream Contributions (Balanced 5:7 Hairline Ledger) -->
     <section aria-label="开源项目与社区贡献">
       <div class="flex items-end justify-between gap-4 border-b border-line pb-4 mb-8">
         <div>
           <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-1">
             <span class="text-accent font-semibold">03</span>
-            <span class="text-line">/</span>
+            <span class="text-muted/50" aria-hidden="true">/</span>
             <span>Open Source &amp; Engineering Proof</span>
           </div>
           <h2 class="font-serif text-2xl sm:text-[1.65rem] font-bold tracking-tight text-fg">
@@ -378,28 +315,41 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
             <span>{PROJECTS.length} Repos</span>
           </div>
 
-          <ul class="divide-y divide-line/65 border-t border-b border-line">
+          <ul class="divide-y divide-line border-t border-b border-line">
             {PROJECTS.map((proj) => (
-              <li>
-                <a
-                  href={proj.homepage}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="group block py-5 px-2 -mx-2 rounded-md transition-colors hover:bg-surface/45"
-                >
-                  <div class="flex items-center justify-between gap-2">
-                    <h3 class="font-mono text-sm font-semibold text-fg group-hover:text-accent transition-colors">
-                      {proj.name}
-                    </h3>
+              <li class="py-5">
+                <div class="flex items-center justify-between gap-2">
+                  <a
+                    href={proj.homepage}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group inline-flex items-center gap-1 font-mono text-sm font-semibold text-fg hover:text-accent transition-colors"
+                  >
+                    <span>{proj.name}</span>
                     <ArrowUpRight class="h-3.5 w-3.5 text-muted group-hover:text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
-                  <p class="mt-1.5 text-xs text-muted leading-relaxed line-clamp-2">
-                    {proj.description}
-                  </p>
-                  <div class="mt-2.5 font-mono text-[11px] text-muted/85">
-                    {proj.tags.slice(0, 4).join(' · ')}
-                  </div>
-                </a>
+                  </a>
+                  <a
+                    href={proj.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 font-mono text-[11px] text-muted hover:text-accent transition-colors"
+                  >
+                    <Github class="h-3 w-3" />
+                    <span>源码</span>
+                  </a>
+                </div>
+
+                <p class="mt-2 text-xs text-muted leading-relaxed">
+                  {proj.description}
+                </p>
+
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  {proj.tags.slice(0, 4).map((tag) => (
+                    <span class="rounded bg-tag-bg px-2 py-0.5 font-mono text-[11px] text-tag-fg">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </li>
             ))}
           </ul>
@@ -412,9 +362,9 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
             <span>{totalMergedPrs} Merged PRs</span>
           </div>
 
-          <ul class="divide-y divide-line/65 border-t border-b border-line">
+          <ul class="divide-y divide-line border-t border-b border-line">
             {CONTRIBUTIONS.map((item) => (
-              <li class="py-4">
+              <li class="py-5">
                 <div class="flex items-start gap-3.5">
                   <a
                     href={item.repoUrl}
@@ -428,7 +378,7 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
                       alt={item.repo}
                       width="36"
                       height="36"
-                      class="h-9 w-9 rounded-md object-contain border border-line bg-logo-plate p-1"
+                      class="h-9 w-9 rounded object-contain border border-line bg-logo-plate p-1 dark:brightness-95"
                       decoding="async"
                     />
                   </a>
@@ -453,14 +403,14 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
                       {item.desc}
                     </p>
 
-                    <div class="mt-2.5 flex flex-wrap gap-2">
+                    <div class="mt-3 flex flex-wrap gap-2">
                       {item.prs.map((pr) => (
                         <a
                           href={pr.url}
                           target="_blank"
                           rel="noopener noreferrer"
                           title={pr.title}
-                          class="inline-flex items-center gap-1 rounded border border-line bg-surface/50 px-2 py-0.5 font-mono text-[11px] text-fg hover:border-accent hover:text-accent transition-colors"
+                          class="inline-flex items-center gap-1 rounded border border-line bg-surface px-2 py-0.5 font-mono text-[11px] text-fg hover:border-accent hover:text-accent transition-colors"
                         >
                           <span>{pr.shortLabel}</span>
                           <ArrowUpRight class="h-3 w-3 shrink-0 text-muted" />

@@ -17,7 +17,12 @@ function rehypeWrapTable() {
         node.children[i] = {
           type: 'element',
           tagName: 'div',
-          properties: { className: ['table-wrapper'] },
+          properties: {
+            className: ['table-wrapper'],
+            tabIndex: 0,
+            role: 'region',
+            'aria-label': '数据表格',
+          },
           children: [child],
         };
       } else {

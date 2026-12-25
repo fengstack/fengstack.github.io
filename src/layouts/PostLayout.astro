@@ -5,7 +5,7 @@ import TableOfContents from '../components/TableOfContents.astro';
 import SeriesBox from '../components/SeriesBox.astro';
 import { SITE } from '../data/site';
 import { getPublishedPosts, getPrimaryTopic, getPostTopics, type PostEntry } from '../utils/posts';
-import { Calendar, Clock, Tag, ExternalLink, ArrowLeft, ArrowRight, ChevronUp, AlignLeft, ChevronDown, Sparkles, Layers } from 'lucide-astro';
+import { Calendar, Clock, Tag, ExternalLink, ArrowLeft, ArrowRight, ChevronUp, AlignLeft, ChevronDown, Layers } from 'lucide-astro';
 
 interface Props {
   post: PostEntry;
@@ -71,216 +71,229 @@ const relatedPosts = allPosts
   breadcrumbs={breadcrumbs}
 >
   <div class="wrap-container py-8 sm:py-12">
-    <!-- Breadcrumbs -->
-    <nav class="mb-6 flex flex-wrap items-center gap-2 text-xs font-mono text-muted" aria-label="面包屑导航">
-      <a href="/" class="hover:text-fg transition-colors">首页</a>
-      <span class="text-line">/</span>
-      <a href="/post/" class="hover:text-fg transition-colors">文章</a>
-      {primaryTopic && (
-        <>
-          <span class="text-line">/</span>
-          <a href={`/topic/${primaryTopic.slug}/`} class="hover:text-fg transition-colors text-accent">
-            {primaryTopic.name}
-          </a>
-        </>
-      )}
-      <span class="text-line">/</span>
-      <span class="text-fg truncate max-w-[200px] sm:max-w-xs md:max-w-md" title={title}>{title}</span>
-    </nav>
+    <div class="mx-auto max-w-[1060px]">
+      <!-- Breadcrumbs -->
+      <nav class="mb-6 flex flex-wrap items-center gap-2 text-xs font-mono text-muted" aria-label="面包屑导航">
+        <a href="/" class="hover:text-fg transition-colors">首页</a>
+        <span class="text-muted/50" aria-hidden="true">/</span>
+        <a href="/post/" class="hover:text-fg transition-colors">文章</a>
+        {primaryTopic && (
+          <>
+            <span class="text-muted/50" aria-hidden="true">/</span>
+            <a href={`/topic/${primaryTopic.slug}/`} class="hover:text-fg transition-colors text-accent">
+              {primaryTopic.name}
+            </a>
+          </>
+        )}
+        <span class="text-muted/50" aria-hidden="true">/</span>
+        <span class="text-fg truncate max-w-[200px] sm:max-w-xs md:max-w-md" title={title}>{title}</span>
+      </nav>
 
-    <!-- Article Header -->
-    <header class="border-b border-line pb-7 mb-10">
-      <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold leading-tight tracking-tight text-fg max-w-4xl">
-        {title}
-      </h1>
+      <!-- Article Header -->
+      <header class="border-b border-line pb-7 mb-10">
+        <h1 class="font-serif text-2xl sm:text-3xl md:text-[2.25rem] font-bold leading-[1.35] sm:leading-[1.3] md:leading-[1.28] tracking-tight text-fg max-w-[760px]">
+          {title}
+        </h1>
 
-      <div class="mt-4 flex flex-col gap-3 text-xs font-mono text-muted">
-        <!-- Row 1: Primary Metadata (Date, Read Time, Topics, Reference) -->
-        <div class="flex flex-wrap items-center gap-y-2 gap-x-4">
-          <div class="flex items-center gap-1.5">
-            <Calendar class="h-3.5 w-3.5 shrink-0" />
-            <time datetime={formattedDate}>{formattedDate}</time>
-            {formattedUpdatedDate && formattedUpdatedDate !== formattedDate && (
-              <span class="text-[11px] opacity-75">（更新于 {formattedUpdatedDate}）</span>
+        <div class="mt-4 flex flex-col gap-3 text-xs font-mono text-muted">
+          <!-- Row 1: Primary Metadata (Date, Read Time, Topics, Reference) -->
+          <div class="flex flex-wrap items-center gap-y-2 gap-x-4">
+            <div class="flex items-center gap-1.5">
+              <Calendar class="h-3.5 w-3.5 shrink-0" />
+              <time datetime={formattedDate}>{formattedDate}</time>
+              {formattedUpdatedDate && formattedUpdatedDate !== formattedDate && (
+                <span class="text-[11px] opacity-75">（更新于 {formattedUpdatedDate}）</span>
+              )}
+            </div>
+
+            {readTime && (
+              <div class="flex items-center gap-1.5">
+                <Clock class="h-3.5 w-3.5 shrink-0" />
+                <span>{readTime}</span>
+              </div>
+            )}
+
+            {postTopics.length > 0 && (
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <Layers class="h-3.5 w-3.5 text-accent shrink-0" />
+                {postTopics.map((topic) => (
+                  <a
+                    href={`/topic/${topic.slug}/`}
+                    class="rounded border border-accent/30 bg-accent/10 px-2 py-0.5 text-accent hover:bg-accent/15 hover:underline transition-colors"
+                  >
+                    {topic.name}
+                  </a>
+                ))}
+              </div>
+            )}
+
+            {refLink && (
+              <div class="flex items-center gap-1">
+                <a
+                  href={refLink.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center gap-1 text-accent hover:underline font-sans"
+                >
+                  <span>{refLink.text}</span>
+                  <ExternalLink class="h-3 w-3 shrink-0" />
+                </a>
+              </div>
             )}
           </div>
 
-          {readTime && (
-            <div class="flex items-center gap-1.5">
-              <Clock class="h-3.5 w-3.5 shrink-0" />
-              <span>{readTime}</span>
-            </div>
-          )}
-
-          {postTopics.length > 0 && (
+          <!-- Row 2: Controlled Tags -->
+          {tags.length > 0 && (
             <div class="flex items-center gap-1.5 flex-wrap">
-              <Layers class="h-3.5 w-3.5 text-accent shrink-0" />
-              {postTopics.map((topic) => (
+              <Tag class="h-3.5 w-3.5 shrink-0" />
+              {tags.map((tag) => (
                 <a
-                  href={`/topic/${topic.slug}/`}
-                  class="rounded border border-accent/30 bg-accent/10 px-2 py-0.5 text-accent hover:bg-accent/15 hover:underline transition-colors"
+                  href={`/post/?tag=${encodeURIComponent(tag)}`}
+                  class="rounded border border-transparent bg-tag-bg px-2 py-0.5 text-tag-fg hover:border-accent hover:text-accent transition-colors"
                 >
-                  {topic.name}
+                  {tag}
                 </a>
               ))}
             </div>
           )}
-
-          {refLink && (
-            <div class="flex items-center gap-1">
-              <a
-                href={refLink.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex items-center gap-1 text-accent hover:underline font-sans"
-              >
-                <span>{refLink.text}</span>
-                <ExternalLink class="h-3 w-3 shrink-0" />
-              </a>
-            </div>
-          )}
         </div>
+      </header>
 
-        <!-- Row 2: Controlled Tags -->
-        {tags.length > 0 && (
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <Tag class="h-3.5 w-3.5 shrink-0" />
-            {tags.map((tag) => (
+      <!-- Mobile Collapsible TOC (< 1024px) -->
+      {headings.filter((h) => h.depth === 2 || h.depth === 3).length > 0 && (
+        <details class="mobile-toc-details lg:hidden mb-8 rounded border border-line bg-surface p-4 transition-colors">
+          <summary class="flex items-center justify-between cursor-pointer font-serif text-sm font-semibold text-fg select-none list-none">
+            <span class="flex items-center gap-2">
+              <AlignLeft class="h-4 w-4 text-accent" />
+              <span>文章目录 ({headings.filter((h) => h.depth === 2 || h.depth === 3).length} 节)</span>
+            </span>
+            <ChevronDown class="h-4 w-4 text-muted transition-transform duration-200 summary-chevron" />
+          </summary>
+          <div class="mt-4 pt-3 border-t border-line">
+            <TableOfContents headings={headings} showTitle={false} />
+          </div>
+        </details>
+      )}
+
+      <!-- Content Grid: Article Prose + Sticky TOC -->
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,760px)_240px] lg:gap-[60px] gap-10 items-start">
+        <!-- Article Content -->
+        <article class="editorial-prose max-w-none min-w-0" id="articleBody">
+          {series && <SeriesBox seriesName={series.name} currentSlug={post.slug} />}
+          <slot />
+        </article>
+
+        <!-- Desktop Sidebar TOC -->
+        <aside class="desktop-toc-aside hidden lg:block sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto">
+          <TableOfContents headings={headings} />
+        </aside>
+      </div>
+
+      <!-- Related Posts Section (Hairline Architectural Grid, No Box-in-Box) -->
+      {relatedPosts.length > 0 && (
+        <section class="mt-16 border-t border-line pt-10" aria-label="相关技术文章推荐">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-1">
+                Related Reading
+              </div>
+              <h2 class="font-serif text-lg sm:text-xl font-bold text-fg">
+                相关技术分析与延伸阅读
+              </h2>
+            </div>
+            {primaryTopic && (
               <a
-                href={`/post/?tag=${encodeURIComponent(tag)}`}
-                class="rounded border border-transparent bg-tag-bg px-2 py-0.5 text-tag-fg hover:border-accent hover:text-accent transition-colors"
+                href={`/topic/${primaryTopic.slug}/`}
+                class="text-xs font-mono text-accent hover:underline inline-flex items-center gap-1"
               >
-                {tag}
+                <span>查看「{primaryTopic.name}」专题全集</span>
+                <ArrowRight class="h-3 w-3" />
+              </a>
+            )}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 border-t border-l border-line">
+            {relatedPosts.map((relPost) => (
+              <a
+                href={`/post/${relPost.slug}/`}
+                class="group flex flex-col justify-between border-r border-b border-line bg-bg p-5 transition-colors hover:bg-surface"
+              >
+                <div>
+                  <div class="text-[11px] font-mono text-muted mb-2">
+                    <time datetime={relPost.data.publishDate.toISOString().slice(0, 10)}>
+                      {relPost.data.publishDate.toISOString().slice(0, 10)}
+                    </time>
+                    {relPost.data.readTime && (
+                      <>
+                        <span class="mx-1.5 text-muted/50" aria-hidden="true">·</span>
+                        <span>{relPost.data.readTime}</span>
+                      </>
+                    )}
+                  </div>
+                  <h3 class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors line-clamp-2 leading-snug mb-2">
+                    {relPost.data.title}
+                  </h3>
+                  <p class="text-xs text-muted line-clamp-2 leading-relaxed">
+                    {relPost.data.description}
+                  </p>
+                </div>
+                <div class="mt-4 flex items-center gap-1 text-[11px] font-mono text-accent group-hover:underline">
+                  <span>阅读全文</span>
+                  <ArrowRight class="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+                </div>
               </a>
             ))}
           </div>
-        )}
-      </div>
-    </header>
+        </section>
+      )}
 
-    <!-- Mobile Collapsible TOC (< 1024px) -->
-    {headings.filter((h) => h.depth === 2 || h.depth === 3).length > 0 && (
-      <details class="mobile-toc-details lg:hidden mb-8 rounded-lg border border-line bg-surface/50 p-4 transition-all">
-        <summary class="flex items-center justify-between cursor-pointer font-serif text-sm font-semibold text-fg select-none list-none">
-          <span class="flex items-center gap-2">
-            <AlignLeft class="h-4 w-4 text-accent" />
-            <span>文章目录 ({headings.filter((h) => h.depth === 2 || h.depth === 3).length} 节)</span>
-          </span>
-          <ChevronDown class="h-4 w-4 text-muted transition-transform duration-200 summary-chevron" />
-        </summary>
-        <div class="mt-4 pt-3 border-t border-line/60">
-          <TableOfContents headings={headings} showTitle={false} />
+      <!-- Prev & Next Article Navigation -->
+      <nav class="mt-10 border-t border-line pt-7" aria-label="上一篇与下一篇文章">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {prevPost ? (
+            <a
+              href={`/post/${prevPost.slug}/`}
+              rel="prev"
+              class="group flex flex-col gap-1.5 border-l-2 border-line pl-4 py-1 transition-colors hover:border-accent"
+            >
+              <span class="flex items-center gap-1.5 text-xs font-mono text-muted group-hover:text-accent">
+                <ArrowLeft class="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
+                <span>上一篇</span>
+                {series && prevPost.data.series?.name === series.name && (
+                  <span class="rounded bg-accent/10 px-1.5 py-0.5 text-[10px] font-sans text-accent">
+                    同系列
+                  </span>
+                )}
+              </span>
+              <span class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors line-clamp-2">
+                {prevPost.data.title}
+              </span>
+            </a>
+          ) : <div />}
+
+          {nextPost ? (
+            <a
+              href={`/post/${nextPost.slug}/`}
+              rel="next"
+              class="group flex flex-col gap-1.5 sm:items-end text-left sm:text-right border-l-2 sm:border-l-0 sm:border-r-2 border-line pl-4 sm:pl-0 sm:pr-4 py-1 transition-colors hover:border-accent"
+            >
+              <span class="flex items-center gap-1.5 text-xs font-mono text-muted group-hover:text-accent">
+                {series && nextPost.data.series?.name === series.name && (
+                  <span class="rounded bg-accent/10 px-1.5 py-0.5 text-[10px] font-sans text-accent">
+                    同系列
+                  </span>
+                )}
+                <span>下一篇</span>
+                <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </span>
+              <span class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors line-clamp-2">
+                {nextPost.data.title}
+              </span>
+            </a>
+          ) : <div />}
         </div>
-      </details>
-    )}
-
-    <!-- Content Grid: Article Prose + Sticky TOC -->
-    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,740px)_240px] lg:justify-between gap-10 xl:gap-12 items-start">
-      <!-- Article Content -->
-      <article class="editorial-prose max-w-none min-w-0" id="articleBody">
-        {series && <SeriesBox seriesName={series.name} currentSlug={post.slug} />}
-        <slot />
-      </article>
-
-      <!-- Desktop Sidebar TOC -->
-      <aside class="desktop-toc-aside hidden lg:block sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto">
-        <TableOfContents headings={headings} />
-      </aside>
+      </nav>
     </div>
-
-    <!-- Related Posts Section -->
-    {relatedPosts.length > 0 && (
-      <section class="mt-14 rounded-lg border border-line bg-surface/30 p-6" aria-label="相关技术文章推荐">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-3 border-b border-line/60">
-          <h2 class="font-serif text-base sm:text-lg font-bold text-fg flex items-center gap-2">
-            <Sparkles class="h-4 w-4 text-accent" />
-            <span>相关技术分析与延伸阅读</span>
-          </h2>
-          {primaryTopic && (
-            <a
-              href={`/topic/${primaryTopic.slug}/`}
-              class="text-xs font-mono text-accent hover:underline flex items-center gap-1"
-            >
-              <span>查看「{primaryTopic.name}」专题全集</span>
-              <ArrowRight class="h-3 w-3" />
-            </a>
-          )}
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {relatedPosts.map((relPost) => (
-            <a
-              href={`/post/${relPost.slug}/`}
-              class="group flex flex-col justify-between rounded-md border border-line/70 bg-surface/40 p-4 transition-all hover:border-accent hover:bg-surface"
-            >
-              <div>
-                <div class="text-[11px] font-mono text-muted mb-1.5">
-                  {relPost.data.publishDate.toISOString().slice(0, 10)}
-                  {relPost.data.readTime && ` · ${relPost.data.readTime}`}
-                </div>
-                <h3 class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors line-clamp-2 leading-snug mb-2">
-                  {relPost.data.title}
-                </h3>
-                <p class="text-xs text-muted line-clamp-2 leading-relaxed">
-                  {relPost.data.description}
-                </p>
-              </div>
-              <div class="mt-3 flex items-center gap-1 text-[11px] font-mono text-accent group-hover:underline">
-                <span>阅读全文</span>
-                <ArrowRight class="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
-    )}
-
-    <!-- Prev & Next Article Navigation -->
-    <nav class="mt-10 border-t border-line pt-7" aria-label="上一篇与下一篇文章">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        {prevPost ? (
-          <a
-            href={`/post/${prevPost.slug}/`}
-            rel="prev"
-            class="group flex flex-col gap-1.5 border-l-2 border-line pl-4 py-1 transition-colors hover:border-accent"
-          >
-            <span class="flex items-center gap-1.5 text-xs font-mono text-muted group-hover:text-accent">
-              <ArrowLeft class="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
-              <span>上一篇</span>
-              {series && prevPost.data.series?.name === series.name && (
-                <span class="rounded bg-accent/10 px-1.5 py-0.5 text-[10px] font-sans text-accent">
-                  同系列
-                </span>
-              )}
-            </span>
-            <span class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors line-clamp-2">
-              {prevPost.data.title}
-            </span>
-          </a>
-        ) : <div />}
-
-        {nextPost ? (
-          <a
-            href={`/post/${nextPost.slug}/`}
-            rel="next"
-            class="group flex flex-col gap-1.5 sm:items-end text-left sm:text-right border-l-2 sm:border-l-0 sm:border-r-2 border-line pl-4 sm:pl-0 sm:pr-4 py-1 transition-colors hover:border-accent"
-          >
-            <span class="flex items-center gap-1.5 text-xs font-mono text-muted group-hover:text-accent">
-              {series && nextPost.data.series?.name === series.name && (
-                <span class="rounded bg-accent/10 px-1.5 py-0.5 text-[10px] font-sans text-accent">
-                  同系列
-                </span>
-              )}
-              <span>下一篇</span>
-              <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-            </span>
-            <span class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors line-clamp-2">
-              {nextPost.data.title}
-            </span>
-          </a>
-        ) : <div />}
-      </div>
-    </nav>
 
     <!-- Back to top button -->
     <button
@@ -648,13 +661,13 @@ const relatedPosts = allPosts
         const readToken = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
         const isDark = theme === 'dark';
 
-        const bg = readToken('--color-bg', isDark ? '#141413' : '#FAF9F6');
+        const bg = readToken('--color-bg', isDark ? '#151413' : '#FAF9F6');
         const fg = readToken('--color-fg', isDark ? '#E8E6E3' : '#1E1D1B');
         const muted = readToken('--color-muted', isDark ? '#9C9891' : '#64625D');
         const accent = readToken('--color-accent', isDark ? '#7CA9D6' : '#255A8E');
-        const surface = readToken('--color-surface', isDark ? '#1F1E1C' : '#F0EFEA');
-        const surfaceHover = readToken('--color-surface-hover', isDark ? '#292724' : '#E7E5DE');
-        const line = readToken('--color-line', isDark ? '#302E2A' : '#E2E0DA');
+        const surface = readToken('--color-surface', isDark ? '#1F1E1C' : '#F1F0EB');
+        const surfaceHover = readToken('--color-surface-hover', isDark ? '#292724' : '#E8E6DF');
+        const line = readToken('--color-line', isDark ? '#312F2B' : '#DDDAD2');
         const tagBg = readToken('--color-tag-bg', isDark ? '#252421' : '#EAE8E1');
         const fontSans = readToken('--font-sans', 'sans-serif');
 
@@ -715,7 +728,7 @@ const relatedPosts = allPosts
         try {
           const { svg } = await mermaid.render(id, graphDef);
           const container = document.createElement('div');
-          container.className = 'mermaid-diagram relative group my-8 p-4 rounded-xl border border-line bg-surface/30 shadow-sm';
+          container.className = 'mermaid-diagram relative group my-8 p-4 rounded border border-line bg-surface';
 
           const zoomBtn = document.createElement('button');
           zoomBtn.type = 'button';

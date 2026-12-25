@@ -9,7 +9,7 @@ import { Search, X } from 'lucide-astro';
   aria-modal="true"
   aria-labelledby="searchModalTitle"
 >
-  <div class="mx-auto max-w-2xl transform rounded-lg border border-line bg-bg shadow-2xl transition-all">
+  <div class="mx-auto max-w-2xl transform rounded-md border border-line bg-bg shadow-2xl transition-all">
     <h2 id="searchModalTitle" class="sr-only">站内文章搜索</h2>
     <!-- Search Input Area -->
     <div class="relative flex items-center border-b border-line px-4 py-3">
@@ -33,7 +33,7 @@ import { Search, X } from 'lucide-astro';
     </div>
 
     <!-- Search Results / Empty State -->
-    <div id="searchResults" class="max-h-[60vh] overflow-y-auto p-3 divide-y divide-line/60">
+    <div id="searchResults" class="max-h-[60vh] overflow-y-auto overscroll-contain p-3 divide-y divide-line">
       <div id="searchPlaceholder" class="py-12 text-center text-sm text-muted">
         输入关键字搜索博文… 支持标题、摘要、所属专题及标签
       </div>
@@ -50,7 +50,7 @@ import { Search, X } from 'lucide-astro';
     </div>
 
     <!-- Footer Guide -->
-    <div class="flex items-center justify-between border-t border-line bg-surface/50 px-4 py-2 text-xs text-muted">
+    <div class="flex items-center justify-between border-t border-line bg-surface px-4 py-2 text-xs text-muted">
       <span>支持上下方向键导航，回车进入</span>
       <div class="flex items-center gap-2">
         <kbd class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[10px]">ESC</kbd>

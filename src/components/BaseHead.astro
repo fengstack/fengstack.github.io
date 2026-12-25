@@ -185,14 +185,20 @@ const headline =
 <script is:inline>
   (function () {
     document.documentElement.classList.add('js-enabled');
-    const stored = localStorage.getItem('gw-theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const theme = stored || (prefersDark ? 'dark' : 'light');
-    const isDark = theme === 'dark';
-    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-    const metaTheme = document.getElementById('themeColorMeta');
-    if (metaTheme) {
-      metaTheme.setAttribute('content', isDark ? '#141413' : '#FAF9F6');
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    function applyTheme(isDark) {
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      const metaTheme = document.getElementById('themeColorMeta');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', isDark ? '#151413' : '#FAF9F6');
+      }
     }
+    const stored = localStorage.getItem('gw-theme');
+    applyTheme(stored ? stored === 'dark' : media.matches);
+    media.addEventListener('change', function (e) {
+      if (!localStorage.getItem('gw-theme')) {
+        applyTheme(e.matches);
+      }
+    });
   })();
 </script>

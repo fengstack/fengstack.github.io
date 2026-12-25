@@ -14,13 +14,13 @@
   --color-accent-contrast: #FFFFFF;
   --color-success: #2B6B53;
   --color-danger: #B43C2E;
-  --color-surface: #F0EFEA;
-  --color-surface-hover: #E7E5DE;
-  --color-line: #E2E0DA;
+  --color-surface: #F1F0EB;
+  --color-surface-hover: #E8E6DF;
+  --color-line: #DDDAD2;
   --color-tag-bg: #EAE8E1;
   --color-tag-fg: #4B4945;
-  --color-code-bg: #F4F3EE;
-  --color-code-border: #E0DDD5;
+  --color-code-bg: #F1F0EA;
+  --color-code-border: #DDDAD2;
   --color-logo-plate: #FAF9F6;
   --radius: 6px;
   --font-serif: "Source Serif 4", "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
@@ -31,44 +31,44 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --color-bg: #141413;
+    --color-bg: #151413;
     --color-fg: #E8E6E3;
     --color-muted: #9C9891;
     --color-accent: #7CA9D6;
     --color-accent-hover: #9CC2E8;
-    --color-accent-contrast: #141413;
+    --color-accent-contrast: #151413;
     --color-success: #6BB397;
     --color-danger: #E57A6B;
     --color-surface: #1F1E1C;
     --color-surface-hover: #292724;
-    --color-line: #302E2A;
+    --color-line: #312F2B;
     --color-tag-bg: #252421;
     --color-tag-fg: #B8B4AC;
-    --color-code-bg: #1A1917;
-    --color-code-border: #302E2A;
-    --color-logo-plate: #EAE8E1;
+    --color-code-bg: #1C1B19;
+    --color-code-border: #312F2B;
+    --color-logo-plate: #D4D1C8;
   }
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
   /* Editorial Technology Publication - Refined Dark Theme */
-  --color-bg: #141413;
+  --color-bg: #151413;
   --color-fg: #E8E6E3;
   --color-muted: #9C9891;
   --color-accent: #7CA9D6;
   --color-accent-hover: #9CC2E8;
-  --color-accent-contrast: #141413;
+  --color-accent-contrast: #151413;
   --color-success: #6BB397;
   --color-danger: #E57A6B;
   --color-surface: #1F1E1C;
   --color-surface-hover: #292724;
-  --color-line: #302E2A;
+  --color-line: #312F2B;
   --color-tag-bg: #252421;
   --color-tag-fg: #B8B4AC;
-  --color-code-bg: #1A1917;
-  --color-code-border: #302E2A;
-  --color-logo-plate: #EAE8E1;
+  --color-code-bg: #1C1B19;
+  --color-code-border: #312F2B;
+  --color-logo-plate: #D4D1C8;
 }
 
 /* Base resets & typography */
@@ -76,6 +76,7 @@ html {
   font-family: var(--font-sans);
   background-color: var(--color-bg);
   color: var(--color-fg);
+  accent-color: var(--color-accent);
   line-height: 1.7;
   letter-spacing: 0;
   scroll-behavior: smooth;
@@ -141,6 +142,10 @@ time,
   color: var(--color-fg);
   font-size: 1.05rem;
   line-height: 1.85;
+}
+
+.editorial-prose > :first-child {
+  margin-top: 0;
 }
 
 .editorial-prose > * + * {
@@ -298,13 +303,17 @@ time,
 
 /* Inline Code */
 .editorial-prose code:not(pre code) {
+  display: inline-block;
+  max-width: 100%;
   font-family: var(--font-mono);
-  font-size: 0.88em;
-  padding: 0.2em 0.4em;
+  font-size: 0.86em;
+  line-height: 1.45;
+  padding: 0.1em 0.36em;
   background-color: var(--color-code-bg);
-  border: 1px solid var(--color-code-border);
-  border-radius: 4px;
+  border-radius: 3px;
   color: var(--color-fg);
+  vertical-align: baseline;
+  overflow-wrap: break-word;
 }
 
 /* Code Blocks with Shiki */
@@ -354,15 +363,15 @@ html[data-theme="dark"] .editorial-prose .astro-code span {
   text-decoration: var(--shiki-dark-text-decoration) !important;
 }
 
-/* Tables */
+/* Tables (Editorial Booktabs Style) */
 .editorial-prose .table-wrapper {
   width: 100%;
   margin-top: 1.75rem;
   margin-bottom: 1.75rem;
   overflow-x: auto;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius);
-  background-color: var(--color-bg);
+  border-top: 1.5px solid var(--color-line);
+  border-bottom: 1.5px solid var(--color-line);
+  background-color: transparent;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -371,25 +380,36 @@ html[data-theme="dark"] .editorial-prose .astro-code span {
   border-collapse: collapse;
   margin: 0;
   font-size: 0.875rem;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .editorial-prose th,
 .editorial-prose td {
-  padding: 0.625rem 0.875rem;
+  padding: 0.7rem 0.9rem;
   border-bottom: 1px solid var(--color-line);
   text-align: left;
   vertical-align: top;
 }
 
-.editorial-prose th + th,
-.editorial-prose td + td {
-  border-left: 1px solid var(--color-line);
+.editorial-prose th:first-child,
+.editorial-prose td:first-child {
+  padding-left: 0.25rem;
+  min-width: 8.5rem;
+}
+
+.editorial-prose th:last-child,
+.editorial-prose td:last-child {
+  padding-right: 0.25rem;
+}
+
+.editorial-prose td:first-child {
+  font-weight: 500;
+  color: var(--color-fg);
 }
 
 .editorial-prose thead th {
-  background-color: var(--color-surface);
-  border-bottom: 2px solid var(--color-line);
+  background-color: transparent;
+  border-bottom: 1.5px solid var(--color-line);
   font-weight: 600;
   color: var(--color-fg);
 }
@@ -398,8 +418,8 @@ html[data-theme="dark"] .editorial-prose .astro-code span {
   border-bottom: 0;
 }
 
-.editorial-prose tbody tr:nth-child(even) td {
-  background-color: rgba(120, 118, 110, 0.045);
+.editorial-prose tbody tr {
+  transition: background-color 0.15s ease;
 }
 
 .editorial-prose tbody tr:hover td {
@@ -665,21 +685,28 @@ details[open] summary .summary-chevron {
 
 /* Subtle scrollbar for sticky desktop TOC */
 .desktop-toc-aside {
+  overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--color-line) transparent;
 }
 
-.desktop-toc-aside::-webkit-scrollbar {
-  width: 4px;
-}
+@supports not (scrollbar-color: auto) {
+  .desktop-toc-aside {
+    scrollbar-width: auto;
+  }
 
-.desktop-toc-aside::-webkit-scrollbar-track {
-  background: transparent;
-}
+  .desktop-toc-aside::-webkit-scrollbar {
+    width: 4px;
+  }
 
-.desktop-toc-aside::-webkit-scrollbar-thumb {
-  background-color: var(--color-line);
-  border-radius: 9999px;
+  .desktop-toc-aside::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .desktop-toc-aside::-webkit-scrollbar-thumb {
+    background-color: var(--color-line);
+    border-radius: 9999px;
+  }
 }
 
 /* Mobile responsive adjustments */
@@ -693,6 +720,10 @@ details[open] summary .summary-chevron {
   }
   .editorial-prose h3 {
     font-size: 1.2rem;
+  }
+  .editorial-prose th:first-child,
+  .editorial-prose td:first-child {
+    min-width: 6.5rem;
   }
   .editorial-prose pre[data-language="text"] {
     font-size: 0.75rem;

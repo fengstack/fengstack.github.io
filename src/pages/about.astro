@@ -19,7 +19,7 @@ const altGithubHandle = SITE.altGithubUrl.replace(/^https?:\/\/github\.com\//, '
       <!-- Breadcrumbs -->
       <nav class="mb-6 flex items-center gap-2 text-xs font-mono text-muted" aria-label="面包屑导航">
         <a href="/" class="hover:text-fg transition-colors">首页</a>
-        <span class="text-line">/</span>
+        <span class="text-muted/50" aria-hidden="true">/</span>
         <span class="text-fg">关于我</span>
       </nav>
 
@@ -31,10 +31,10 @@ const altGithubHandle = SITE.altGithubUrl.replace(/^https?:\/\/github\.com\//, '
             alt={SITE.name}
             width="80"
             height="80"
-            class="h-20 w-20 rounded-2xl border border-line object-contain bg-surface/50 p-1.5 shadow-sm"
+            class="h-20 w-20 rounded-md object-contain"
           />
           <div>
-            <h1 class="font-serif text-3xl font-bold text-fg">
+            <h1 class="font-serif text-3xl font-bold leading-[1.25] text-fg">
               {SITE.name}
             </h1>
             <p class="mt-1 font-mono text-sm text-muted">
@@ -48,14 +48,14 @@ const altGithubHandle = SITE.altGithubUrl.replace(/^https?:\/\/github\.com\//, '
             href={SITE.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface/50 px-3 py-1.5 text-xs font-mono text-muted hover:border-accent hover:text-fg transition-all"
+            class="inline-flex items-center gap-1.5 rounded border border-line bg-surface px-3 py-1.5 text-xs font-mono text-muted hover:border-accent hover:text-fg transition-colors"
           >
             <Github class="h-3.5 w-3.5" />
             <span>GitHub</span>
           </a>
           <a
             href={`mailto:${SITE.email}`}
-            class="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface/50 px-3 py-1.5 text-xs font-mono text-muted hover:border-accent hover:text-fg transition-all"
+            class="inline-flex items-center gap-1.5 rounded border border-line bg-surface px-3 py-1.5 text-xs font-mono text-muted hover:border-accent hover:text-fg transition-colors"
           >
             <Mail class="h-3.5 w-3.5" />
             <span>邮件联系</span>

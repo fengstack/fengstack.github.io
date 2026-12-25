@@ -66,9 +66,9 @@ const jsonLd = {
     <!-- Breadcrumbs -->
     <nav class="mb-6 flex items-center gap-2 text-xs font-mono text-muted" aria-label="面包屑导航">
       <a href="/" class="hover:text-fg transition-colors">首页</a>
-      <span class="text-line">/</span>
+      <span class="text-muted/50" aria-hidden="true">/</span>
       <a href="/topic/" class="hover:text-fg transition-colors">技术专题</a>
-      <span class="text-line">/</span>
+      <span class="text-muted/50" aria-hidden="true">/</span>
       <span class="text-fg">{topic.name}</span>
     </nav>
 
@@ -79,7 +79,7 @@ const jsonLd = {
         <span>{topic.subtitle}</span>
       </div>
 
-      <h1 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-fg">
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold leading-[1.28] sm:leading-[1.24] tracking-tight text-fg">
         {topic.name}
       </h1>
 
@@ -94,7 +94,7 @@ const jsonLd = {
 
     <!-- Articles List -->
     <div class="mt-10">
-      <ul class="divide-y divide-line/60">
+      <ul class="divide-y divide-line">
         {posts.map((post) => {
           const dateStr = post.data.publishDate.toISOString().slice(0, 10);
           return (

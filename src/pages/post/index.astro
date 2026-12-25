@@ -37,17 +37,17 @@ const breadcrumbs = [
     <!-- Breadcrumbs -->
     <nav class="mb-6 flex items-center gap-2 text-xs font-mono text-muted" aria-label="面包屑导航">
       <a href="/" class="hover:text-fg transition-colors">首页</a>
-      <span class="text-line">/</span>
+      <span class="text-muted/50" aria-hidden="true">/</span>
       <span class="text-fg">技术文章</span>
     </nav>
 
     <!-- Header -->
     <div class="border-b border-line pb-8">
-      <h1 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-fg">
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold leading-[1.28] sm:leading-[1.24] tracking-tight text-fg">
         技术文章 · {SITE.name}
       </h1>
-      <p class="mt-2 text-sm font-mono text-muted">
-        posts · 金融风控架构、AI 工程化、遥感 GIS、源码排障与云原生实战
+      <p class="mt-2.5 text-sm font-mono text-muted">
+        posts <span class="mx-1 text-muted/50" aria-hidden="true">·</span> 金融风控架构、AI 工程化、遥感 GIS、源码排障与云原生实战
       </p>
 
       <!-- Topic Shortcuts -->
@@ -59,7 +59,7 @@ const breadcrumbs = [
         {TOPICS.map((topic) => (
           <a
             href={`/topic/${topic.slug}/`}
-            class="rounded-md border border-line bg-surface/50 px-2.5 py-1 text-xs font-mono text-muted hover:border-accent hover:text-fg transition-all"
+            class="rounded border border-line bg-surface px-2.5 py-1 text-xs font-mono text-muted hover:border-accent hover:text-fg transition-colors"
           >
             {topic.name}
           </a>
@@ -75,7 +75,7 @@ const breadcrumbs = [
             id="listSearchInput"
             type="search"
             placeholder="在当前列表中筛选文章标题、摘要或标签…"
-            class="w-full rounded-md border border-line bg-surface/50 pl-10 pr-4 py-2.5 text-sm text-fg placeholder:text-muted transition-colors focus:border-accent focus:bg-surface focus:outline-none"
+            class="w-full rounded border border-line bg-surface pl-10 pr-4 py-2.5 text-sm text-fg placeholder:text-muted transition-colors focus:border-accent focus:bg-bg focus:outline-none"
             autocomplete="off"
           />
         </div>
@@ -84,7 +84,7 @@ const breadcrumbs = [
         <div class="flex flex-wrap items-center gap-2 pt-1" id="tagFilterContainer">
           <button
             type="button"
-            class="tag-pill active rounded-md border border-accent bg-accent/10 px-2.5 py-1 text-xs font-mono font-semibold text-accent transition-all hover:border-accent"
+            class="tag-pill active rounded border border-accent bg-accent/10 px-2.5 py-1 text-xs font-mono font-semibold text-accent transition-colors hover:border-accent"
             data-tag="all"
           >
             全部 ({sortedPosts.length})
@@ -92,7 +92,7 @@ const breadcrumbs = [
           {allTags.map(([tag, count], idx) => (
             <button
               type="button"
-              class={`tag-pill rounded-md border border-line bg-tag-bg/60 px-2.5 py-1 text-xs font-mono text-tag-fg transition-all hover:border-accent hover:text-fg${idx >= visibleTagLimit ? ' hidden extra-tag-pill' : ''}`}
+              class={`tag-pill rounded border border-line bg-tag-bg px-2.5 py-1 text-xs font-mono text-tag-fg transition-colors hover:border-accent hover:text-fg${idx >= visibleTagLimit ? ' hidden extra-tag-pill' : ''}`}
               data-tag={tag}
             >
               {tag} <span class="text-[10px] opacity-75">({count})</span>
@@ -104,7 +104,7 @@ const breadcrumbs = [
               type="button"
               aria-expanded="false"
               data-total-tags={allTags.length}
-              class="rounded-md border border-dashed border-line bg-transparent px-2.5 py-1 text-xs font-mono text-accent transition-all hover:border-accent hover:bg-surface/40"
+              class="rounded border border-dashed border-line bg-transparent px-2.5 py-1 text-xs font-mono text-accent transition-colors hover:border-accent hover:bg-surface"
             >
               展开全部标签 ({allTags.length})
             </button>
@@ -112,7 +112,7 @@ const breadcrumbs = [
         </div>
 
         <!-- Active Filter Status Bar -->
-        <div id="filterStatusBar" class="hidden flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-surface/40 px-3 py-2 text-xs font-mono text-muted">
+        <div id="filterStatusBar" class="hidden flex flex-wrap items-center justify-between gap-2 rounded border border-line bg-surface px-3 py-2 text-xs font-mono text-muted">
           <span id="filterStatusText"></span>
           <button
             id="resetFiltersBtn"
@@ -131,7 +131,7 @@ const breadcrumbs = [
         未找到匹配筛选条件的技术文章。
       </div>
 
-      <ul class="divide-y divide-line/60" id="postsTimeline">
+      <ul class="divide-y divide-line" id="postsTimeline">
         {sortedPosts.map((post, idx) => {
           const dateStr = post.data.publishDate.toISOString().slice(0, 10);
           const edgePaddingClass = `${idx === 0 ? ' pt-0' : ''}${idx === sortedPosts.length - 1 ? ' pb-0' : ''}`;
@@ -236,10 +236,10 @@ const breadcrumbs = [
       const isSelected = (pill.dataset.tag || 'all').toLowerCase() === selectedTag.toLowerCase();
       if (isSelected) {
         pill.classList.add('active', 'border-accent', 'bg-accent/10', 'text-accent', 'font-semibold');
-        pill.classList.remove('border-line', 'bg-tag-bg/60', 'text-tag-fg');
+        pill.classList.remove('border-line', 'bg-tag-bg', 'text-tag-fg');
       } else {
         pill.classList.remove('active', 'border-accent', 'bg-accent/10', 'text-accent', 'font-semibold');
-        pill.classList.add('border-line', 'bg-tag-bg/60', 'text-tag-fg');
+        pill.classList.add('border-line', 'bg-tag-bg', 'text-tag-fg');
       }
     });
   }
