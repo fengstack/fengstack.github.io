@@ -7,11 +7,16 @@ export default {
       colors: {
         bg: 'var(--color-bg)',
         fg: 'var(--color-fg)',
+        body: 'var(--color-body)',
         muted: 'var(--color-muted)',
+        subtle: 'var(--color-subtle)',
+        sep: 'var(--color-sep)',
         accent: {
           DEFAULT: 'var(--color-accent)',
           hover: 'var(--color-accent-hover)',
           contrast: 'var(--color-accent-contrast)',
+          soft: 'var(--color-accent-soft)',
+          highlight: 'var(--color-accent-highlight)',
         },
         success: 'var(--color-success)',
         danger: 'var(--color-danger)',

@@ -14,9 +14,9 @@ const filteredHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 {filteredHeadings.length > 0 && (
   <nav class="toc-wrapper text-xs font-sans" aria-label="文章目录">
     {showTitle && (
-      <div class="flex items-center gap-1.5 font-mono text-muted uppercase tracking-wider mb-3">
+      <div class="flex items-center gap-1.5 font-mono text-[11px] text-subtle uppercase tracking-[0.14em] mb-3.5">
         <AlignLeft class="w-3.5 h-3.5" />
-        <span>目录 · Table of Contents</span>
+        <span>目录 · Contents</span>
       </div>
     )}
     <ul class="flex flex-col gap-1 border-l border-line text-muted">
@@ -24,7 +24,7 @@ const filteredHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
         <li class="relative">
           <a
             href={`#${h.slug}`}
-            class={`toc-link block py-1 pr-1 -ml-px border-l-2 border-transparent hover:text-fg transition-colors line-clamp-2 leading-snug ${
+            class={`toc-link block py-1.5 lg:py-1 pr-1 -ml-px border-l-2 border-transparent hover:text-fg transition-colors line-clamp-2 leading-snug ${
               h.depth === 3 ? 'pl-6 text-[11px]' : 'pl-3 font-medium'
             }`}
             data-slug={h.slug}

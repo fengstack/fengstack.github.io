@@ -8,65 +8,65 @@ const isTopic = pathname.startsWith('/topic');
 const isPost = pathname.startsWith('/post');
 ---
 
-<header class="sticky top-0 z-40 w-full border-b border-line bg-bg/90 backdrop-blur-md transition-colors duration-200">
+<header id="siteHeader" class="site-header sticky top-0 z-40 w-full">
   <div class="wrap-container flex h-16 items-center justify-between">
     <!-- Brand / Me -->
-    <a href="/" class="flex items-center gap-2.5 font-serif text-lg font-bold tracking-tight text-fg transition-opacity hover:opacity-80">
+    <a href="/" class="flex items-center gap-2.5 font-serif text-lg font-semibold tracking-[-0.015em] text-fg transition-opacity hover:opacity-80">
       <img src="/images/logo.svg" alt="fengstack" width="24" height="24" class="h-6 w-6 rounded object-contain" />
       <span>fengstack</span>
     </a>
 
-    <!-- Desktop Navigation -->
-    <nav class="hidden md:flex h-full items-center gap-7 text-sm font-medium text-muted whitespace-nowrap" aria-label="主导航">
+    <!-- Desktop Navigation (Generous Click Targets, Precise Underline) -->
+    <nav class="hidden md:flex h-full items-center gap-1 text-sm font-medium text-muted whitespace-nowrap" aria-label="主导航">
       <a
         href="/"
         aria-current={isHome ? 'page' : undefined}
-        class={`relative inline-flex h-full items-center transition-colors hover:text-fg ${isHome ? 'text-fg font-semibold after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-accent' : ''}`}
+        class={`relative inline-flex h-full items-center px-3.5 transition-colors hover:text-fg ${isHome ? 'text-fg font-semibold after:absolute after:inset-x-3.5 after:bottom-0 after:h-[2px] after:bg-accent' : ''}`}
       >
         首页
       </a>
       <a
         href="/topic/"
         aria-current={isTopic ? 'page' : undefined}
-        class={`relative inline-flex h-full items-center transition-colors hover:text-fg ${isTopic ? 'text-fg font-semibold after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-accent' : ''}`}
+        class={`relative inline-flex h-full items-center px-3.5 transition-colors hover:text-fg ${isTopic ? 'text-fg font-semibold after:absolute after:inset-x-3.5 after:bottom-0 after:h-[2px] after:bg-accent' : ''}`}
       >
         专题
       </a>
       <a
         href="/post/"
         aria-current={isPost ? 'page' : undefined}
-        class={`relative inline-flex h-full items-center transition-colors hover:text-fg ${isPost ? 'text-fg font-semibold after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-accent' : ''}`}
+        class={`relative inline-flex h-full items-center px-3.5 transition-colors hover:text-fg ${isPost ? 'text-fg font-semibold after:absolute after:inset-x-3.5 after:bottom-0 after:h-[2px] after:bg-accent' : ''}`}
       >
         文章
       </a>
       <a
         href="/about/"
         aria-current={isAbout ? 'page' : undefined}
-        class={`relative inline-flex h-full items-center transition-colors hover:text-fg ${isAbout ? 'text-fg font-semibold after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-accent' : ''}`}
+        class={`relative inline-flex h-full items-center px-3.5 transition-colors hover:text-fg ${isAbout ? 'text-fg font-semibold after:absolute after:inset-x-3.5 after:bottom-0 after:h-[2px] after:bg-accent' : ''}`}
       >
         关于我
       </a>
     </nav>
 
-    <!-- Header Actions -->
+    <!-- Header Actions (Accessible Touch Targets & Pill Grammar) -->
     <div class="flex items-center gap-2">
       <!-- Search Trigger -->
       <button
         id="searchTriggerBtn"
         type="button"
-        class="flex items-center gap-2 rounded border border-line bg-surface px-2.5 py-1.5 text-xs text-muted hover:border-accent hover:text-fg transition-colors"
+        class="inline-flex h-10 sm:h-9 min-w-[40px] items-center justify-center gap-2 rounded-full border border-line bg-surface px-3 sm:px-3.5 text-xs text-muted hover:border-accent hover:text-fg transition-colors"
         aria-label="站内搜索"
       >
-        <Search class="h-3.5 w-3.5" />
+        <Search class="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0" />
         <span class="hidden sm:inline">搜索…</span>
-        <kbd id="searchShortcutKey" class="hidden sm:inline-block rounded border border-line bg-bg px-1 py-0.5 text-[10px] font-mono text-muted">⌘K</kbd>
+        <kbd id="searchShortcutKey" class="hidden sm:inline-block rounded-full border border-line bg-bg px-1.5 py-0.5 text-[10px] font-mono text-subtle">⌘K</kbd>
       </button>
 
       <!-- Theme Toggle -->
       <button
         id="themeToggleBtn"
         type="button"
-        class="rounded border border-line bg-surface p-2 text-muted hover:border-accent hover:text-fg transition-colors"
+        class="inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-line bg-surface text-muted hover:border-accent hover:text-fg transition-colors"
         aria-label="切换明暗主题"
       >
         <Sun class="hidden dark:block h-4 w-4" />
@@ -77,7 +77,7 @@ const isPost = pathname.startsWith('/post');
       <button
         id="mobileMenuBtn"
         type="button"
-        class="md:hidden rounded border border-line bg-surface p-2 text-muted hover:text-fg transition-colors"
+        class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-muted hover:border-accent hover:text-fg transition-colors"
         aria-label="展开菜单"
         aria-expanded="false"
       >
@@ -87,26 +87,26 @@ const isPost = pathname.startsWith('/post');
     </div>
   </div>
 
-  <!-- Mobile Dropdown Navigation -->
-  <div id="mobileMenu" class="hidden md:hidden border-b border-line bg-bg px-6 py-4 transition-all">
-    <nav class="flex flex-col gap-3.5 text-base font-medium text-muted" aria-label="移动端主导航">
-      <a href="/" class={`transition-colors hover:text-fg mobile-nav-link ${isHome ? 'text-fg font-semibold' : ''}`}>
+  <!-- Mobile Dropdown Navigation (48px Ergonomic Tap Targets) -->
+  <div id="mobileMenu" class="hidden md:hidden border-b border-line bg-bg px-6 py-2 transition-all">
+    <nav class="flex flex-col divide-y divide-line text-base font-medium text-muted" aria-label="移动端主导航">
+      <a href="/" class={`py-3 transition-colors hover:text-fg mobile-nav-link ${isHome ? 'text-accent font-semibold' : ''}`}>
         首页
       </a>
-      <a href="/topic/" class={`transition-colors hover:text-fg mobile-nav-link ${isTopic ? 'text-fg font-semibold' : ''}`}>
+      <a href="/topic/" class={`py-3 transition-colors hover:text-fg mobile-nav-link ${isTopic ? 'text-accent font-semibold' : ''}`}>
         专题
       </a>
-      <a href="/post/" class={`transition-colors hover:text-fg mobile-nav-link ${isPost ? 'text-fg font-semibold' : ''}`}>
+      <a href="/post/" class={`py-3 transition-colors hover:text-fg mobile-nav-link ${isPost ? 'text-accent font-semibold' : ''}`}>
         文章
       </a>
-      <a href="/about/" class={`transition-colors hover:text-fg mobile-nav-link ${isAbout ? 'text-fg font-semibold' : ''}`}>
+      <a href="/about/" class={`py-3 transition-colors hover:text-fg mobile-nav-link ${isAbout ? 'text-accent font-semibold' : ''}`}>
         关于我
       </a>
     </nav>
   </div>
 
   <!-- Reading Progress Bar (active on article pages) -->
-  <div id="readingProgress" class="absolute bottom-0 left-0 h-[2px] w-0 bg-accent transition-[width] duration-75 ease-out" aria-hidden="true"></div>
+  <div id="readingProgress" class="pointer-events-none absolute bottom-0 left-0 h-[2px] w-0 bg-accent transition-[width] duration-75 ease-out" aria-hidden="true"></div>
 </header>
 
 <script>
@@ -141,6 +141,26 @@ const isPost = pathname.startsWith('/post');
     updateProgress();
   }
 
+  // Scroll-aware hairline border on sticky header
+  const siteHeader = document.getElementById('siteHeader');
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const iconOpen = document.getElementById('menuIconOpen');
+  const iconClose = document.getElementById('menuIconClose');
+
+  const syncHeaderScroll = () => {
+    if (!siteHeader) return;
+    const isMenuOpen = mobileMenu ? !mobileMenu.classList.contains('hidden') : false;
+    const isScrolled = (window.scrollY || document.documentElement.scrollTop) > 8 || isMenuOpen;
+    if (isScrolled) {
+      siteHeader.setAttribute('data-scrolled', 'true');
+    } else {
+      siteHeader.removeAttribute('data-scrolled');
+    }
+  };
+  window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+  syncHeaderScroll();
+
   // Theme toggle functionality
   const themeBtn = document.getElementById('themeToggleBtn');
   themeBtn?.addEventListener('click', () => {
@@ -150,21 +170,17 @@ const isPost = pathname.startsWith('/post');
     localStorage.setItem('gw-theme', nextTheme);
     document
       .getElementById('themeColorMeta')
-      ?.setAttribute('content', nextTheme === 'dark' ? '#151413' : '#FAF9F6');
+      ?.setAttribute('content', nextTheme === 'dark' ? '#141312' : '#FAF9F6');
   });
 
   // Mobile menu toggle
-  const mobileBtn = document.getElementById('mobileMenuBtn');
-  const mobileMenu = document.getElementById('mobileMenu');
-  const iconOpen = document.getElementById('menuIconOpen');
-  const iconClose = document.getElementById('menuIconClose');
-
   const closeMobileMenu = () => {
     if (!mobileMenu || mobileMenu.classList.contains('hidden')) return;
     mobileMenu.classList.add('hidden');
     iconOpen?.classList.remove('hidden');
     iconClose?.classList.add('hidden');
     mobileBtn?.setAttribute('aria-expanded', 'false');
+    syncHeaderScroll();
   };
 
   mobileBtn?.addEventListener('click', () => {
@@ -173,6 +189,7 @@ const isPost = pathname.startsWith('/post');
     mobileMenu?.classList.toggle('hidden');
     iconOpen?.classList.toggle('hidden');
     iconClose?.classList.toggle('hidden');
+    syncHeaderScroll();
   });
 
   document.querySelectorAll('.mobile-nav-link').forEach((link) => {

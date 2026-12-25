@@ -13,19 +13,19 @@ import { Search, X } from 'lucide-astro';
     <h2 id="searchModalTitle" class="sr-only">站内文章搜索</h2>
     <!-- Search Input Area -->
     <div class="relative flex items-center border-b border-line px-4 py-3">
-      <Search class="h-5 w-5 text-muted shrink-0" />
+      <Search class="h-5 w-5 text-subtle shrink-0" />
       <input
         id="modalSearchInput"
         type="search"
         placeholder="搜索文章标题、摘要、专题、标签或关键字…"
-        class="w-full bg-transparent px-3 py-1.5 text-base text-fg placeholder:text-muted focus:outline-none"
+        class="w-full bg-transparent px-3 py-1.5 text-base text-fg placeholder:text-subtle focus:outline-none"
         autocomplete="off"
         spellcheck="false"
       />
       <button
         id="searchModalClose"
         type="button"
-        class="rounded p-1 text-muted hover:text-fg hover:bg-surface transition-colors"
+        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted hover:text-fg hover:bg-surface transition-colors"
         aria-label="关闭搜索"
       >
         <X class="h-5 w-5" />
@@ -219,7 +219,7 @@ import { Search, X } from 'lucide-astro';
         parent.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
       }
       const mark = document.createElement('mark');
-      mark.className = 'rounded-sm bg-accent/20 text-accent px-0.5 font-semibold';
+      mark.className = 'rounded-sm bg-accent-highlight text-accent px-0.5 font-semibold';
       mark.textContent = match[0];
       parent.appendChild(mark);
       lastIdx = regex.lastIndex;
@@ -281,7 +281,7 @@ import { Search, X } from 'lucide-astro';
 
       if (item.series) {
         const seriesEl = document.createElement('span');
-        seriesEl.className = 'rounded bg-accent/10 px-1.5 py-0.5 font-sans text-[11px] text-accent';
+        seriesEl.className = 'rounded-full bg-accent-soft px-2 py-0.5 font-sans text-[11px] text-accent';
         appendHighlightedText(seriesEl, item.series, tokens);
         metaEl.appendChild(seriesEl);
       }
@@ -290,7 +290,7 @@ import { Search, X } from 'lucide-astro';
       tagsEl.className = 'flex flex-wrap items-center gap-1';
       item.tags.forEach((tag) => {
         const tagSpan = document.createElement('span');
-        tagSpan.className = 'rounded bg-tag-bg px-1.5 py-0.5 text-[11px] text-tag-fg';
+        tagSpan.className = 'rounded-full bg-tag-bg px-2 py-0.5 text-[11px] text-tag-fg';
         appendHighlightedText(tagSpan, tag, tokens);
         tagsEl.appendChild(tagSpan);
       });

@@ -64,59 +64,59 @@ const jsonLd = {
 
   <div class="wrap-container py-12">
     <!-- Breadcrumbs -->
-    <nav class="mb-6 flex items-center gap-2 text-xs font-mono text-muted" aria-label="面包屑导航">
+    <nav class="mb-6 flex items-center gap-2 text-xs font-mono text-subtle" aria-label="面包屑导航">
       <a href="/" class="hover:text-fg transition-colors">首页</a>
-      <span class="text-muted/50" aria-hidden="true">/</span>
+      <span class="text-sep" aria-hidden="true">/</span>
       <a href="/topic/" class="hover:text-fg transition-colors">技术专题</a>
-      <span class="text-muted/50" aria-hidden="true">/</span>
+      <span class="text-sep" aria-hidden="true">/</span>
       <span class="text-fg">{topic.name}</span>
     </nav>
 
     <!-- Header -->
-    <header class="border-b border-line pb-8">
-      <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-accent mb-2">
+    <header class="pb-8">
+      <div class="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent mb-2.5">
         <Layers class="h-4 w-4" />
         <span>{topic.subtitle}</span>
       </div>
 
-      <h1 class="font-serif text-3xl sm:text-4xl font-bold leading-[1.28] sm:leading-[1.24] tracking-tight text-fg">
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold leading-[1.24] sm:leading-[1.2] tracking-[-0.02em] text-fg">
         {topic.name}
       </h1>
 
-      <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed max-w-3xl">
+      <p class="mt-3.5 text-sm sm:text-base text-body leading-relaxed max-w-3xl">
         {topic.description}
       </p>
 
-      <div class="mt-4 flex items-center gap-4 text-xs font-mono text-muted">
+      <div class="mt-4 flex items-center gap-4 text-xs font-mono text-subtle">
         <span>已收录 {posts.length} 篇深度技术分析</span>
       </div>
     </header>
 
     <!-- Articles List -->
-    <div class="mt-10">
-      <ul class="divide-y divide-line">
+    <div class="mt-4">
+      <ul class="divide-y divide-line border-t border-b border-line">
         {posts.map((post) => {
           const dateStr = post.data.publishDate.toISOString().slice(0, 10);
           return (
-            <li class="py-7 first:pt-0 last:pb-0">
+            <li class="py-7">
               <article class="flex flex-col gap-2">
-                <div class="flex items-center gap-3 text-xs font-mono text-muted">
+                <div class="flex items-center gap-3 text-xs font-mono text-subtle">
                   <time datetime={dateStr}>{dateStr}</time>
                   {post.data.readTime && <span>· {post.data.readTime}</span>}
                   {post.data.series && (
-                    <span class="rounded bg-accent/10 px-1.5 py-0.5 text-accent font-sans text-[11px]">
+                    <span class="rounded-full border border-line bg-surface px-2 py-0.5 text-accent font-sans text-[11px]">
                       {post.data.series.name}
                     </span>
                   )}
                 </div>
 
-                <h2 class="font-serif text-lg sm:text-xl font-bold leading-snug text-fg hover:text-accent transition-colors">
-                  <a href={`/post/${post.slug}/`}>
+                <h2 class="font-serif text-lg sm:text-xl font-semibold tracking-[-0.01em] leading-snug text-fg">
+                  <a href={`/post/${post.slug}/`} class="block hover:text-accent transition-colors">
                     {post.data.title}
                   </a>
                 </h2>
 
-                <p class="text-sm text-muted line-clamp-3 leading-relaxed">
+                <p class="text-sm text-muted line-clamp-3 leading-relaxed max-w-3xl">
                   {post.data.description}
                 </p>
 
@@ -124,7 +124,7 @@ const jsonLd = {
                   {post.data.tags.map((t) => (
                     <a
                       href={`/post/?tag=${encodeURIComponent(t)}`}
-                      class="rounded border border-transparent bg-tag-bg px-2 py-0.5 text-xs text-tag-fg font-mono hover:border-accent hover:text-accent transition-colors"
+                      class="rounded-full border border-transparent bg-tag-bg px-2.5 py-0.5 text-xs text-tag-fg font-mono hover:border-accent hover:text-accent transition-colors"
                     >
                       {t}
                     </a>
@@ -138,10 +138,10 @@ const jsonLd = {
     </div>
 
     <!-- Back to Topics -->
-    <div class="mt-12 border-t border-line pt-6">
+    <div class="mt-10 pt-2">
       <a
         href="/topic/"
-        class="inline-flex items-center gap-1.5 text-xs font-mono text-accent hover:underline"
+        class="inline-flex items-center gap-1.5 py-1 text-xs font-mono text-accent hover:underline"
       >
         <ArrowLeft class="h-3.5 w-3.5" />
         <span>查看全部技术专题</span>
