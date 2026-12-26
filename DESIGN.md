@@ -157,6 +157,21 @@
 | **移动端目录折叠栏 (`.mobile-toc-details`)** | `<summary>` 严格 `min-height: 48px`（M3 触控标准） | 展开时 `.summary-chevron` 旋转 `180deg`。 |
 | **返回顶部悬浮按钮 (`#backToTopBtn`)** | `44×44px` (`h-11 w-11`)，安全边距 `right: max(1.5rem, env(safe-area-inset-right))` | `scrollY > 400` 显隐，禁用时隐藏。 |
 | **统一动效曲线** | `--duration-ui: 180ms`；`--ease-ui: cubic-bezier(0.22, 1, 0.36, 1)` | 遵循 `@media (prefers-reduced-motion: reduce)` 关闭位移动效与缩放微弹。 |
+| **跨页面视图过渡** | `@view-transition { navigation: auto; }` | 仅在 `prefers-reduced-motion: no-preference` 下启用 MPA 平滑交叉淡入过渡。 |
+
+---
+
+### 2.7 页面架构与组件模式 (Page Architecture & Editorial Patterns)
+
+- **全站无障碍跳过链接 (`.skip-link`)**：位于 `<body>` 首元素，默认视觉隐藏，键盘 `Tab` 聚焦时在左上角浮出，直达 `#mainContent`。
+- **顶栏出版物报头 (`Header.astro`)**：`64px` 吸顶毛玻璃栏；桌面端展示品牌徽记 + 主导航（带活动态强调底线）+ 搜索胶囊（`⌘K`）+ 明暗切换；移动端展开全宽 48px 触控抽屉。
+- **三栏编辑部版权页脚 (`Footer.astro`)**：Carbon 栅格结构，桌面端分为「品牌落款与工程方向」「站内导航」「开源与订阅（GitHub / RSS / Sitemap / Email）」三栏；移动端自动居中收敛堆叠。
+- **首页四幕式建筑排版 (`index.astro`)**：
+  1. **Act 1 · 报头与刊首版（7:5 非对称网格）**：左侧强衬线 Display 标语与双 CTA；右侧「刊首特辑板」采用双层 tonal surface（上层刊首精选、下层四格实时数据标尺）。
+  2. **Act 2 · 近期写作目录（01 / Recent Dispatches）**：`180px` 等宽时间/专题左侧轨道 + 正文摘要 + 阅读时长导引。
+  3. **Act 3 · 专题与技术版图（02 / Topics & Core Domains）**：`1px` 发丝线 `3×2`（桌面）/ `2×3`（平板）矩阵，统一对齐头部序号与英文域副标题，底部呈现独立微标签芯片。
+  4. **Act 4 · 开源与社区实践（03 / Open Source & Engineering Proof）**：`5:7` 自研项目与上游社区 PR 账本（含图标托盘与状态文字+圆点双重指示）。
+- **博文归档时间轴 (`post/index.astro`)**：按年份分组/标尺化的检索台 + 实时匹配计数 + 折叠高/低频标签过滤墙。
 
 ---
 

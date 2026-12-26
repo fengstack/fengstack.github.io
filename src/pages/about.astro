@@ -1,12 +1,33 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, PROJECTS, CONTRIBUTIONS } from '../data/site';
-import { Github, Mail } from 'lucide-astro';
+import { Github, Mail, Rss } from 'lucide-astro';
 
 const siteOrigin = `${SITE.url.replace(/\/$/, '')}/`;
 const siteHost = new URL(SITE.url).host;
 const githubHandle = SITE.githubUrl.replace(/^https?:\/\/github\.com\//, '');
 const altGithubHandle = SITE.altGithubUrl.replace(/^https?:\/\/github\.com\//, '');
+
+const capabilities = [
+  {
+    index: '01',
+    label: 'Core Stack',
+    title: 'Java / TypeScript / Go / Rust',
+    detail: 'Netty · Spring Cloud · jOOQ · PostGIS · Astro · Vue 3',
+  },
+  {
+    index: '02',
+    label: 'Architecture Focus',
+    title: '分布式与行业中台',
+    detail: '金融风控与信贷清结算 · 遥感 GIS 空间计算 · K3s 云原生',
+  },
+  {
+    index: '03',
+    label: 'AI Engineering',
+    title: '双轨 SDD × TDD 交付',
+    detail: 'Spring AI · MCP 网关治理 · 多 Agent Worktree 协同',
+  },
+];
 ---
 
 <BaseLayout
@@ -24,26 +45,26 @@ const altGithubHandle = SITE.altGithubUrl.replace(/^https?:\/\/github\.com\//, '
       </nav>
 
       <!-- Profile Header -->
-      <header class="border-b border-line pb-8 mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-        <div class="flex items-center gap-5">
+      <header class="border-b border-line pb-8 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div class="flex items-center gap-4 min-w-0">
           <img
             src={SITE.logoImage}
             alt={SITE.name}
-            width="80"
-            height="80"
-            class="h-20 w-20 rounded-md object-contain"
+            width="72"
+            height="72"
+            class="h-16 w-16 sm:h-[72px] sm:w-[72px] shrink-0 rounded-md object-contain border border-line bg-surface p-1"
           />
-          <div>
+          <div class="min-w-0">
             <h1 class="font-serif text-3xl font-semibold tracking-[-0.02em] leading-[1.22] text-fg">
               {SITE.name}
             </h1>
-            <p class="mt-1.5 font-mono text-sm text-subtle">
+            <p class="mt-1.5 font-mono text-xs sm:text-[13px] text-subtle">
               {SITE.name} / {SITE.alternateNames.join(' / ')} · AI Native 全栈工程师
             </p>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
           <a
             href={SITE.githubUrl}
             target="_blank"
@@ -60,8 +81,35 @@ const altGithubHandle = SITE.altGithubUrl.replace(/^https?:\/\/github\.com\//, '
             <Mail class="h-3.5 w-3.5" />
             <span>邮件联系</span>
           </a>
+          <a
+            href={SITE.rssPath}
+            class="ui-pill-control inline-flex h-11 sm:h-10 w-11 sm:w-10 items-center justify-center rounded-full"
+            aria-label="RSS 订阅"
+            title="RSS 订阅"
+          >
+            <Rss class="h-4 w-4" />
+          </a>
         </div>
       </header>
+
+      <!-- Carbon Engineering Snapshot Matrix -->
+      <section class="mb-10 grid grid-cols-1 sm:grid-cols-3 border-t border-l border-line bg-bg" aria-label="工程能力概览">
+        {capabilities.map((cap) => (
+          <div class="border-r border-b border-line p-4 sm:p-5 bg-surface/50">
+            <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-subtle">
+              <span class="text-accent font-semibold">{cap.index}</span>
+              <span class="text-sep" aria-hidden="true">/</span>
+              <span>{cap.label}</span>
+            </div>
+            <div class="mt-2 font-serif text-sm font-semibold text-fg leading-snug">
+              {cap.title}
+            </div>
+            <div class="mt-1.5 font-mono text-[11px] text-muted leading-relaxed">
+              {cap.detail}
+            </div>
+          </div>
+        ))}
+      </section>
 
       <!-- Editorial Prose -->
       <article class="editorial-prose">

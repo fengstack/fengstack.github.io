@@ -3,55 +3,85 @@ import { SITE } from '../data/site';
 
 const currentYear = new Date().getFullYear();
 const githubHostPath = SITE.githubUrl.replace(/^https?:\/\//, '');
+const siteHost = new URL(SITE.url).host;
 ---
 
-<footer class="mt-auto border-t border-line bg-surface py-8 text-sm text-muted">
-  <div class="wrap-container flex flex-col items-center justify-between gap-4 sm:flex-row">
-    <div class="flex items-center gap-2">
-      <span>© {currentYear} · {SITE.name}</span>
-      <span class="text-sep" aria-hidden="true">|</span>
-      <span class="text-xs">软件工程师</span>
+<footer class="mt-auto border-t border-line bg-surface text-sm text-muted">
+  <div class="wrap-container py-10 sm:py-12">
+    <!-- Editorial 3-Column Colophon -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 pb-8 border-b border-line">
+      <!-- Column 1: Brand Lockup & Colophon -->
+      <div class="md:col-span-5 flex flex-col items-center md:items-start text-center md:text-left">
+        <a href="/" class="group inline-flex items-center gap-2.5 font-serif text-base font-semibold text-fg hover:text-accent transition-colors duration-[180ms]">
+          <img src="/images/logo.svg" alt={SITE.name} width="20" height="20" class="h-5 w-5 rounded object-contain" />
+          <span>{SITE.name}</span>
+        </a>
+        <p class="mt-2.5 max-w-sm text-xs text-muted leading-relaxed">
+          深耕 Java 后端、分布式系统、金融风控中台、遥感 GIS 空间计算与 AI Native 研发工程化的个人技术出版物。
+        </p>
+      </div>
+
+      <!-- Column 2: Site Navigation -->
+      <div class="md:col-span-3 flex flex-col items-center md:items-start text-center md:text-left">
+        <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle mb-3">
+          Index
+        </div>
+        <nav class="flex flex-wrap md:flex-col justify-center md:justify-start gap-x-4 gap-y-2 text-xs font-mono" aria-label="页脚站点导航">
+          <a href="/" class="py-0.5 hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]">首页</a>
+          <a href="/topic/" class="py-0.5 hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]">技术专题</a>
+          <a href="/post/" class="py-0.5 hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]">全部文章</a>
+          <a href="/about/" class="py-0.5 hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]">关于我</a>
+        </nav>
+      </div>
+
+      <!-- Column 3: Syndication & Source -->
+      <div class="md:col-span-4 flex flex-col items-center md:items-start text-center md:text-left">
+        <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle mb-3">
+          Syndication &amp; Source
+        </div>
+        <div class="flex flex-wrap md:flex-col justify-center md:justify-start gap-x-4 gap-y-2 text-xs font-mono">
+          <a
+            href={SITE.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="py-0.5 hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]"
+          >
+            {githubHostPath}
+          </a>
+          <a
+            href={SITE.rssPath}
+            class="py-0.5 hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]"
+            title="RSS 2.0 订阅源"
+          >
+            RSS 2.0 订阅
+          </a>
+          <a
+            href="/sitemap.xml"
+            class="py-0.5 hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]"
+            title="XML 站点地图"
+          >
+            Sitemap XML
+          </a>
+          <a
+            href={`mailto:${SITE.email}`}
+            class="py-0.5 hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]"
+          >
+            {SITE.email}
+          </a>
+        </div>
+      </div>
     </div>
 
-    <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1.5 sm:gap-4 text-xs font-mono">
-      <a
-        href={SITE.githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="py-1 hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]"
-      >
-        {githubHostPath}
-      </a>
-      <span class="text-sep" aria-hidden="true">/</span>
-      <a
-        href="/topic/"
-        class="py-1 hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]"
-      >
-        技术专题
-      </a>
-      <span class="text-sep" aria-hidden="true">/</span>
-      <a
-        href={SITE.rssPath}
-        class="py-1 hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]"
-        title="RSS 2.0 订阅源"
-      >
-        RSS 订阅
-      </a>
-      <span class="text-sep" aria-hidden="true">/</span>
-      <a
-        href="/sitemap.xml"
-        class="py-1 hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]"
-        title="XML 站点地图"
-      >
-        Sitemap
-      </a>
-      <span class="text-sep" aria-hidden="true">/</span>
-      <a
-        href={`mailto:${SITE.email}`}
-        class="py-1 hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]"
-      >
-        联系邮箱
-      </a>
+    <!-- Bottom Hairline Copyright -->
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-subtle">
+      <div class="flex items-center gap-2">
+        <span>© {currentYear} · {SITE.name}</span>
+        <span class="text-sep" aria-hidden="true">|</span>
+        <span class="font-sans">软件工程师</span>
+      </div>
+      <div>
+        <span>{siteHost}</span>
+      </div>
     </div>
   </div>
 </footer>
