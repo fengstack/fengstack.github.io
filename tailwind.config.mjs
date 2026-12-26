@@ -71,13 +71,9 @@ export default {
         ],
       },
       borderRadius: {
-        none: '0px',
-        xs: '2px',
-        sm: '4px',
         DEFAULT: '6px',
         md: '8px',
         lg: '12px',
-        pill: '9999px',
       },
     },
   },
