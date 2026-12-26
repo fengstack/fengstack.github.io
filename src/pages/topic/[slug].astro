@@ -72,14 +72,14 @@ const jsonLd = {
       <span class="text-fg">{topic.name}</span>
     </nav>
 
-    <!-- Tonal Editorial Leadspace Header -->
-    <header class="border border-line bg-surface p-6 sm:p-8 mb-8">
+    <!-- Header -->
+    <header class="pb-8">
       <div class="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent mb-2.5">
-        <Layers class="h-4 w-4 shrink-0" />
+        <Layers class="h-4 w-4" />
         <span>{topic.subtitle}</span>
       </div>
 
-      <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold leading-[1.24] sm:leading-[1.2] tracking-[-0.02em] text-fg">
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold leading-[1.24] sm:leading-[1.2] tracking-[-0.02em] text-fg">
         {topic.name}
       </h1>
 
@@ -87,62 +87,48 @@ const jsonLd = {
         {topic.description}
       </p>
 
-      <div class="mt-5 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
-        <span class="font-mono text-xs text-subtle">
-          已收录 <strong class="text-fg font-semibold">{posts.length}</strong> 篇深度技术分析
-        </span>
-        <div class="flex flex-wrap gap-1.5">
-          {topic.keywords.map((kw) => (
-            <span class="rounded bg-tag-bg px-2.5 py-0.5 font-mono text-[11px] text-tag-fg">
-              {kw}
-            </span>
-          ))}
-        </div>
+      <div class="mt-4 flex items-center gap-4 text-xs font-mono text-subtle">
+        <span>已收录 {posts.length} 篇深度技术分析</span>
       </div>
     </header>
 
-    <!-- Carbon 2-Column Articles List -->
-    <div class="mt-2">
+    <!-- Articles List -->
+    <div class="mt-4">
       <ul class="divide-y divide-line border-t border-b border-line">
         {posts.map((post) => {
           const dateStr = post.data.publishDate.toISOString().slice(0, 10);
           return (
-            <li class="editorial-row py-6 sm:py-7 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded-[var(--radius)]">
-              <article class="grid grid-cols-1 md:grid-cols-[188px_minmax(0,1fr)] gap-x-6 gap-y-2 items-baseline">
-                <div class="flex flex-wrap items-center md:flex-col md:items-start gap-x-2.5 gap-y-1 text-xs font-mono text-subtle">
-                  <time datetime={dateStr} class="text-fg/80 font-medium">{dateStr}</time>
-                  {post.data.readTime && <span>{post.data.readTime}</span>}
+            <li class="editorial-row py-7 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded-[var(--radius)]">
+              <article class="flex flex-col gap-2">
+                <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-subtle">
+                  <time datetime={dateStr}>{dateStr}</time>
+                  {post.data.readTime && <span>· {post.data.readTime}</span>}
+                  {post.data.series && (
+                    <span class="ui-series-badge rounded-full px-2 py-0.5 font-sans text-[11px]">
+                      {post.data.series.name}
+                    </span>
+                  )}
                 </div>
 
-                <div class="min-w-0 flex flex-col gap-2">
-                  {post.data.series && (
-                    <div>
-                      <span class="ui-series-badge inline-flex items-center rounded-full px-2.5 py-0.5 font-sans text-[11px]">
-                        {post.data.series.name}
-                      </span>
-                    </div>
-                  )}
+                <h2 class="font-serif text-lg sm:text-xl font-semibold tracking-[-0.01em] leading-snug">
+                  <a href={`/post/${post.slug}/`} class="editorial-row-title block">
+                    {post.data.title}
+                  </a>
+                </h2>
 
-                  <h2 class="font-serif text-lg sm:text-xl font-semibold tracking-[-0.01em] leading-snug">
-                    <a href={`/post/${post.slug}/`} class="editorial-row-title block">
-                      {post.data.title}
+                <p class="text-sm text-muted line-clamp-3 leading-relaxed max-w-3xl">
+                  {post.data.description}
+                </p>
+
+                <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                  {post.data.tags.map((t) => (
+                    <a
+                      href={`/post/?tag=${encodeURIComponent(t)}`}
+                      class="ui-tag rounded-full px-2.5 py-0.5 text-xs font-mono"
+                    >
+                      {t}
                     </a>
-                  </h2>
-
-                  <p class="text-sm text-muted line-clamp-3 leading-relaxed max-w-3xl">
-                    {post.data.description}
-                  </p>
-
-                  <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
-                    {post.data.tags.map((t) => (
-                      <a
-                        href={`/post/?tag=${encodeURIComponent(t)}`}
-                        class="ui-tag rounded-full px-2.5 py-0.5 text-xs font-mono"
-                      >
-                        {t}
-                      </a>
-                    ))}
-                  </div>
+                  ))}
                 </div>
               </article>
             </li>

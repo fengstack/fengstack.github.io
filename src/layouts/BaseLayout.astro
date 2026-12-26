@@ -52,11 +52,8 @@ const {
     />
   </head>
   <body class="flex min-h-screen flex-col bg-bg text-fg">
-    <a href="#mainContent" class="skip-link">跳转到正文</a>
     <Header />
-    <main id="mainContent" class="flex-1">
-      <slot />
-    </main>
+    <slot />
     <Footer />
     <SearchModal />
   </body>

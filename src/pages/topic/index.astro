@@ -4,7 +4,7 @@ import { TOPICS } from '../../data/topics';
 import { getPublishedPosts } from '../../utils/posts';
 import { ArrowUpRight } from 'lucide-astro';
 
-const allPosts = await getPublishedPosts('desc');
+const allPosts = await getPublishedPosts();
 
 const breadcrumbs = [
   { name: '首页', url: '/' },
@@ -27,16 +27,11 @@ const breadcrumbs = [
 
     <!-- Header -->
     <div class="pb-8">
-      <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle mb-2">
-        <span class="text-accent font-semibold">INDEX</span>
-        <span class="text-sep" aria-hidden="true">/</span>
-        <span>{TOPICS.length} Core Domains · {allPosts.length} Dispatches</span>
-      </div>
       <h1 class="font-serif text-3xl sm:text-4xl font-semibold leading-[1.24] sm:leading-[1.2] tracking-[-0.02em] text-fg">
         技术专题聚合
       </h1>
-      <p class="mt-3 text-sm text-muted leading-relaxed max-w-2xl">
-        围绕核心工程领域系统沉淀的原理剖析、架构演进与生产复盘。
+      <p class="mt-3 text-sm font-mono text-subtle">
+        topics <span class="mx-1 text-sep" aria-hidden="true">·</span> 核心技术领域的深度探索、原理剖析与工程实践
       </p>
     </div>
 
@@ -44,7 +39,6 @@ const breadcrumbs = [
     <div class="mt-4 grid grid-cols-1 md:grid-cols-2 border-t border-l border-line">
       {TOPICS.map((topic, idx) => {
         const posts = allPosts.filter((p) => topic.postSlugs.includes(p.slug));
-        const latestInTopic = posts[0];
         const indexLabel = String(idx + 1).padStart(2, '0');
         return (
           <a
@@ -73,20 +67,8 @@ const breadcrumbs = [
               </p>
             </div>
 
-            <div class="mt-6 pt-4 border-t border-line/70 flex flex-col gap-3">
-              {latestInTopic && (
-                <div class="text-xs text-subtle truncate">
-                  <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-accent mr-1.5">最新</span>
-                  <span class="text-body">{latestInTopic.data.title}</span>
-                </div>
-              )}
-              <div class="flex flex-wrap gap-1.5">
-                {topic.keywords.map((kw) => (
-                  <span class="rounded bg-tag-bg px-2 py-0.5 font-mono text-[11px] text-tag-fg">
-                    {kw}
-                  </span>
-                ))}
-              </div>
+            <div class="mt-6 font-mono text-[11px] text-subtle leading-relaxed">
+              {topic.keywords.join(' · ')}
             </div>
           </a>
         );

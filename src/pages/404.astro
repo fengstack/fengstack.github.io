@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Home, BookOpen, Layers, ArrowLeft, Search } from 'lucide-astro';
+import { Home, BookOpen, User, ArrowLeft } from 'lucide-astro';
 ---
 
 <BaseLayout
@@ -8,81 +8,65 @@ import { Home, BookOpen, Layers, ArrowLeft, Search } from 'lucide-astro';
   description="抱歉，您访问的页面不存在或已被移除。"
   noindex={true}
 >
-  <div class="wrap-container py-20 sm:py-24 text-center">
-    <div class="mx-auto max-w-lg flex flex-col items-center">
-      <span class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1 font-mono text-xs text-subtle">
-        <span class="h-1.5 w-1.5 rounded-full bg-danger" aria-hidden="true"></span>
-        <span>HTTP 404 · NOT FOUND</span>
+  <div class="wrap-container py-24 text-center">
+    <div class="mx-auto max-w-md flex flex-col items-center">
+      <span class="inline-block rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-subtle">
+        HTTP 404 · NOT FOUND
       </span>
 
-      <h1 class="font-serif text-6xl sm:text-7xl font-bold tracking-tight text-fg mt-5 mb-3">
+      <h1 class="font-serif text-6xl sm:text-7xl font-bold tracking-tight text-fg mt-4 mb-2">
         404
       </h1>
 
-      <p class="text-sm sm:text-base text-muted mb-7 max-w-sm leading-relaxed">
-        抱歉，该页面可能已被移动、更名或链接已过期。你可以尝试站内检索，或从下方入口继续浏览。
+      <p class="text-base text-muted mb-8">
+        抱歉，该页面可能已被移动、更名或链接已过期。
       </p>
-
-      <button
-        id="notFoundSearchBtn"
-        type="button"
-        class="btn-pill-primary mb-9"
-      >
-        <Search class="h-4 w-4" />
-        <span>站内搜索文章</span>
-      </button>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-line w-full text-left">
         <a
           href="/"
-          class="editorial-grid-card group flex items-center gap-3.5 border-r border-b border-line p-4 sm:p-5"
+          class="editorial-grid-card group flex items-center gap-3 border-r border-b border-line p-4"
         >
           <Home class="h-4 w-4 text-accent shrink-0 transition-transform duration-[180ms] motion-safe:group-hover:scale-105" />
           <div>
             <div class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors duration-[180ms]">返回首页</div>
-            <div class="text-xs text-muted mt-0.5">回到个人品牌主页</div>
+            <div class="text-xs text-muted">回到个人品牌主页</div>
           </div>
         </a>
 
         <a
           href="/post/"
-          class="editorial-grid-card group flex items-center gap-3.5 border-r border-b border-line p-4 sm:p-5"
+          class="editorial-grid-card group flex items-center gap-3 border-r border-b border-line p-4"
         >
           <BookOpen class="h-4 w-4 text-accent shrink-0 transition-transform duration-[180ms] motion-safe:group-hover:scale-105" />
           <div>
             <div class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors duration-[180ms]">技术文章</div>
-            <div class="text-xs text-muted mt-0.5">查看全部技术博文</div>
+            <div class="text-xs text-muted">查看全部技术博文</div>
           </div>
         </a>
 
         <a
-          href="/topic/"
-          class="editorial-grid-card group flex items-center gap-3.5 border-r border-b border-line p-4 sm:p-5"
+          href="/#projects"
+          class="editorial-grid-card group flex items-center gap-3 border-r border-b border-line p-4"
         >
-          <Layers class="h-4 w-4 text-accent shrink-0 transition-transform duration-[180ms] motion-safe:group-hover:scale-105" />
+          <User class="h-4 w-4 text-accent shrink-0 transition-transform duration-[180ms] motion-safe:group-hover:scale-105" />
           <div>
-            <div class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors duration-[180ms]">技术专题</div>
-            <div class="text-xs text-muted mt-0.5">浏览六大核心领域</div>
+            <div class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors duration-[180ms]">开源项目</div>
+            <div class="text-xs text-muted">了解个人开源代表作</div>
           </div>
         </a>
 
         <a
           href="/about/"
-          class="editorial-grid-card group flex items-center gap-3.5 border-r border-b border-line p-4 sm:p-5"
+          class="editorial-grid-card group flex items-center gap-3 border-r border-b border-line p-4"
         >
           <ArrowLeft class="h-4 w-4 text-accent shrink-0 transition-transform duration-[180ms] motion-safe:group-hover:-translate-x-0.5" />
           <div>
             <div class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors duration-[180ms]">关于我</div>
-            <div class="text-xs text-muted mt-0.5">作者介绍与技术栈</div>
+            <div class="text-xs text-muted">作者介绍与技术栈</div>
           </div>
         </a>
       </div>
     </div>
   </div>
 </BaseLayout>
-
-<script>
-  document.getElementById('notFoundSearchBtn')?.addEventListener('click', () => {
-    document.getElementById('searchTriggerBtn')?.click();
-  });
-</script>

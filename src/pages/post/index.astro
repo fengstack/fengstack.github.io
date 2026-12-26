@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { TOPICS } from '../../data/topics';
 import { SITE } from '../../data/site';
-import { getPrimaryTopic, getPublishedPosts } from '../../utils/posts';
+import { getPublishedPosts } from '../../utils/posts';
 import { Search, Layers } from 'lucide-astro';
 
 const sortedPosts = await getPublishedPosts('desc');
@@ -41,23 +41,18 @@ const breadcrumbs = [
       <span class="text-fg">技术文章</span>
     </nav>
 
-    <!-- Editorial Archive Header -->
+    <!-- Header -->
     <div class="pb-8">
-      <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle mb-2">
-        <span class="text-accent font-semibold">ARCHIVE</span>
-        <span class="text-sep" aria-hidden="true">/</span>
-        <span>{sortedPosts.length} Dispatches</span>
-      </div>
       <h1 class="font-serif text-3xl sm:text-4xl font-semibold leading-[1.24] sm:leading-[1.2] tracking-[-0.02em] text-fg">
         技术文章 · {SITE.name}
       </h1>
-      <p class="mt-3 text-sm text-muted leading-relaxed max-w-2xl">
-        金融风控与信贷中台、AI 工程化与智能体、遥感 GIS 空间计算、源码级故障排查与云原生研发交付。
+      <p class="mt-3 text-sm font-mono text-subtle">
+        posts <span class="mx-1 text-sep" aria-hidden="true">·</span> 金融风控架构、AI 工程化、遥感 GIS、源码排障与云原生实战
       </p>
 
       <!-- Topic Shortcuts -->
       <div class="mt-6 flex flex-wrap items-center gap-2">
-        <span class="text-xs font-mono text-subtle flex items-center gap-1.5 mr-1">
+        <span class="text-xs font-mono text-subtle flex items-center gap-1 mr-1">
           <Layers class="h-3.5 w-3.5 text-accent" />
           <span>核心专题</span>
         </span>
@@ -71,16 +66,16 @@ const breadcrumbs = [
         ))}
       </div>
 
-      <!-- Search & Tags Console -->
+      <!-- Search & Tags bar -->
       <div class="mt-7 flex flex-col gap-5">
-        <!-- Fluent 2 Bottom-Rule Search Input -->
-        <div class="relative flex items-center border-b border-line focus-within:border-accent focus-within:shadow-[0_1px_0_0_var(--color-accent)] transition-[border-color,box-shadow] duration-[180ms]">
-          <Search class="h-4 w-4 text-subtle pointer-events-none shrink-0" />
+        <!-- Minimal Bottom-Rule Search Input -->
+        <div class="relative">
+          <Search class="absolute left-0.5 top-1/2 -translate-y-1/2 h-4 w-4 text-subtle pointer-events-none" />
           <input
             id="listSearchInput"
             type="search"
             placeholder="筛选文章标题、摘要或标签…"
-            class="w-full rounded-none border-0 bg-transparent pl-3 pr-2 py-3 text-base sm:text-sm text-fg placeholder:text-subtle focus:outline-none"
+            class="w-full rounded-none border-0 border-b border-line bg-transparent pl-7 pr-2 py-3 text-base sm:text-sm text-fg placeholder:text-subtle transition-[border-color,box-shadow] duration-[180ms] focus:border-accent focus:shadow-[0_1px_0_0_var(--color-accent)] focus:outline-none"
             autocomplete="off"
           />
         </div>
@@ -130,72 +125,56 @@ const breadcrumbs = [
       </div>
     </div>
 
-    <!-- Carbon 2-Column Editorial Archive Timeline -->
+    <!-- Article Timeline List -->
     <div class="mt-4">
-      <div id="noMatchMessage" class="hidden py-16 text-center text-sm text-muted border-t border-b border-line">
+      <div id="noMatchMessage" class="hidden py-16 text-center text-sm text-muted">
         未找到匹配筛选条件的技术文章。
       </div>
 
       <ul class="divide-y divide-line border-t border-b border-line" id="postsTimeline">
         {sortedPosts.map((post, idx) => {
           const dateStr = post.data.publishDate.toISOString().slice(0, 10);
-          const primaryTopic = getPrimaryTopic(post.slug);
           const edgePaddingClass = `${idx === 0 ? ' pt-7' : ''}${idx === sortedPosts.length - 1 ? ' pb-7' : ''}`;
           return (
             <li
-              class={`post-item editorial-row py-6 sm:py-7 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded-[var(--radius)]${edgePaddingClass}`}
+              class={`post-item editorial-row py-7 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded-[var(--radius)]${edgePaddingClass}`}
               data-title={post.data.title.toLowerCase()}
               data-desc={post.data.description.toLowerCase()}
               data-tags={post.data.tags.join(',').toLowerCase()}
             >
-              <article class="grid grid-cols-1 md:grid-cols-[188px_minmax(0,1fr)] gap-x-6 gap-y-2 items-baseline">
-                <!-- Left Rail: Date, ReadTime, Primary Topic -->
-                <div class="flex flex-wrap items-center md:flex-col md:items-start gap-x-2.5 gap-y-1 text-xs font-mono text-subtle">
-                  <time datetime={dateStr} class="text-fg/80 font-medium">{dateStr}</time>
-                  {post.data.readTime && <span>{post.data.readTime}</span>}
-                  {primaryTopic && (
-                    <a
-                      href={`/topic/${primaryTopic.slug}/`}
-                      class="font-sans text-[11px] text-accent hover:underline underline-offset-4 decoration-accent-border leading-snug"
-                    >
-                      {primaryTopic.name}
-                    </a>
-                  )}
-                </div>
-
-                <!-- Right Column: Title, Series, Description, Tags -->
-                <div class="min-w-0 flex flex-col gap-2">
+              <div class="flex flex-col gap-2">
+                <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-subtle">
+                  <time datetime={dateStr}>{dateStr}</time>
+                  {post.data.readTime && <span>· {post.data.readTime}</span>}
                   {post.data.series && (
-                    <div>
-                      <span class="ui-series-badge inline-flex items-center rounded-full px-2.5 py-0.5 font-sans text-[11px]">
-                        {post.data.series.name}
-                      </span>
-                    </div>
+                    <span class="ui-series-badge rounded-full px-2 py-0.5 font-sans text-[11px]">
+                      {post.data.series.name}
+                    </span>
                   )}
-
-                  <h2 class="font-serif text-lg sm:text-xl font-semibold tracking-[-0.01em] leading-snug">
-                    <a href={`/post/${post.slug}/`} class="editorial-row-title block">
-                      {post.data.title}
-                    </a>
-                  </h2>
-
-                  <p class="text-sm text-muted line-clamp-3 leading-relaxed max-w-3xl">
-                    {post.data.description}
-                  </p>
-
-                  <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
-                    {post.data.tags.map((t) => (
-                      <a
-                        href={`/post/?tag=${encodeURIComponent(t)}`}
-                        data-inline-tag={t}
-                        class="inline-tag-link ui-tag rounded-full px-2.5 py-0.5 text-xs font-mono"
-                      >
-                        {t}
-                      </a>
-                    ))}
-                  </div>
                 </div>
-              </article>
+
+                <h2 class="font-serif text-lg sm:text-xl font-semibold tracking-[-0.01em] leading-snug">
+                  <a href={`/post/${post.slug}/`} class="editorial-row-title block">
+                    {post.data.title}
+                  </a>
+                </h2>
+
+                <p class="text-sm text-muted line-clamp-3 leading-relaxed max-w-3xl">
+                  {post.data.description}
+                </p>
+
+                <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                  {post.data.tags.map((t) => (
+                    <a
+                      href={`/post/?tag=${encodeURIComponent(t)}`}
+                      data-inline-tag={t}
+                      class="inline-tag-link ui-tag rounded-full px-2.5 py-0.5 text-xs font-mono"
+                    >
+                      {t}
+                    </a>
+                  ))}
+                </div>
+              </div>
             </li>
           );
         })}

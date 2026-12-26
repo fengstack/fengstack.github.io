@@ -9,14 +9,11 @@ const isPost = pathname.startsWith('/post');
 ---
 
 <header id="siteHeader" class="site-header sticky top-0 z-40 w-full">
-  <div class="wrap-container flex h-16 items-center justify-between gap-4">
-    <!-- Brand Lockup & Publication Signature -->
-    <a href="/" class="group flex items-center gap-2.5 min-w-0 font-serif text-lg font-semibold tracking-[-0.015em] text-fg transition-colors duration-[180ms] hover:text-accent">
-      <img src="/images/logo.svg" alt="fengstack" width="24" height="24" class="h-6 w-6 shrink-0 rounded object-contain transition-transform duration-[180ms] motion-safe:group-hover:scale-[1.04]" />
+  <div class="wrap-container flex h-16 items-center justify-between">
+    <!-- Brand / Me -->
+    <a href="/" class="group flex items-center gap-2.5 font-serif text-lg font-semibold tracking-[-0.015em] text-fg transition-colors duration-[180ms] hover:text-accent">
+      <img src="/images/logo.svg" alt="fengstack" width="24" height="24" class="h-6 w-6 rounded object-contain transition-transform duration-[180ms] motion-safe:group-hover:scale-[1.04]" />
       <span>fengstack</span>
-      <span class="hidden xl:inline-flex items-center border-l border-line pl-2.5 ml-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-subtle group-hover:text-muted transition-colors duration-[180ms]">
-        Engineering Journal
-      </span>
     </a>
 
     <!-- Desktop Navigation (Generous Click Targets, Precise Underline) -->
@@ -52,7 +49,7 @@ const isPost = pathname.startsWith('/post');
     </nav>
 
     <!-- Header Actions (Accessible Touch Targets & Pill Grammar) -->
-    <div class="flex items-center gap-2 shrink-0">
+    <div class="flex items-center gap-2">
       <!-- Search Trigger -->
       <button
         id="searchTriggerBtn"
@@ -90,24 +87,20 @@ const isPost = pathname.startsWith('/post');
     </div>
   </div>
 
-  <!-- Mobile Dropdown Navigation (48px Ergonomic Tap Targets, Indexed Rows) -->
+  <!-- Mobile Dropdown Navigation (48px Ergonomic Tap Targets) -->
   <div id="mobileMenu" class="hidden md:hidden border-b border-line bg-bg px-6 py-2">
     <nav class="flex flex-col divide-y divide-line text-base font-medium text-muted" aria-label="移动端主导航">
-      <a href="/" aria-current={isHome ? 'page' : undefined} class={`flex items-center justify-between min-h-[48px] px-6 -mx-6 py-3 transition-colors duration-[180ms] hover:bg-surface hover:text-fg active:bg-surface-hover mobile-nav-link ${isHome ? 'text-accent bg-accent-soft font-semibold' : ''}`}>
-        <span>首页</span>
-        <span class="font-mono text-[11px] text-subtle">01 · HOME</span>
+      <a href="/" class={`px-6 -mx-6 py-3.5 transition-colors duration-[180ms] hover:bg-surface hover:text-fg active:bg-surface-hover mobile-nav-link ${isHome ? 'text-accent bg-accent-soft font-semibold' : ''}`}>
+        首页
       </a>
-      <a href="/topic/" aria-current={isTopic ? 'page' : undefined} class={`flex items-center justify-between min-h-[48px] px-6 -mx-6 py-3 transition-colors duration-[180ms] hover:bg-surface hover:text-fg active:bg-surface-hover mobile-nav-link ${isTopic ? 'text-accent bg-accent-soft font-semibold' : ''}`}>
-        <span>专题</span>
-        <span class="font-mono text-[11px] text-subtle">02 · TOPICS</span>
+      <a href="/topic/" class={`px-6 -mx-6 py-3.5 transition-colors duration-[180ms] hover:bg-surface hover:text-fg active:bg-surface-hover mobile-nav-link ${isTopic ? 'text-accent bg-accent-soft font-semibold' : ''}`}>
+        专题
       </a>
-      <a href="/post/" aria-current={isPost ? 'page' : undefined} class={`flex items-center justify-between min-h-[48px] px-6 -mx-6 py-3 transition-colors duration-[180ms] hover:bg-surface hover:text-fg active:bg-surface-hover mobile-nav-link ${isPost ? 'text-accent bg-accent-soft font-semibold' : ''}`}>
-        <span>文章</span>
-        <span class="font-mono text-[11px] text-subtle">03 · POSTS</span>
+      <a href="/post/" class={`px-6 -mx-6 py-3.5 transition-colors duration-[180ms] hover:bg-surface hover:text-fg active:bg-surface-hover mobile-nav-link ${isPost ? 'text-accent bg-accent-soft font-semibold' : ''}`}>
+        文章
       </a>
-      <a href="/about/" aria-current={isAbout ? 'page' : undefined} class={`flex items-center justify-between min-h-[48px] px-6 -mx-6 py-3 transition-colors duration-[180ms] hover:bg-surface hover:text-fg active:bg-surface-hover mobile-nav-link ${isAbout ? 'text-accent bg-accent-soft font-semibold' : ''}`}>
-        <span>关于我</span>
-        <span class="font-mono text-[11px] text-subtle">04 · ABOUT</span>
+      <a href="/about/" class={`px-6 -mx-6 py-3.5 transition-colors duration-[180ms] hover:bg-surface hover:text-fg active:bg-surface-hover mobile-nav-link ${isAbout ? 'text-accent bg-accent-soft font-semibold' : ''}`}>
+        关于我
       </a>
     </nav>
   </div>
