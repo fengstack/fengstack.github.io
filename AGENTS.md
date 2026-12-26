@@ -147,9 +147,11 @@ refLink:                     # 可选：文首项目参考外链
 
 ## 6. 组件、样式与前端修改规范
 
+> **强制前置规范**：在开发或修改任何页面、布局、样式或组件前，**必须先读取根目录 [`DESIGN.md`](./DESIGN.md) 与 [`SKILL.md`](./SKILL.md)**（及 `.agents/skills/frontend-design-system/SKILL.md`）。
+
 1. **主题自适应 (Design Tokens)**：
-   * 站点通过 `data-theme="dark"` / `data-theme="light"` 控制明暗主题。
-   * 新增或修改样式时，严禁硬编码纯黑 `#000` 或纯白 `#fff`，优先使用全局 CSS 变量：
+   * 站点通过 `data-theme="dark"` / `data-theme="light"` 控制明暗主题，并结合了 Apple HIG 留白层级、Material Design 3 响应式断点与吨位表面、Fluent 2 `4px` 间距与状态语法、IBM Carbon 编辑栅格与高密度表格秩序。
+   * 新增或修改样式时，严禁硬编码纯黑 `#000`、`#fff` 或脱离 `DESIGN.md` 的任意像素值，优先使用全局 CSS 变量与 Tailwind 语义 Token：
      * 背景：`var(--color-bg)` / `bg-bg`
      * 文本前景色：`var(--color-fg)` / `text-fg`
      * 次要文本：`var(--color-muted)` / `text-muted`
@@ -158,7 +160,7 @@ refLink:                     # 可选：文首项目参考外链
      * 卡片表面：`var(--color-surface)` / `bg-surface`
 2. **字体与排版**：
    * 标题与出版物强调内容采用衬线字体（`font-serif`：Noto Serif SC）。
-   * 代码与数字优先采用等宽字体（`font-mono`：自托管的 IBM Plex Mono）。
+   * 代码与数字优先采用等宽字体（`font-mono`：自托管的 IBM Plex Mono），所有日期与统计数字强制使用 `tabular-nums`。
 3. **保持零客户端 JavaScript 原则**：
    * 保持 Astro 的 Islands 架构纯净，页面级组件尽量保持纯静态 HTML 渲染；仅搜索弹窗 (`SearchModal.astro`) 与目录滚动监听 (`TableOfContents.astro`) 包含必要的微型客户端脚本。
 
@@ -185,14 +187,16 @@ refLink:                     # 可选：文首项目参考外链
 
 ```mermaid
 flowchart LR
-    A[修改代码/文章] --> B["npm run check\n(类型与模板检查)"]
+    A[读取 DESIGN.md / 修改代码] --> B["npm run check\n(类型与模板检查)"]
     B --> C["npm run build\n(静态站点构建)"]
     C --> D["npm run seo:check\n(SEO质量验收)"]
-    D --> E[提交 Git 记录]
+    D --> E["python3 scripts/visual-audit.py\n(三端渲染截图与视觉审查)"]
+    E --> F[修复缺陷并复验 / 提交 Git]
 ```
 
 1. **严禁带伤交付**：若 `npm run check` 或 `npm run seo:check` 出现报错（`[FAIL]`），Agent 必须就地修复，直至所有检查全部 `[PASS]`。
-2. **Git 提交规范**：
+2. **前端改动必跑视觉闭环**：若涉及样式、组件、布局或页面调整，必须执行 `python3 scripts/visual-audit.py --out /tmp/visual-audit` 实际渲染桌面端（`1440×900`）、平板端（`768×1024`）和移动端（`375×812`）的 Light/Dark 页面并审查截图，发现错位、截断、触控热区不足或横向溢出时立即修复并重新验证。
+3. **Git 提交规范**：
    * 遵循 Conventional Commits 语义化前缀：
      * `feat(post): add article about ...`
      * `fix(seo): correct canonical url in ...`

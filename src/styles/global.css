@@ -33,7 +33,42 @@
   --color-backdrop: rgba(20, 19, 18, 0.46);
   --color-shadow-elevated: 0 24px 64px rgba(20, 19, 18, 0.18);
   --color-logo-plate: #FAF9F6;
+
+  /* 4px Global Spacing Ramp (Fluent 2 × Carbon) */
+  --space-0_5: 0.125rem;
+  --space-1: 0.25rem;
+  --space-1_5: 0.375rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Shape & Container Width Tokens */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
   --radius: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+  --container-site: 1160px;
+  --container-post-shell: 1060px;
+  --container-breakout: 740px;
+  --container-measure: 680px;
+
+  /* Ergonomic Touch Targets (WCAG 2.5.8 / Apple HIG) */
+  --target-min: 24px;
+  --target-touch: 44px;
+
+  /* Motion & Typography Tokens */
   --duration-ui: 180ms;
   --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
   --font-serif: "Source Serif 4", "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
@@ -124,8 +159,15 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow-wrap: break-word;
+}
+
+img, video {
+  max-inline-size: 100%;
+  block-size: auto;
 }
 
 ::selection {
@@ -140,7 +182,7 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 @media (forced-colors: active) {
@@ -149,16 +191,26 @@ body {
   }
 }
 
-/* Serif Headings */
+/* Serif Headings with Balanced Wrapping */
 h1, h2, h3, h4, .font-editorial {
   font-family: var(--font-serif);
   font-feature-settings: "palt" 1;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
 }
 
 /* Tabular numerals for dates, counters, and monospaced metadata */
 time,
 .font-mono {
   font-variant-numeric: tabular-nums;
+}
+
+/* Hide redundant native search clear icon inside custom search modal */
+#modalSearchInput::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 @layer components {
@@ -259,8 +311,11 @@ time,
     transform: scale(0.97);
   }
 
-  /* Unified Interactive Topic / PR Chip */
+  /* Unified Interactive Topic / PR Chip (WCAG 2.5.8 >= 24px min target) */
   .ui-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.625rem;
     border: 1px solid var(--color-line);
     background-color: var(--color-surface);
     transition:
@@ -281,8 +336,11 @@ time,
     transform: scale(0.98);
   }
 
-  /* Unified Interactive Tag Pill */
+  /* Unified Interactive Tag Pill (WCAG 2.5.8 >= 24px min target) */
   .ui-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.625rem;
     border: 1px solid transparent;
     background-color: var(--color-tag-bg);
     color: var(--color-tag-fg);
@@ -302,6 +360,13 @@ time,
   .ui-tag:active {
     background-color: var(--color-accent-highlight);
     transform: scale(0.98);
+  }
+
+  @media (pointer: coarse) {
+    .ui-pill-control {
+      min-height: 2.5rem;
+      min-width: 2.5rem;
+    }
   }
 
   /* Unified Series Badge */
@@ -387,16 +452,16 @@ time,
 /* Layout container */
 .wrap-container {
   width: 100%;
-  max-width: 1160px;
+  max-width: var(--container-site);
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  padding-left: var(--space-6);
+  padding-right: var(--space-6);
 }
 
 .wrap-article {
   width: 100%;
-  max-width: 740px;
+  max-width: var(--container-breakout);
   margin-left: auto;
   margin-right: auto;
 }
@@ -408,6 +473,15 @@ time,
   line-height: 1.86;
 }
 
+.editorial-prose p,
+.editorial-prose li {
+  text-wrap: pretty;
+}
+
+.editorial-prose :where(a, code) {
+  overflow-wrap: anywhere;
+}
+
 .editorial-prose > p,
 .editorial-prose > ul,
 .editorial-prose > ol,
@@ -416,7 +490,7 @@ time,
 .editorial-prose > h3,
 .editorial-prose > h4,
 .editorial-prose > hr {
-  max-width: 680px;
+  max-width: var(--container-measure);
 }
 
 .editorial-prose > :first-child {

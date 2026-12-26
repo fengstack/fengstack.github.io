@@ -86,7 +86,7 @@ const relatedPosts = allPosts
           </>
         )}
         <span class="text-sep" aria-hidden="true">/</span>
-        <span class="text-fg truncate max-w-[200px] sm:max-w-xs md:max-w-md" title={title}>{title}</span>
+        <span class="text-fg truncate max-w-full sm:max-w-sm md:max-w-md" title={title}>{title}</span>
       </nav>
 
       <!-- Article Header -->
@@ -114,7 +114,7 @@ const relatedPosts = allPosts
             )}
 
             {postTopics.length > 0 && (
-              <div class="flex items-center gap-1.5 flex-wrap">
+              <div class="flex items-center gap-2 flex-wrap">
                 <Layers class="h-3.5 w-3.5 text-accent shrink-0" />
                 {postTopics.map((topic) => (
                   <a
@@ -144,7 +144,7 @@ const relatedPosts = allPosts
 
           <!-- Row 2: Controlled Tags -->
           {tags.length > 0 && (
-            <div class="flex items-center gap-1.5 flex-wrap">
+            <div class="flex items-center gap-2 flex-wrap">
               <Tag class="h-3.5 w-3.5 shrink-0" />
               {tags.map((tag) => (
                 <a

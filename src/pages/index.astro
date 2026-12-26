@@ -24,8 +24,8 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         <!-- Left Column: Identity & Value Proposition -->
         <div class="lg:col-span-7 flex flex-col">
-          <div class="inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-subtle">
-            <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+          <div class="inline-flex items-start sm:items-center gap-2 font-mono text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.14em] text-subtle leading-snug">
+            <span class="h-1.5 w-1.5 rounded-full bg-accent shrink-0 mt-[5px] sm:mt-0" aria-hidden="true"></span>
             <span>{SITE.name} · Engineering Notes &amp; Portfolio</span>
           </div>
 
@@ -99,16 +99,16 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
                   {latestPost.data.description}
                 </p>
 
-                <div class="mt-5 flex items-center justify-between gap-3 text-xs font-mono">
-                  <span class="text-subtle truncate">
-                    {latestPrimaryTopic ? latestPrimaryTopic.name : '技术文章'}
+                <div class="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-xs font-mono">
+                  <div class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-subtle min-w-0">
+                    <span>{latestPrimaryTopic ? latestPrimaryTopic.name : '技术文章'}</span>
                     {latestPost.data.readTime && (
                       <>
-                        <span class="mx-1.5 text-sep" aria-hidden="true">·</span>
-                        <span>{latestPost.data.readTime}</span>
+                        <span class="text-sep" aria-hidden="true">·</span>
+                        <span class="shrink-0">{latestPost.data.readTime}</span>
                       </>
                     )}
-                  </span>
+                  </div>
                   <span class="shrink-0 inline-flex items-center gap-1 text-accent font-medium group-hover:underline underline-offset-4 decoration-accent-border">
                     <span>阅读全文</span>
                     <ArrowRight class="h-3.5 w-3.5 transition-transform duration-[180ms] motion-safe:group-hover:translate-x-0.5" />
@@ -267,7 +267,7 @@ const totalMergedPrs = CONTRIBUTIONS.reduce((sum, item) => sum + item.prs.length
                 </p>
               </div>
 
-              <div class="mt-5 font-mono text-[11px] text-subtle truncate">
+              <div class="mt-5 font-mono text-[11px] text-subtle leading-relaxed">
                 {topic.keywords.join(' · ')}
               </div>
             </a>
