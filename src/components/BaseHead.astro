@@ -78,7 +78,7 @@ const headline =
 
 <!-- Theme color & supported schemes -->
 <meta name="color-scheme" content="light dark" />
-<meta id="themeColorMeta" name="theme-color" content="#FAF9F6" />
+<meta id="themeColorMeta" name="theme-color" content="#FAF8F5" />
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={type} />
@@ -190,7 +190,7 @@ const headline =
       document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
       const metaTheme = document.getElementById('themeColorMeta');
       if (metaTheme) {
-        metaTheme.setAttribute('content', isDark ? '#141312' : '#FAF9F6');
+        metaTheme.setAttribute('content', isDark ? '#141311' : '#FAF8F5');
       }
     }
     const stored = localStorage.getItem('gw-theme');

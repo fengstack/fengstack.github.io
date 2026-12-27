@@ -4,15 +4,15 @@ import { Search, X } from 'lucide-astro';
 
 <div
   id="searchModal"
-  class="fixed inset-0 z-50 hidden bg-backdrop backdrop-blur-sm p-4 sm:p-6 md:p-20 overflow-y-auto"
+  class="search-modal fixed inset-0 z-50 hidden bg-backdrop backdrop-blur-sm p-4 sm:p-6 md:p-20 overflow-y-auto"
   role="dialog"
   aria-modal="true"
   aria-labelledby="searchModalTitle"
 >
-  <div class="mx-auto max-w-2xl transform rounded-md border border-line bg-bg shadow-[var(--color-shadow-elevated)] transition-all">
+  <div class="search-modal-panel mx-auto max-w-2xl rounded-md border border-line bg-elevated shadow-[var(--color-shadow-elevated)]">
     <h2 id="searchModalTitle" class="sr-only">站内文章搜索</h2>
     <!-- Search Input Area -->
-    <div class="relative flex items-center border-b border-line focus-within:border-accent transition-colors duration-[180ms] px-4 py-3">
+    <div class="relative flex items-center border-b border-line focus-within:border-accent transition-colors duration-ui ease-ui px-4 py-3">
       <Search class="h-5 w-5 text-subtle shrink-0" />
       <input
         id="modalSearchInput"
@@ -25,7 +25,7 @@ import { Search, X } from 'lucide-astro';
       <button
         id="searchModalClose"
         type="button"
-        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-transparent text-muted hover:border-line hover:bg-surface hover:text-fg active:bg-surface-hover transition-colors duration-[180ms]"
+        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-transparent text-muted hover:border-line hover:bg-surface hover:text-fg active:bg-surface-hover active:scale-95 motion-reduce:active:scale-100 transition-[color,background-color,border-color,transform] duration-ui ease-ui"
         aria-label="关闭搜索"
       >
         <X class="h-5 w-5" />
@@ -53,7 +53,7 @@ import { Search, X } from 'lucide-astro';
     <div class="flex items-center justify-between border-t border-line bg-surface px-4 py-2 text-xs text-muted">
       <span>支持上下方向键导航，回车进入</span>
       <div class="flex items-center gap-2">
-        <kbd class="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[10px]">ESC</kbd>
+        <kbd class="rounded border border-line bg-elevated px-1.5 py-0.5 font-mono text-[10px]">ESC</kbd>
         <span>关闭</span>
       </div>
     </div>
@@ -255,11 +255,11 @@ import { Search, X } from 'lucide-astro';
       const a = document.createElement('a');
       a.href = `/post/${item.slug}/`;
       a.className =
-        'search-result-item group flex flex-col gap-1 rounded-md border-l-2 border-transparent p-3 text-left transition-colors duration-[180ms] hover:bg-surface hover:border-line-hover active:bg-surface-hover focus-visible:bg-surface focus-visible:border-accent outline-none';
+        'search-result-item group flex flex-col gap-1 rounded-md border-l-2 border-transparent p-3 text-left transition-[color,background-color,border-color] duration-ui ease-ui hover:bg-surface hover:border-line-hover active:bg-surface-hover focus-visible:bg-surface focus-visible:border-accent outline-none';
       a.dataset.index = String(idx);
 
       const titleEl = document.createElement('div');
-      titleEl.className = 'search-result-title font-serif font-semibold text-fg text-sm transition-colors duration-[180ms] group-hover:text-accent';
+      titleEl.className = 'search-result-title font-serif font-semibold text-fg text-sm transition-colors duration-ui ease-ui group-hover:text-accent';
       appendHighlightedText(titleEl, item.title, tokens);
 
       const descEl = document.createElement('div');

@@ -24,7 +24,7 @@ const filteredHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
         <li class="relative">
           <a
             href={`#${h.slug}`}
-            class={`toc-link block py-1.5 lg:py-1 pr-2 -ml-px rounded-r border-l-2 border-transparent hover:bg-surface hover:border-line-hover hover:text-fg active:bg-surface-hover transition-colors duration-[180ms] line-clamp-2 leading-snug ${
+            class={`toc-link block py-1.5 lg:py-1 pr-2 -ml-px rounded-r border-l-2 border-transparent hover:bg-surface hover:border-line-hover hover:text-fg active:bg-surface-hover transition-[color,background-color,border-color] duration-ui ease-ui line-clamp-2 leading-snug ${
               h.depth === 3 ? 'pl-6 text-[11px]' : 'pl-3 font-medium'
             }`}
             data-slug={h.slug}
@@ -38,6 +38,7 @@ const filteredHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 )}
 
 <script>
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc-link'));
   if (links.length > 0) {
     const headingElements = Array.from(
@@ -90,7 +91,10 @@ const filteredHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
           (linkRect.top - asideRect.top) -
           aside.clientHeight / 2 +
           linkRect.height / 2;
-        aside.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+        aside.scrollTo({
+          top: Math.max(0, targetTop),
+          behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+        });
       }
     }
 

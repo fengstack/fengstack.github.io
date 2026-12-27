@@ -74,13 +74,13 @@ const relatedPosts = allPosts
     <div class="mx-auto max-w-[1060px]">
       <!-- Breadcrumbs -->
       <nav class="mb-6 flex flex-wrap items-center gap-2 text-xs font-mono text-subtle" aria-label="面包屑导航">
-        <a href="/" class="hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]">首页</a>
+        <a href="/" class="hover:text-fg hover:underline underline-offset-4 decoration-line-hover active:opacity-75 transition-colors duration-ui ease-ui">首页</a>
         <span class="text-sep" aria-hidden="true">/</span>
-        <a href="/post/" class="hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]">文章</a>
+        <a href="/post/" class="hover:text-fg hover:underline underline-offset-4 decoration-line-hover active:opacity-75 transition-colors duration-ui ease-ui">文章</a>
         {primaryTopic && (
           <>
             <span class="text-sep" aria-hidden="true">/</span>
-            <a href={`/topic/${primaryTopic.slug}/`} class="text-accent hover:text-accent-hover hover:underline underline-offset-4 decoration-accent-border transition-colors duration-[180ms]">
+            <a href={`/topic/${primaryTopic.slug}/`} class="text-accent hover:text-accent-hover hover:underline underline-offset-4 decoration-accent-border active:opacity-75 transition-colors duration-ui ease-ui">
               {primaryTopic.name}
             </a>
           </>
@@ -133,10 +133,10 @@ const relatedPosts = allPosts
                   href={refLink.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="group flex items-center gap-1 text-accent hover:text-accent-hover hover:underline underline-offset-4 decoration-accent-border font-sans transition-colors duration-[180ms]"
+                  class="group flex items-center gap-1 text-accent hover:text-accent-hover hover:underline underline-offset-4 decoration-accent-border active:opacity-75 font-sans transition-colors duration-ui ease-ui"
                 >
                   <span>{refLink.text}</span>
-                  <ExternalLink class="h-3 w-3 shrink-0 transition-transform duration-[180ms] motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
+                  <ExternalLink class="h-3 w-3 shrink-0 transition-transform duration-ui ease-ui motion-safe:group-hover:translate-x-[2px] motion-safe:group-hover:-translate-y-[2px]" />
                 </a>
               </div>
             )}
@@ -161,13 +161,13 @@ const relatedPosts = allPosts
 
       <!-- Mobile Collapsible TOC (< 1024px, 48px Touch Target) -->
       {headings.filter((h) => h.depth === 2 || h.depth === 3).length > 0 && (
-        <details class="mobile-toc-details lg:hidden mb-9 border border-line bg-surface transition-colors">
+        <details class="mobile-toc-details lg:hidden mb-9 border border-line bg-surface transition-colors duration-ui ease-ui">
           <summary class="flex min-h-[48px] items-center justify-between px-4 py-3 cursor-pointer font-serif text-sm font-semibold text-fg select-none list-none">
             <span class="flex items-center gap-2">
               <AlignLeft class="h-4 w-4 text-accent" />
               <span>文章目录 ({headings.filter((h) => h.depth === 2 || h.depth === 3).length} 节)</span>
             </span>
-            <ChevronDown class="h-4 w-4 text-subtle transition-transform duration-200 summary-chevron" />
+            <ChevronDown class="h-4 w-4 text-subtle transition-transform duration-ui ease-ui summary-chevron" />
           </summary>
           <div class="px-4 pb-4 pt-3 border-t border-line">
             <TableOfContents headings={headings} showTitle={false} />
@@ -204,10 +204,10 @@ const relatedPosts = allPosts
             {primaryTopic && (
               <a
                 href={`/topic/${primaryTopic.slug}/`}
-                class="group text-xs font-mono text-accent hover:text-accent-hover hover:underline underline-offset-4 decoration-accent-border inline-flex items-center gap-1 transition-colors duration-[180ms]"
+                class="group text-xs font-mono text-accent hover:text-accent-hover hover:underline underline-offset-4 decoration-accent-border active:opacity-75 inline-flex items-center gap-1 transition-colors duration-ui ease-ui"
               >
                 <span>查看「{primaryTopic.name}」专题全集</span>
-                <ArrowRight class="h-3 w-3 transition-transform duration-[180ms] motion-safe:group-hover:translate-x-0.5" />
+                <ArrowRight class="h-3 w-3 transition-transform duration-ui ease-ui motion-safe:group-hover:translate-x-[3px]" />
               </a>
             )}
           </div>
@@ -230,7 +230,7 @@ const relatedPosts = allPosts
                       </>
                     )}
                   </div>
-                  <h3 class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors duration-[180ms] line-clamp-2 leading-snug mb-2">
+                  <h3 class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors duration-ui ease-ui line-clamp-2 leading-snug mb-2">
                     {relPost.data.title}
                   </h3>
                   <p class="text-xs text-muted line-clamp-2 leading-relaxed">
@@ -239,7 +239,7 @@ const relatedPosts = allPosts
                 </div>
                 <div class="mt-4 flex items-center gap-1 text-[11px] font-mono text-accent group-hover:underline underline-offset-4 decoration-accent-border">
                   <span>阅读全文</span>
-                  <ArrowRight class="h-3 w-3 transition-transform duration-[180ms] motion-safe:group-hover:translate-x-0.5" />
+                  <ArrowRight class="h-3 w-3 transition-transform duration-ui ease-ui motion-safe:group-hover:translate-x-[3px]" />
                 </div>
               </a>
             ))}
@@ -254,10 +254,10 @@ const relatedPosts = allPosts
             <a
               href={`/post/${prevPost.slug}/`}
               rel="prev"
-              class="group flex flex-col gap-1.5 rounded-r border-l-2 border-line px-4 py-2.5 transition-colors duration-[180ms] hover:border-accent hover:bg-surface active:bg-surface-hover"
+              class="group flex flex-col gap-1.5 rounded-r border-l-2 border-line px-4 py-2.5 transition-[color,background-color,border-color] duration-ui ease-ui hover:border-accent hover:bg-surface active:bg-surface-hover"
             >
-              <span class="flex items-center gap-1.5 text-xs font-mono text-muted group-hover:text-accent transition-colors duration-[180ms]">
-                <ArrowLeft class="h-3.5 w-3.5 transition-transform duration-[180ms] motion-safe:group-hover:-translate-x-0.5" />
+              <span class="flex items-center gap-1.5 text-xs font-mono text-muted group-hover:text-accent transition-colors duration-ui ease-ui">
+                <ArrowLeft class="h-3.5 w-3.5 transition-transform duration-ui ease-ui motion-safe:group-hover:-translate-x-[3px]" />
                 <span>上一篇</span>
                 {series && prevPost.data.series?.name === series.name && (
                   <span class="ui-series-badge rounded-full px-2 py-0.5 text-[10px] font-sans">
@@ -265,7 +265,7 @@ const relatedPosts = allPosts
                   </span>
                 )}
               </span>
-              <span class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors duration-[180ms] line-clamp-2">
+              <span class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors duration-ui ease-ui line-clamp-2">
                 {prevPost.data.title}
               </span>
             </a>
@@ -275,18 +275,18 @@ const relatedPosts = allPosts
             <a
               href={`/post/${nextPost.slug}/`}
               rel="next"
-              class="group flex flex-col gap-1.5 sm:items-end text-left sm:text-right rounded-r sm:rounded-r-none sm:rounded-l border-l-2 sm:border-l-0 sm:border-r-2 border-line px-4 py-2.5 transition-colors duration-[180ms] hover:border-accent hover:bg-surface active:bg-surface-hover"
+              class="group flex flex-col gap-1.5 sm:items-end text-left sm:text-right rounded-r sm:rounded-r-none sm:rounded-l border-l-2 sm:border-l-0 sm:border-r-2 border-line px-4 py-2.5 transition-[color,background-color,border-color] duration-ui ease-ui hover:border-accent hover:bg-surface active:bg-surface-hover"
             >
-              <span class="flex items-center gap-1.5 text-xs font-mono text-muted group-hover:text-accent transition-colors duration-[180ms]">
+              <span class="flex items-center gap-1.5 text-xs font-mono text-muted group-hover:text-accent transition-colors duration-ui ease-ui">
                 {series && nextPost.data.series?.name === series.name && (
                   <span class="ui-series-badge rounded-full px-2 py-0.5 text-[10px] font-sans">
                     同系列
                   </span>
                 )}
                 <span>下一篇</span>
-                <ArrowRight class="h-3.5 w-3.5 transition-transform duration-[180ms] motion-safe:group-hover:translate-x-0.5" />
+                <ArrowRight class="h-3.5 w-3.5 transition-transform duration-ui ease-ui motion-safe:group-hover:translate-x-[3px]" />
               </span>
-              <span class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors duration-[180ms] line-clamp-2">
+              <span class="font-serif text-sm font-semibold text-fg group-hover:text-accent transition-colors duration-ui ease-ui line-clamp-2">
                 {nextPost.data.title}
               </span>
             </a>
@@ -299,7 +299,10 @@ const relatedPosts = allPosts
     <button
       id="backToTopBtn"
       type="button"
-      class="glass-surface fixed bottom-6 right-6 hidden z-30 inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted hover:text-fg hover:border-accent hover:bg-surface-hover active:bg-surface-active transition-[color,border-color,background-color,transform] duration-[180ms] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95"
+      data-visible="false"
+      aria-hidden="true"
+      tabindex="-1"
+      class="back-to-top-btn glass-surface fixed bottom-6 right-6 z-30 inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted hover:text-fg hover:border-accent hover:bg-surface-hover active:bg-surface-active"
       aria-label="返回顶部"
     >
       <ChevronUp class="h-5 w-5" />
@@ -313,7 +316,7 @@ const relatedPosts = allPosts
           <button
             id="mediaLightboxClose"
             type="button"
-            class="rounded-full border border-line bg-bg px-3 py-1 text-xs font-mono text-muted hover:border-accent hover:bg-surface-hover hover:text-fg active:bg-surface-active transition-colors duration-[180ms] shrink-0"
+            class="rounded-full border border-line bg-elevated px-3 py-1 text-xs font-mono text-muted hover:border-accent hover:bg-surface-hover hover:text-fg active:bg-surface-active active:scale-95 motion-reduce:active:scale-100 transition-[color,background-color,border-color,transform] duration-ui ease-ui shrink-0"
             aria-label="关闭预览"
           >
             关闭 (ESC)
@@ -601,16 +604,19 @@ const relatedPosts = allPosts
 
   // Back to top scroll button
   const bttBtn = document.getElementById('backToTopBtn');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 400) {
-      bttBtn?.classList.remove('hidden');
-    } else {
-      bttBtn?.classList.add('hidden');
-    }
-  });
+  const syncBackToTop = () => {
+    if (!bttBtn) return;
+    const isVisible = window.scrollY > 400;
+    bttBtn.setAttribute('data-visible', String(isVisible));
+    bttBtn.setAttribute('aria-hidden', String(!isVisible));
+    bttBtn.tabIndex = isVisible ? 0 : -1;
+  };
+  window.addEventListener('scroll', syncBackToTop, { passive: true });
+  syncBackToTop();
 
   bttBtn?.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
   });
 </script>
 
@@ -661,14 +667,14 @@ const relatedPosts = allPosts
         const readToken = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
         const isDark = theme === 'dark';
 
-        const bg = readToken('--color-bg', isDark ? '#141312' : '#FAF9F6');
-        const fg = readToken('--color-fg', isDark ? '#ECEAE5' : '#1A1917');
-        const muted = readToken('--color-muted', isDark ? '#9D9992' : '#63605A');
-        const accent = readToken('--color-accent', isDark ? '#7CA9D6' : '#255A8E');
-        const surface = readToken('--color-surface', isDark ? '#1D1C1A' : '#F2F1EC');
-        const surfaceHover = readToken('--color-surface-hover', isDark ? '#272522' : '#E9E7E0');
-        const line = readToken('--color-line', isDark ? '#2E2C28' : '#E2DFD7');
-        const tagBg = readToken('--color-tag-bg', isDark ? '#242320' : '#ECEAE3');
+        const bg = readToken('--color-bg', isDark ? '#141311' : '#FAF8F5');
+        const fg = readToken('--color-fg', isDark ? '#ECE9E2' : '#1B1A17');
+        const muted = readToken('--color-muted', isDark ? '#A6A197' : '#57544E');
+        const accent = readToken('--color-accent', isDark ? '#7CA9D6' : '#24588A');
+        const surface = readToken('--color-surface', isDark ? '#1C1B18' : '#F2EFE9');
+        const surfaceHover = readToken('--color-surface-hover', isDark ? '#262420' : '#E8E4DC');
+        const line = readToken('--color-line', isDark ? '#2E2C27' : '#E2DED4');
+        const tagBg = readToken('--color-tag-bg', isDark ? '#24231F' : '#EAE6DD');
         const fontSans = readToken('--font-sans', 'sans-serif');
 
         mermaid.initialize({

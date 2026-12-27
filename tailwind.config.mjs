@@ -26,6 +26,7 @@ export default {
           hover: 'var(--color-surface-hover)',
           active: 'var(--color-surface-active)',
         },
+        elevated: 'var(--color-elevated)',
         line: {
           DEFAULT: 'var(--color-line)',
           hover: 'var(--color-line-hover)',
@@ -34,8 +35,21 @@ export default {
           bg: 'var(--color-tag-bg)',
           fg: 'var(--color-tag-fg)',
         },
+        code: {
+          bg: 'var(--color-code-bg)',
+          header: 'var(--color-code-header)',
+          border: 'var(--color-code-border)',
+        },
         backdrop: 'var(--color-backdrop)',
         'logo-plate': 'var(--color-logo-plate)',
+      },
+      transitionDuration: {
+        fast: 'var(--duration-fast)',
+        ui: 'var(--duration-ui)',
+        slow: 'var(--duration-slow)',
+      },
+      transitionTimingFunction: {
+        ui: 'var(--ease-ui)',
       },
       fontFamily: {
         serif: [

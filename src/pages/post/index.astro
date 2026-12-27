@@ -36,7 +36,7 @@ const breadcrumbs = [
   <div class="wrap-container py-12">
     <!-- Breadcrumbs -->
     <nav class="mb-6 flex items-center gap-2 text-xs font-mono text-subtle" aria-label="面包屑导航">
-      <a href="/" class="hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-[180ms]">首页</a>
+      <a href="/" class="hover:text-fg hover:underline underline-offset-4 decoration-line-hover transition-colors duration-ui ease-ui">首页</a>
       <span class="text-sep" aria-hidden="true">/</span>
       <span class="text-fg">技术文章</span>
     </nav>
@@ -75,7 +75,7 @@ const breadcrumbs = [
             id="listSearchInput"
             type="search"
             placeholder="在当前列表中筛选文章标题、摘要或标签…"
-            class="w-full rounded-none border-0 border-b border-line bg-transparent pl-7 pr-2 py-3 text-base sm:text-sm text-fg placeholder:text-subtle transition-[border-color,box-shadow] duration-[180ms] focus:border-accent focus:shadow-[0_1px_0_0_var(--color-accent)] focus:outline-none"
+            class="w-full rounded-none border-0 border-b border-line bg-transparent pl-7 pr-2 py-3 text-base sm:text-sm text-fg placeholder:text-subtle transition-[border-color,box-shadow] duration-ui ease-ui focus:border-accent focus:shadow-[0_1px_0_0_var(--color-accent)] focus:outline-none"
             autocomplete="off"
           />
         </div>
@@ -84,7 +84,7 @@ const breadcrumbs = [
         <div class="flex flex-wrap items-center gap-2 pt-1" id="tagFilterContainer">
           <button
             type="button"
-            class="tag-pill active inline-flex min-h-[36px] sm:min-h-[32px] items-center rounded-full border border-fg bg-fg px-3.5 py-1 text-xs font-mono font-semibold text-bg transition-colors duration-[180ms] hover:border-accent hover:bg-accent hover:text-accent-contrast active:bg-accent-hover"
+            class="tag-pill active inline-flex min-h-[36px] sm:min-h-[32px] items-center rounded-full border border-fg bg-fg px-3.5 py-1 text-xs font-mono font-semibold text-bg transition-colors duration-ui ease-ui hover:border-accent hover:bg-accent hover:text-accent-contrast active:bg-accent-hover"
             data-tag="all"
           >
             全部 ({sortedPosts.length})
@@ -92,7 +92,7 @@ const breadcrumbs = [
           {allTags.map(([tag, count], idx) => (
             <button
               type="button"
-              class={`tag-pill inline-flex min-h-[36px] sm:min-h-[32px] items-center rounded-full border border-line bg-bg px-3.5 py-1 text-xs font-mono text-muted transition-colors duration-[180ms] hover:border-accent hover:bg-surface hover:text-accent active:bg-surface-hover${idx >= visibleTagLimit ? ' hidden extra-tag-pill' : ''}`}
+              class={`tag-pill inline-flex min-h-[36px] sm:min-h-[32px] items-center rounded-full border border-line bg-bg px-3.5 py-1 text-xs font-mono text-muted transition-colors duration-ui ease-ui hover:border-accent hover:bg-surface hover:text-accent active:bg-surface-hover${idx >= visibleTagLimit ? ' hidden extra-tag-pill' : ''}`}
               data-tag={tag}
             >
               {tag} <span class="ml-1 text-[10px] opacity-70">({count})</span>
@@ -104,7 +104,7 @@ const breadcrumbs = [
               type="button"
               aria-expanded="false"
               data-total-tags={allTags.length}
-              class="inline-flex min-h-[36px] sm:min-h-[32px] items-center rounded-full border border-dashed border-line bg-transparent px-3.5 py-1 text-xs font-mono text-accent transition-colors duration-[180ms] hover:border-accent hover:bg-surface active:bg-surface-hover"
+              class="inline-flex min-h-[36px] sm:min-h-[32px] items-center rounded-full border border-dashed border-line bg-transparent px-3.5 py-1 text-xs font-mono text-accent transition-colors duration-ui ease-ui hover:border-accent hover:bg-surface active:bg-surface-hover"
             >
               展开全部标签 ({allTags.length})
             </button>
@@ -117,7 +117,7 @@ const breadcrumbs = [
           <button
             id="resetFiltersBtn"
             type="button"
-            class="text-accent hover:text-accent-hover hover:underline underline-offset-4 decoration-accent-border transition-colors duration-[180ms]"
+            class="text-accent hover:text-accent-hover hover:underline underline-offset-4 decoration-accent-border transition-colors duration-ui ease-ui"
           >
             重置筛选
           </button>
@@ -348,13 +348,17 @@ const breadcrumbs = [
   });
 
   // Inline post tag clicks
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll<HTMLAnchorElement>('.inline-tag-link').forEach((link) => {
     link.addEventListener('click', (e) => {
       const targetTag = link.dataset.inlineTag;
       if (!targetTag) return;
       e.preventDefault();
       selectTag(targetTag);
-      tagFilterContainer?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      tagFilterContainer?.scrollIntoView({
+        behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+        block: 'nearest',
+      });
     });
   });
 
